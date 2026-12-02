@@ -466,30 +466,53 @@ def register_intervals_tools(mcp, client_factory: Callable[[], httpx.AsyncClient
 
     # ------------------------------------------------------------------ librería
     @tool
-    async def iv_save_block_to_library(block_key: str, folder_name: str, confirm: bool = False) -> dict:
-        """Guarda las sesiones de un bloque WOLFPACK en una carpeta de la librería coach (la crea si
-        no existe; no duplica por nombre). Dry-run salvo confirm=True."""
+    async def iv_save_block_to_library(block_key: str, folder_name: str, as_plan: bool = True,
+                                       confirm: bool = False) -> dict:
+        """Guarda un bloque WOLFPACK en la librería coach para reutilizarlo sin recrearlo.
+        as_plan=True: lo guarda como PLAN de Intervals (cada sesión en su día; se aplica a cualquier
+        atleta desde Intervals). as_plan=False: carpeta con una copia de cada sesión distinta.
+        No duplica: si ya existe la carpeta/plan con ese nombre, solo agrega lo que falte.
+        Dry-run salvo confirm=True."""
         block = wb.BLOCKS[block_key]
-        uniq: dict[str, dict] = {}
-        for week in block["semanas"]:
-            for sessions in week.values():
+        kind = "PLAN" if as_plan else "FOLDER"
+        items: list[dict] = []
+        seen: set = set()
+        for w, week in enumerate(block["semanas"]):
+            for dow, sessions in sorted(week.items()):
                 for s in sessions:
-                    uniq.setdefault(s["name"], s)
+                    key = (7 * w + dow, s["name"]) if as_plan else s["name"]
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    it_ = {"name": s["name"], "type": s["type"], "description": s["description"]}
+                    if as_plan:
+                        it_["day"] = 7 * w + dow
+                    items.append(it_)
         blockers = write_blockers(confirm)
         if blockers:
             return {"dry_run": True, "write_performed": False, "bloqueado_por": blockers,
-                    "carpeta": folder_name, "sesiones": list(uniq)}
+                    "tipo": kind, "carpeta": folder_name, "sesiones": len(items),
+                    "muestra": items[:3]}
         async with factory() as c:
             folders = await _call(c, "GET", "/athlete/0/folders") or []
-            folder = next((f for f in folders if f.get("name") == folder_name), None)
+            folder = next((f for f in folders if f.get("name") == folder_name and f.get("type") == kind), None)
+            created_folder = folder is None
             if folder is None:
-                folder = await _call(c, "POST", "/athlete/0/folders", json={"name": folder_name, "type": "FOLDER"})
-            have = {w.get("name") for w in folder.get("children") or []}
-            new = [{"name": n, "type": s["type"], "description": s["description"], "folder_id": folder["id"]}
-                   for n, s in uniq.items() if n not in have]
+                folder = await _call(c, "POST", "/athlete/0/folders",
+                                     json={"name": folder_name, "type": kind,
+                                           "description": f"{block['titulo']}. {block['notas']} [wp:{block_key}]"})
+            have = {(w.get("day"), w.get("name")) if as_plan else w.get("name")
+                    for w in folder.get("children") or []}
+            new = [{**i, "folder_id": folder["id"]} for i in items
+                   if ((i.get("day"), i["name"]) if as_plan else i["name"]) not in have]
             if new:
                 await _call(c, "POST", "/athlete/0/workouts/bulk", json=new)
-        return {"write_performed": bool(new), "carpeta": folder_name, "creadas": [w["name"] for w in new],
-                "ya_existian": sorted(have & set(uniq))}
+            after = await _call(c, "GET", "/athlete/0/folders") or []
+            f2 = next((f for f in after if f.get("id") == folder["id"]), {})
+            kids = f2.get("children") or []
+        return {"write_performed": bool(new) or created_folder, "tipo": kind, "carpeta": folder_name,
+                "carpeta_id": folder["id"], "creadas": len(new), "ya_existian": len(items) - len(new),
+                "verificacion": {"sesiones_en_intervals": len(kids), "esperadas": len(items),
+                                 "con_estructura": sum(1 for k in kids if (k.get("workout_doc") or {}).get("steps"))}}
 
     return tools
