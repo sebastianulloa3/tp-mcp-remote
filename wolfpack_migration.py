@@ -1,4 +1,6 @@
-"""WOLFPACK migration tools. Read-only until explicitly reviewed.
+"""WOLFPACK migration tools. Read-only, except wp_intervals_upload_test_workout,
+which writes one session to a fixed Intervals.icu test folder behind several
+explicit switches (see intervals_test_upload.py).
 Backups are returned as JSON; caller must persist them in private storage.
 """
 import os
@@ -7,8 +9,11 @@ import hashlib
 from datetime import datetime, timezone
 import httpx
 from intervals_translator import translate_workouts
+import intervals_test_upload as itu
 
-def register_migration_tools(mcp, tp_get):
+def register_migration_tools(mcp, tp_get, intervals_client_factory=None):
+    intervals_client_factory = intervals_client_factory or itu.intervals_client
+
     async def fetch(url):
         return await tp_get(url)
 
@@ -47,6 +52,32 @@ def register_migration_tools(mcp, tp_get):
         result.update({"source": "trainingpeaks", "library_id": library_id,
                        "source_sha256": exported["sha256"]})
         return result
+
+    @mcp.tool()
+    async def wp_intervals_upload_test_workout(library_id: int, source_id: int,
+                                               confirm: bool = False) -> dict:
+        """Upload ONE translated TrainingPeaks session to the Intervals.icu test folder.
+
+        Dry run by default. Writes only with confirm=True, MCP_SECRET and
+        INTERVALS_WRITE_ENABLED=1, and only into the fixed folder
+        'WOLFPACK · PRUEBA MIGRACIÓN'. Never edits or deletes existing data.
+        """
+        translated = await wp_translate_library_to_intervals(library_id)
+        item = next((i for i in translated["items"] if i["source_id"] == source_id), None)
+        if item is None:
+            return {"error": f"Sesión {source_id} no está en la librería {library_id}",
+                    "write_performed": False}
+        try:
+            payload = itu.build_payload(item)
+        except ValueError as exc:
+            return {"error": str(exc), "write_performed": False}
+        blockers = itu.write_blockers(confirm)
+        if blockers:
+            return {"dry_run": True, "write_performed": False, "blocked_by": blockers,
+                    "folder": itu.TEST_FOLDER, "payload": payload}
+        async with intervals_client_factory() as client:
+            result = await itu.upload_test_workout(payload, client)
+        return {"dry_run": False, "payload": payload, **result}
 
     @mcp.tool()
     async def wp_export_plan_json(plan_id: int) -> dict:
