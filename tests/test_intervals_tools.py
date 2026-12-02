@@ -200,3 +200,40 @@ def test_name_matches():
     assert it.name_matches("kelly martinez", "Kelly Martínez")
     assert not it.name_matches("Kelly", "Kelly Martínez")  # una sola palabra no basta
     assert not it.name_matches("Luis Martinez", "Kelly Martínez")
+
+
+class FakeLibrary:
+    def __init__(self):
+        self.folders, self.calls = [], []
+
+    def handler(self, req):
+        path, m = req.url.path.replace("/api/v1", ""), req.method
+        self.calls.append((m, path))
+        if m == "GET" and path == "/athlete/0/folders":
+            return httpx.Response(200, json=self.folders)
+        if m == "POST" and path == "/athlete/0/folders":
+            f = {**json.loads(req.content), "id": len(self.folders) + 1, "children": []}
+            self.folders.append(f)
+            return httpx.Response(200, json=f)
+        if m == "POST" and path == "/athlete/0/workouts/bulk":
+            for w in json.loads(req.content):
+                f = next(x for x in self.folders if x["id"] == w["folder_id"])
+                f["children"].append({**w, "workout_doc": {"steps": [1]}})
+            return httpx.Response(200, json=[])
+        return httpx.Response(404)
+
+    def factory(self):
+        return httpx.AsyncClient(base_url=it.BASE, transport=httpx.MockTransport(self.handler))
+
+
+def test_guardar_bloque_como_plan_sin_duplicar():
+    lib = FakeLibrary()
+    t = it.register_intervals_tools(FakeMCP(), lib.factory, today=lambda: TODAY)
+    with patch.dict(os.environ, ENV_ON, clear=True):
+        dry = run(t["iv_save_block_to_library"]("mm21k-base-3s", "WOLFPACK · MM21K"))
+        assert dry["write_performed"] is False and dry["sesiones"] == 21 and lib.calls == []
+        a = run(t["iv_save_block_to_library"]("mm21k-base-3s", "WOLFPACK · MM21K", confirm=True))
+        b = run(t["iv_save_block_to_library"]("mm21k-base-3s", "WOLFPACK · MM21K", confirm=True))
+    assert a["tipo"] == "PLAN" and a["creadas"] == 21 and a["verificacion"]["sesiones_en_intervals"] == 21
+    assert sorted({w["day"] for w in lib.folders[0]["children"]}) == list(range(21))
+    assert b["creadas"] == 0 and len(lib.folders) == 1 and len(lib.folders[0]["children"]) == 21
