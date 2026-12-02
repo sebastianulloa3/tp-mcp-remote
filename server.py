@@ -811,6 +811,9 @@ register_library_tools(mcp, _tp_get_url)
 from wolfpack_migration import register_migration_tools
 register_migration_tools(mcp, _tp_get_url)
 
+from intervals_tools import register_intervals_tools
+register_intervals_tools(mcp)
+
 
 class _NormalizeMcpPath:
     """Hace que /mcp (sin barra final) funcione igual que /mcp/ sin redirect 307.
