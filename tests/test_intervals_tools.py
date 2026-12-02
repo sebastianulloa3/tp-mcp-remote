@@ -237,3 +237,20 @@ def test_guardar_bloque_como_plan_sin_duplicar():
     assert a["tipo"] == "PLAN" and a["creadas"] == 21 and a["verificacion"]["sesiones_en_intervals"] == 21
     assert sorted({w["day"] for w in lib.folders[0]["children"]}) == list(range(21))
     assert b["creadas"] == 0 and len(lib.folders) == 1 and len(lib.folders[0]["children"]) == 21
+
+
+def test_migrar_plan_tp_sin_duplicar():
+    lib = FakeLibrary()
+    t = it.register_intervals_tools(FakeMCP(), lib.factory, today=lambda: TODAY)
+    idx = run(t["iv_list_tp_migrations"]())["items"]
+    clave = next(i["clave"] for i in idx if i["tipo"] == "PLAN" and i["a_migrar"] < 20)
+    with patch.dict(os.environ, ENV_ON, clear=True):
+        dry = run(t["iv_migrate_tp"](clave))
+        assert dry["write_performed"] is False and lib.calls == []
+        a = run(t["iv_migrate_tp"](clave, confirm=True))
+        b = run(t["iv_migrate_tp"](clave, confirm=True))
+    assert a["creadas"] == a["unicas"] and a["verificacion"]["ok"]
+    assert b["creadas"] == 0 and len(lib.folders) == 1
+    assert all("day" in w for w in lib.folders[0]["children"])
+    with pytest.raises(it.IntervalsError):
+        run(t["iv_migrate_tp"]("../secretos"))

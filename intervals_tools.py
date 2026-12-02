@@ -515,4 +515,64 @@ def register_intervals_tools(mcp, client_factory: Callable[[], httpx.AsyncClient
                 "verificacion": {"sesiones_en_intervals": len(kids), "esperadas": len(items),
                                  "con_estructura": sum(1 for k in kids if (k.get("workout_doc") or {}).get("steps"))}}
 
+    # ------------------------------------------------------------------ migración TP
+    data_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "migration_data")
+
+    def _load(clave: str) -> dict:
+        import json as _json
+        if not re.fullmatch(r"(lib|plan)_\d+", clave or ""):
+            raise IntervalsError("clave inválida (usa iv_list_tp_migrations)")
+        with open(os.path.join(data_dir, f"{clave}.json"), encoding="utf-8") as fh:
+            return _json.load(fh)
+
+    @tool
+    async def iv_list_tp_migrations() -> dict:
+        """Librerías y planes exportados de TrainingPeaks (2 dic 2026) listos para cargar en la
+        librería de Intervals, con cuántas sesiones tiene cada uno. Sin red."""
+        import json as _json
+        with open(os.path.join(data_dir, "index.json"), encoding="utf-8") as fh:
+            return {"items": _json.load(fh)}
+
+    @tool
+    async def iv_migrate_tp(clave: str, confirm: bool = False) -> dict:
+        """Carga una librería (FOLDER) o un plan (PLAN, cada sesión en su día) exportado de
+        TrainingPeaks a la librería de Intervals. Crea la carpeta/plan si no existe y solo agrega
+        las sesiones que falten (identificadas con [tp:...]): repetir no duplica.
+        Dry-run salvo confirm=True. Después de escribir, relee y verifica."""
+        data = _load(clave)
+        tag = re.compile(r"\[tp:([^\]]+)\]")
+        uniq: dict[str, dict] = {}
+        for w in data["workouts"]:
+            m = tag.search(w["description"])
+            uniq.setdefault(m.group(1) if m else w["name"], w)
+        items = list(uniq.values())
+        base = {"clave": clave, "nombre": data["nombre"], "tipo": data["tipo"],
+                "sesiones_tp": data["sesiones_tp"], "unicas": len(items),
+                "repetidas_en_tp": len(data["workouts"]) - len(items), "estados": data["estados"]}
+        blockers = write_blockers(confirm)
+        if blockers:
+            return {**base, "dry_run": True, "write_performed": False, "bloqueado_por": blockers,
+                    "muestra": items[:2]}
+        async with factory() as c:
+            folders = await _call(c, "GET", "/athlete/0/folders") or []
+            folder = next((f for f in folders if f.get("name") == data["nombre"]
+                           and f.get("type") == data["tipo"]), None)
+            if folder is None:
+                desc = f"Migrado de TrainingPeaks ({data['nombre_original']}, id {data['tp_id']}) el 2 dic 2026."
+                folder = await _call(c, "POST", "/athlete/0/folders",
+                                     json={"name": data["nombre"], "type": data["tipo"], "description": desc})
+            have = {m.group(1) for w in folder.get("children") or []
+                    for m in [tag.search(w.get("description") or "")] if m}
+            new = [{**w, "folder_id": folder["id"]} for w in items
+                   if tag.search(w["description"]).group(1) not in have]
+            for i in range(0, len(new), 50):
+                await _call(c, "POST", "/athlete/0/workouts/bulk", json=new[i:i + 50])
+            after = await _call(c, "GET", "/athlete/0/folders") or []
+            kids = next((f.get("children") or [] for f in after if f.get("id") == folder["id"]), [])
+        return {**base, "dry_run": False, "write_performed": bool(new), "carpeta_id": folder["id"],
+                "creadas": len(new), "ya_existian": len(items) - len(new),
+                "verificacion": {"en_intervals": len(kids), "esperadas": len(items),
+                                 "con_pasos": sum(1 for k in kids if (k.get("workout_doc") or {}).get("steps")),
+                                 "ok": len(kids) >= len(items)}}
+
     return tools
