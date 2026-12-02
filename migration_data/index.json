@@ -1,0 +1,486 @@
+[
+ {
+  "clave": "lib_3565317",
+  "nombre": "TP · NOTAS NATACION WP",
+  "tipo": "FOLDER",
+  "semanas": null,
+  "sesiones_tp": 8,
+  "a_migrar": 7,
+  "estados": {
+   "solo_texto": 7,
+   "omitida_descanso": 1
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "lib_3828904",
+  "nombre": "TP · WOLFPACK BIKE · FC",
+  "tipo": "FOLDER",
+  "semanas": null,
+  "sesiones_tp": 250,
+  "a_migrar": 250,
+  "estados": {
+   "estructurada": 250
+  },
+  "huellas_repetidas": 15
+ },
+ {
+  "clave": "lib_3828905",
+  "nombre": "TP · WOLFPACK BIKE · RPE",
+  "tipo": "FOLDER",
+  "semanas": null,
+  "sesiones_tp": 445,
+  "a_migrar": 445,
+  "estados": {
+   "estructurada": 445
+  },
+  "huellas_repetidas": 29
+ },
+ {
+  "clave": "lib_3318323",
+  "nombre": "TP · WOLFPACK BIKE",
+  "tipo": "FOLDER",
+  "semanas": null,
+  "sesiones_tp": 467,
+  "a_migrar": 467,
+  "estados": {
+   "estructurada": 445,
+   "solo_texto": 22
+  },
+  "huellas_repetidas": 32
+ },
+ {
+  "clave": "lib_3031986",
+  "nombre": "TP · WOLFPACK PRESENCIAL",
+  "tipo": "FOLDER",
+  "semanas": null,
+  "sesiones_tp": 45,
+  "a_migrar": 45,
+  "estados": {
+   "estructurada": 18,
+   "solo_texto": 27
+  },
+  "huellas_repetidas": 1
+ },
+ {
+  "clave": "lib_3829019",
+  "nombre": "TP · WOLFPACK RUNNING · FC",
+  "tipo": "FOLDER",
+  "semanas": null,
+  "sesiones_tp": 55,
+  "a_migrar": 55,
+  "estados": {
+   "estructurada": 55
+  },
+  "huellas_repetidas": 4
+ },
+ {
+  "clave": "lib_3829021",
+  "nombre": "TP · WOLFPACK RUNNING · POTENCIA",
+  "tipo": "FOLDER",
+  "semanas": null,
+  "sesiones_tp": 10,
+  "a_migrar": 10,
+  "estados": {
+   "estructurada": 10
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "lib_3829020",
+  "nombre": "TP · WOLFPACK RUNNING · RPE",
+  "tipo": "FOLDER",
+  "semanas": null,
+  "sesiones_tp": 64,
+  "a_migrar": 64,
+  "estados": {
+   "estructurada": 64
+  },
+  "huellas_repetidas": 4
+ },
+ {
+  "clave": "lib_3319883",
+  "nombre": "TP · WOLFPACK RUNNING",
+  "tipo": "FOLDER",
+  "semanas": null,
+  "sesiones_tp": 84,
+  "a_migrar": 84,
+  "estados": {
+   "estructurada": 84
+  },
+  "huellas_repetidas": 4
+ },
+ {
+  "clave": "lib_3773551",
+  "nombre": "TP · WOLFPACK SWIM",
+  "tipo": "FOLDER",
+  "semanas": null,
+  "sesiones_tp": 25,
+  "a_migrar": 25,
+  "estados": {
+   "estructurada": 8,
+   "solo_texto": 17
+  },
+  "huellas_repetidas": 4
+ },
+ {
+  "clave": "lib_3559156",
+  "nombre": "TP · WP Esp",
+  "tipo": "FOLDER",
+  "semanas": null,
+  "sesiones_tp": 49,
+  "a_migrar": 46,
+  "estados": {
+   "omitida_descanso": 3,
+   "estructurada": 37,
+   "solo_texto": 9
+  },
+  "huellas_repetidas": 3
+ },
+ {
+  "clave": "lib_3539769",
+  "nombre": "TP · WP GRUPALES",
+  "tipo": "FOLDER",
+  "semanas": null,
+  "sesiones_tp": 10,
+  "a_migrar": 10,
+  "estados": {
+   "estructurada": 2,
+   "solo_texto": 8
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_599339",
+  "nombre": "TP · MEDIA MARATON",
+  "tipo": "PLAN",
+  "semanas": 15,
+  "sesiones_tp": 105,
+  "a_migrar": 100,
+  "estados": {
+   "estructurada": 99,
+   "omitida_descanso": 5,
+   "solo_texto": 1
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_599340",
+  "nombre": "TP · TRIATHLON HALF 2026",
+  "tipo": "PLAN",
+  "semanas": 18,
+  "sesiones_tp": 203,
+  "a_migrar": 185,
+  "estados": {
+   "omitida_descanso": 18,
+   "estructurada": 157,
+   "solo_texto": 28
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_605660",
+  "nombre": "TP · NATACION 2026",
+  "tipo": "PLAN",
+  "semanas": 51,
+  "sesiones_tp": 129,
+  "a_migrar": 129,
+  "estados": {
+   "estructurada": 111,
+   "solo_texto": 18
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_606039",
+  "nombre": "TP · MARATON WB 2026",
+  "tipo": "PLAN",
+  "semanas": 18,
+  "sesiones_tp": 127,
+  "a_migrar": 109,
+  "estados": {
+   "omitida_descanso": 18,
+   "estructurada": 107,
+   "solo_texto": 2
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_608517",
+  "nombre": "TP · WP RUNNING 21K MANTENIMIENTO",
+  "tipo": "PLAN",
+  "semanas": 62,
+  "sesiones_tp": 332,
+  "a_migrar": 273,
+  "estados": {
+   "omitida_descanso": 59,
+   "estructurada": 263,
+   "solo_texto": 10
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_627361",
+  "nombre": "TP · WP GRUPALES TRIATLÓN 2026",
+  "tipo": "PLAN",
+  "semanas": 47,
+  "sesiones_tp": 236,
+  "a_migrar": 216,
+  "estados": {
+   "omitida_descanso": 20,
+   "estructurada": 190,
+   "solo_texto": 26
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_628835",
+  "nombre": "TP · Plantilla WP 70.3 - Metodo noruego (7-9 horas semanales)",
+  "tipo": "PLAN",
+  "semanas": 19,
+  "sesiones_tp": 148,
+  "a_migrar": 128,
+  "estados": {
+   "omitida_descanso": 20,
+   "estructurada": 128
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_628845",
+  "nombre": "TP · Plantilla WP 5150 - Metodo noruego",
+  "tipo": "PLAN",
+  "semanas": 16,
+  "sesiones_tp": 147,
+  "a_migrar": 130,
+  "estados": {
+   "omitida_descanso": 17,
+   "solo_texto": 1,
+   "estructurada": 129
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_628851",
+  "nombre": "TP · Plantilla WP Media Maratón - Metodo Noruego",
+  "tipo": "PLAN",
+  "semanas": 15,
+  "sesiones_tp": 106,
+  "a_migrar": 91,
+  "estados": {
+   "omitida_descanso": 15,
+   "estructurada": 89,
+   "solo_texto": 2
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_628852",
+  "nombre": "TP · Plantilla Maraton WP - Metodo Noruego",
+  "tipo": "PLAN",
+  "semanas": 18,
+  "sesiones_tp": 104,
+  "a_migrar": 85,
+  "estados": {
+   "omitida_descanso": 19,
+   "estructurada": 85
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_633764",
+  "nombre": "TP · Plantilla FULL DISTANCE Metodo Noruego",
+  "tipo": "PLAN",
+  "semanas": 22,
+  "sesiones_tp": 167,
+  "a_migrar": 145,
+  "estados": {
+   "solo_texto": 2,
+   "omitida_descanso": 22,
+   "estructurada": 143
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_661216",
+  "nombre": "TP · WP CARTAGENA 5150 2026 (06-sep) DINAMICO",
+  "tipo": "PLAN",
+  "semanas": 9,
+  "sesiones_tp": 78,
+  "a_migrar": 68,
+  "estados": {
+   "omitida_descanso": 10,
+   "estructurada": 61,
+   "solo_texto": 7
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_662243",
+  "nombre": "TP · WC NIZA 70.3 2026",
+  "tipo": "PLAN",
+  "semanas": 8,
+  "sesiones_tp": 60,
+  "a_migrar": 51,
+  "estados": {
+   "omitida_descanso": 9,
+   "estructurada": 49,
+   "solo_texto": 2
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_663012",
+  "nombre": "TP · WP IM 70.3 CARTAGENA DIN 2026",
+  "tipo": "PLAN",
+  "semanas": 20,
+  "sesiones_tp": 164,
+  "a_migrar": 143,
+  "estados": {
+   "omitida_descanso": 21,
+   "estructurada": 141,
+   "solo_texto": 2
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_674199",
+  "nombre": "TP · WOLFPACK GRUPALES TRIATLÓN 2026 (Copy) [674199]",
+  "tipo": "PLAN",
+  "semanas": 47,
+  "sesiones_tp": 234,
+  "a_migrar": 214,
+  "estados": {
+   "omitida_descanso": 20,
+   "estructurada": 192,
+   "solo_texto": 22
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_674200",
+  "nombre": "TP · WOLFPACK GRUPALES TRIATLÓN 2026 (Copy) [674200]",
+  "tipo": "PLAN",
+  "semanas": 47,
+  "sesiones_tp": 233,
+  "a_migrar": 213,
+  "estados": {
+   "omitida_descanso": 20,
+   "estructurada": 192,
+   "solo_texto": 21
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_674201",
+  "nombre": "TP · WP GRUPALES RUNNING",
+  "tipo": "PLAN",
+  "semanas": 16,
+  "sesiones_tp": 6,
+  "a_migrar": 6,
+  "estados": {
+   "solo_texto": 5,
+   "estructurada": 1
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_679494",
+  "nombre": "TP · WP TRIATLON MANTENIMIENTO",
+  "tipo": "PLAN",
+  "semanas": 28,
+  "sesiones_tp": 220,
+  "a_migrar": 193,
+  "estados": {
+   "estructurada": 193,
+   "omitida_descanso": 27
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_684598",
+  "nombre": "TP · MEMBER PACK",
+  "tipo": "PLAN",
+  "semanas": 3,
+  "sesiones_tp": 10,
+  "a_migrar": 10,
+  "estados": {
+   "solo_texto": 7,
+   "estructurada": 3
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_685685",
+  "nombre": "TP · WOLFPACK Base 70.3 - INICIAL (RPE) 16 sem",
+  "tipo": "PLAN",
+  "semanas": 16,
+  "sesiones_tp": 128,
+  "a_migrar": 128,
+  "estados": {
+   "solo_texto": 128
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_685702",
+  "nombre": "TP · WOLFPACK Base 70.3 - INTERMEDIO (FC y ritmo) 16 sem",
+  "tipo": "PLAN",
+  "semanas": 16,
+  "sesiones_tp": 167,
+  "a_migrar": 167,
+  "estados": {
+   "solo_texto": 167
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_685703",
+  "nombre": "TP · WOLFPACK Base 70.3 - AVANZADO (Potencia y ritmo) 16 sem",
+  "tipo": "PLAN",
+  "semanas": 16,
+  "sesiones_tp": 183,
+  "a_migrar": 183,
+  "estados": {
+   "solo_texto": 183
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_685899",
+  "nombre": "TP · WP NUEVO PLAN 70.3 AVANZADOS",
+  "tipo": "PLAN",
+  "semanas": 19,
+  "sesiones_tp": 233,
+  "a_migrar": 232,
+  "estados": {
+   "estructurada": 232,
+   "omitida_descanso": 1
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_686144",
+  "nombre": "TP · WP MEMBER PACK TRIATLÓN",
+  "tipo": "PLAN",
+  "semanas": 2,
+  "sesiones_tp": 4,
+  "a_migrar": 4,
+  "estados": {
+   "solo_texto": 4
+  },
+  "huellas_repetidas": 0
+ },
+ {
+  "clave": "plan_686154",
+  "nombre": "TP · WP MEMBER PACK RUNNING",
+  "tipo": "PLAN",
+  "semanas": 2,
+  "sesiones_tp": 5,
+  "a_migrar": 5,
+  "estados": {
+   "solo_texto": 5
+  },
+  "huellas_repetidas": 0
+ }
+]
