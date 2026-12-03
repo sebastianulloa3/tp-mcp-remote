@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "workout_id": "WP-STR-001",
+  "name": "Fuerza WOLFPACK 1",
+  "sport": "strength",
+  "status": "partial_reference",
+  "review_status": "PENDING_REVIEW",
+  "objective": null,
+  "phase": null,
+  "level": null,
+  "equipment": [
+    "colchoneta"
+  ],
+  "coach_notes": null,
+  "source": {
+    "platform": "TrainingPeaks",
+    "reference": "Sesión 'Fuerza WOLFPACK 1' (Strength Builder), vista en el calendario del 2026-12-02",
+    "recovered_at": "2026-12-03",
+    "declared_metrics": {
+      "exercises": 16,
+      "sets": 36,
+      "reps": 221,
+      "volume_kg": 2820
+    },
+    "pending": [
+      "Bloque C (Circuito 1) y los 10 ejercicios restantes: TrainingPeaks responde HTTP 402 (TSK-2026-050) y no hay respaldo en Drive. No se inventan."
+    ]
+  },
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  },
+  "blocks": [
+    {
+      "id": "A",
+      "order": 1,
+      "type": "warmup",
+      "name": "Warm Up",
+      "objective": null,
+      "status": "completo",
+      "duration_seconds": 600,
+      "coach_notes": null,
+      "exercises": [
+        {
+          "label": "A1",
+          "exercise_id": "WP-MOB-001",
+          "name_snapshot": "Movilidad articular inicial",
+          "sets": 1,
+          "reps_per_side": 10
+        },
+        {
+          "label": "A2",
+          "exercise_id": "WP-MOB-002",
+          "name_snapshot": "Movilidad amplitud de rangos",
+          "sets": 1,
+          "reps_per_side": 10
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "order": 2,
+      "type": "circuit",
+      "name": "Superset Core y abdomen",
+      "objective": "Core y abdomen",
+      "status": "completo",
+      "rounds": 2,
+      "work_seconds": 30,
+      "rest_between_exercises_seconds": 10,
+      "rest_between_rounds_seconds": 30,
+      "coach_notes": "Circuito tipo tabata modificado. Tipo tabata 30\" x 10\" con descanso de 30\" entre series (nota original en TrainingPeaks).",
+      "exercises": [
+        {
+          "label": "B1",
+          "exercise_id": "WP-CORE-001",
+          "name_snapshot": "Canoa dinámica",
+          "duration_seconds": 30
+        },
+        {
+          "label": "B2",
+          "exercise_id": "WP-CORE-002",
+          "name_snapshot": "Plancha manos/codos",
+          "duration_seconds": 30
+        },
+        {
+          "label": "B3",
+          "exercise_id": "WP-CORE-003",
+          "name_snapshot": "Elevación de tronco boca abajo",
+          "duration_seconds": 30
+        },
+        {
+          "label": "B4",
+          "exercise_id": "WP-CORE-004",
+          "name_snapshot": "Doble crunch",
+          "duration_seconds": 30
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "order": 3,
+      "type": "circuit",
+      "name": "Circuito 1",
+      "objective": null,
+      "status": "pendiente_recuperar",
+      "coach_notes": "Contenido pendiente de recuperar de la sesión original.",
+      "exercises": []
+    }
+  ]
+}

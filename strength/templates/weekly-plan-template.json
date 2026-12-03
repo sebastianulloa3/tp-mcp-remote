@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "template": "weekly-plan",
+  "phase": "adaptacion_anatomica",
+  "week_index": 1,
+  "endurance_context": {
+    "note": "Completar con la carga real de la semana (Intervals). La fuerza no va el día anterior a la sesión clave de calidad.",
+    "key_sessions": [],
+    "long_session_day": null
+  },
+  "strength_sessions": [
+    {
+      "weekday": 2,
+      "slot": "despues_de_sesion_suave",
+      "workout_id": "WP-STR-000",
+      "target_rpe": [
+        5,
+        6
+      ],
+      "target_rir": [
+        3,
+        4
+      ]
+    },
+    {
+      "weekday": 4,
+      "slot": "despues_de_sesion_suave",
+      "workout_id": "WP-STR-000",
+      "target_rpe": [
+        5,
+        6
+      ],
+      "target_rir": [
+        3,
+        4
+      ]
+    }
+  ],
+  "progression_variable": "repeticiones",
+  "notes": "Una sola variable de progresión por semana salvo justificación del coach."
+}

@@ -8,12 +8,16 @@ on:
       - 'intervals_tools.py'
       - 'intervals_analysis.py'
       - 'wolfpack_blocks.py'
+      - 'strength_model.py'
+      - 'strength_intervals.py'
+      - 'strength_tools.py'
+      - 'strength/**'
       - 'server.py'
       - 'tests/**'
       - 'requirements.txt'
       - '.github/workflows/migration-tests.yml'
   push:
-    branches: ['feature/wolfpack-intervals-migration', 'feature/intervals-translator', 'feature/intervals-test-upload', 'feature/intervals-mcp-ampliado']
+    branches: ['feature/wolfpack-intervals-migration', 'feature/intervals-translator', 'feature/intervals-test-upload', 'feature/intervals-mcp-ampliado', 'feature/strength-coach']
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -23,5 +27,5 @@ jobs:
         with:
           python-version: '3.13'
       - run: pip install -r requirements.txt pytest
-      - run: python -m compileall -q wolfpack_migration.py intervals_translator.py intervals_test_upload.py intervals_tools.py intervals_analysis.py wolfpack_blocks.py server.py
+      - run: python -m compileall -q wolfpack_migration.py intervals_translator.py intervals_test_upload.py intervals_tools.py intervals_analysis.py wolfpack_blocks.py strength_model.py strength_intervals.py strength_tools.py server.py
       - run: python -m pytest -q tests
