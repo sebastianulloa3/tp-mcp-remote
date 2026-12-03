@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-UPP-007",
+  "name_original": "Y-T boca abajo",
+  "name_es": "Y-T boca abajo",
+  "name_en": "Prone Y-T raise",
+  "aliases": [],
+  "categories": [
+    "04",
+    "08",
+    "09"
+  ],
+  "tags": [],
+  "primary_muscle": "trapecio medio e inferior",
+  "secondary_muscles": [],
+  "movement_pattern": "traccion_horizontal",
+  "sports": [
+    "natacion",
+    "triatlon"
+  ],
+  "difficulty": "inicial",
+  "equipment": [
+    "colchoneta"
+  ],
+  "default_mode": "reps",
+  "instructions": [],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Programa WOLFPACK Fuerza Parque (propuesta de Claude Code, 2026-12-03)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "movement_pattern",
+      "categories",
+      "difficulty",
+      "sports"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

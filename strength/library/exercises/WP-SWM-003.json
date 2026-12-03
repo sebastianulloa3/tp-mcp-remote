@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-SWM-003",
+  "name_original": "Jalón con cauchos de natación",
+  "name_es": "Jalón con cauchos de natación",
+  "name_en": "Swim-cord straight-arm pulldown",
+  "aliases": [],
+  "categories": [
+    "09",
+    "04"
+  ],
+  "tags": [],
+  "primary_muscle": "dorsal ancho",
+  "secondary_muscles": [],
+  "movement_pattern": "traccion_vertical",
+  "sports": [
+    "natacion",
+    "triatlon"
+  ],
+  "difficulty": "inicial",
+  "equipment": [
+    "cauchos de natación",
+    "poste o árbol para anclar"
+  ],
+  "default_mode": "reps",
+  "instructions": [],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Programa WOLFPACK Fuerza Parque (propuesta de Claude Code, 2026-12-03)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "movement_pattern",
+      "categories",
+      "difficulty",
+      "sports"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

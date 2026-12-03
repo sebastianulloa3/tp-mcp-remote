@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-UPP-003",
+  "name_original": "0.1 Copa de tríceps unilateral con mancuerna sentad@",
+  "name_es": "Copa de tríceps unilateral con mancuerna sentado",
+  "name_en": "Seated single-arm overhead triceps extension",
+  "aliases": [],
+  "categories": [
+    "04"
+  ],
+  "tags": [],
+  "primary_muscle": "triceps",
+  "secondary_muscles": [],
+  "movement_pattern": "empuje_vertical",
+  "sports": [
+    "general"
+  ],
+  "difficulty": null,
+  "equipment": [
+    "mancuernas"
+  ],
+  "default_mode": "reps",
+  "instructions": [],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "TrainingPeaks · Fuerza WOLFPACK 1 (capturas del CEO, 2026-12-03); sesión diseñada por Diego Peña",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "movement_pattern",
+      "categories",
+      "difficulty",
+      "sports"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

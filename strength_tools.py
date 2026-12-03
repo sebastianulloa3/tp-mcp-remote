@@ -14,6 +14,7 @@ Correspondencia con las funciones pedidas (strength_*):
   list/search/create/update_exercise → st_list_exercises, st_search_exercises,
                                        st_get_exercise, st_draft_exercise
   list/create/validate_workout        → st_list_workouts, st_get_workout, st_validate_workout
+  programa mensual                    → st_get_program
   analyze_progress                    → st_analyze_workout, st_compare_planned_vs_done,
                                        st_analyze_progress
   generate_plan                       → st_plan_template
@@ -48,8 +49,14 @@ def register_strength_tools(mcp, loader: Callable[[], tuple[dict, dict, dict]] |
                             today: Callable | None = None) -> dict[str, Callable]:
     def load() -> tuple[dict, dict, dict]:
         if loader:
-            return loader()
+            return loader()[:3]
         return sm.load_exercises(), sm.load_workouts(), sm.load_media()
+
+    def load_programs() -> dict:
+        if loader:
+            data = loader()
+            return data[3] if len(data) > 3 else {}
+        return sm.load_programs()
 
     tools: dict[str, Callable] = {}
 
@@ -136,8 +143,7 @@ def register_strength_tools(mcp, loader: Callable[[], tuple[dict, dict, dict]] |
             v = sm.planned_volume(w, ex)
             rows.append({"workout_id": w["workout_id"], "nombre": w["name"], "estado": w["status"],
                          "revision": w.get("review_status"), "bloques": len(w["blocks"]),
-                         "series": v["totales"]["series"], "duracion_min": round(v["duracion_estimada_s"] / 60)
-                         if v["duracion_estimada_s"] else None,
+                         "series": v["totales"]["series"], "duracion_estimada_min": sm.duration_range_minutes(w),
                          "pendiente": (w.get("source") or {}).get("pending")})
         return {"fuente": "manada_biblioteca", "count": len(rows), "sesiones": rows}
 
@@ -150,6 +156,32 @@ def register_strength_tools(mcp, loader: Callable[[], tuple[dict, dict, dict]] |
         out["ejercicios_resueltos"] = {p["exercise_id"]: ex.get(p["exercise_id"], {}).get("name_es")
                                        for b in w["blocks"] for p in b.get("exercises") or []}
         return out
+
+    @tool
+    async def st_get_program(program_id: str | None = None) -> dict:
+        """Programas de fuerza (mesociclos): sesiones por semana y día, variable que progresa cada semana
+        y duración estimada de cada sesión. Sin program_id, lista los programas. Solo lectura."""
+        _, wk, _ = load()
+        progs = load_programs()
+        if not program_id:
+            return {"count": len(progs), "programas": [{"program_id": p["program_id"], "nombre": p["name"],
+                                                         "fase": p["phase"], "revision": p.get("review_status"),
+                                                         "semanas": len(p["weeks"])} for p in progs.values()]}
+        if program_id not in progs:
+            raise sm.StrengthError(f"No existe el programa {program_id}.")
+        p = progs[program_id]
+        semanas = []
+        for w in p["weeks"]:
+            semanas.append({"semana": w["week"], "variable_que_progresa": w.get("variable_que_progresa"),
+                            "nota": w.get("nota"),
+                            "sesiones": [{"dia": s["day"], "workout_id": s["workout_id"],
+                                          "nombre": wk.get(s["workout_id"], {}).get("name"),
+                                          "duracion_estimada_min": sm.duration_range_minutes(wk[s["workout_id"]])
+                                          if s["workout_id"] in wk else None} for s in w["sessions"]]})
+        return {"program_id": program_id, "nombre": p["name"], "fase": p["phase"], "revision": p.get("review_status"),
+                "material": p.get("equipment"), "minutos_objetivo": p.get("target_minutes"), "semanas": semanas,
+                "errores": sm.validate_program(p, wk),
+                "nota": "Duración estimada con 3–4 s por repetición; no es un dato medido."}
 
     @tool
     async def st_validate_workout(workout: dict) -> dict:

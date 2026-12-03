@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-UPP-005",
+  "name_original": "Flexión de brazos",
+  "name_es": "Flexión de brazos (rodillas o completa)",
+  "name_en": "Push-up (knee or full)",
+  "aliases": [],
+  "categories": [
+    "04"
+  ],
+  "tags": [],
+  "primary_muscle": "pectoral",
+  "secondary_muscles": [],
+  "movement_pattern": "empuje_horizontal",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [
+    "colchoneta"
+  ],
+  "default_mode": "reps",
+  "instructions": [],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Programa WOLFPACK Fuerza Parque (propuesta de Claude Code, 2026-12-03)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "movement_pattern",
+      "categories",
+      "difficulty",
+      "sports"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

@@ -7,15 +7,16 @@ Procedimiento para agentes (SKILL): WOLFPACK BRAIN → `06_SKILLS/wolfpack-stren
 ## Qué agrega
 | Archivo | Qué hace |
 |---|---|
-| `strength/schemas/*.schema.json` | Esquemas JSON 1.0: ejercicio, sesión, perfil/registro del atleta y medios |
+| `strength/schemas/*.schema.json` | Esquemas JSON 1.0: ejercicio, sesión, programa, perfil/registro del atleta y medios |
 | `strength/library/exercises/` | Biblioteca maestra (un JSON por ejercicio, independiente de plataformas) |
-| `strength/library/workouts/` | Sesiones. `WP-STR-001` = Fuerza WOLFPACK 1 (referencia parcial) |
+| `strength/library/workouts/` | Sesiones. `WP-STR-001` = Fuerza WOLFPACK 1 (completa, original de TrainingPeaks); `WP-STR-002…009` = programa Parque |
+| `strength/library/programs/` | Programas por semanas. `WP-PRG-001` = WOLFPACK Fuerza Parque · Mes 1 |
 | `strength/library/media/` | Videos e imágenes propios o autorizados (enlaces, nunca archivos) |
 | `strength/templates/` | Plantillas de ejercicio, sesión y semana |
 | `strength_model.py` | Carga, validación, volumen planificado y ejecutado, progreso, periodización |
 | `strength_intervals.py` | Adaptador sesión WOLFPACK → evento WeightTraining de Intervals (sin red) |
-| `strength_tools.py` | 12 herramientas MCP `st_*` (lectura, validación y simulación) |
-| `tests/test_strength.py` | 24 pruebas |
+| `strength_tools.py` | 13 herramientas MCP `st_*` (lectura, validación y simulación) |
+| `tests/test_strength.py` | 27 pruebas |
 
 Nada de lo existente (`tp_*`, `wp_*`, `iv_*`) cambia. `server.py` solo registra `register_strength_tools`.
 
@@ -26,7 +27,7 @@ Nada de lo existente (`tp_*`, `wp_*`, `iv_*`) cambia. `server.py` solo registra 
 | create / update exercise | `st_draft_exercise` (valida, detecta duplicados, propone id) | No: se guarda por PR |
 | list / create / validate workout | `st_list_workouts`, `st_get_workout`, `st_validate_workout` | No |
 | analyze progress | `st_analyze_workout`, `st_compare_planned_vs_done`, `st_analyze_progress` | No |
-| generate plan | `st_plan_template` (rangos por fase, sin kg) | No |
+| generate plan | `st_plan_template` (rangos por fase, sin kg), `st_get_program` (programa mensual) | No |
 | assign / sync Intervals | `st_preview_intervals` → `iv_upsert_workouts` | Solo `iv_upsert_workouts`, con sus 7 candados |
 | athlete history | Pendiente: necesita las tablas de fuerza de MANADA (ver abajo) | — |
 
@@ -41,6 +42,15 @@ No hay un segundo camino de escritura a Intervals: se reutiliza `iv_upsert_worko
   se reportan aparte (`fuera_del_tonelaje`).
 - Planificado y ejecutado se calculan por separado. Las cifras de la fuente (`declared_metrics`) se guardan tal cual.
 - Una sesión con bloques `pendiente_recuperar` no puede estar `completa` y no se publica sin `allow_partial=True`.
+
+## Biblioteca (2026-12-03)
+- 36 ejercicios, todos `por_validar`: 6 originales de A–B, 10 de los bloques C–E de Fuerza WOLFPACK 1 y 20 para el programa Parque.
+- **WP-STR-001 Fuerza WOLFPACK 1, completa:** 16 ejercicios, 36 series, 221 repeticiones (201 + 20 por lado), igual que
+  TrainingPeaks. Tonelaje calculado 972 kg; TrainingPeaks declara 2.820 kg con un método desconocido (se guarda aparte).
+  Las cargas son las de la sesión grupal original, no prescripciones individuales.
+- **WP-PRG-001 WOLFPACK Fuerza Parque · Mes 1:** miércoles y viernes, 4 semanas, solo colchoneta, banda larga, mini banda y
+  cauchos de natación. Progresión de una variable por semana: base → series (2 → 3 rondas) → descanso (pausas más cortas) →
+  descarga. Duración estimada 33–47 min (3–4 s por repetición). Dosis por RIR, sin kg.
 
 ## Compatibilidad con Intervals.icu (verificado 2026-12-03)
 | Capacidad | Estado | Fuente |
@@ -69,7 +79,7 @@ El texto evita líneas que empiecen con `-` o terminen en `Nx` para que Interval
 - `MANADA_STRENGTH_URL` (opcional): base del enlace a la sesión en MANADA, p. ej. `https://…/manada/fuerza`.
 
 ## Pendientes
-- Recuperar el bloque C de Fuerza WOLFPACK 1 cuando TrainingPeaks vuelva a responder (hoy HTTP 402).
+- Validar con el coach el programa Parque y su fecha de inicio antes de publicarlo.
 - Validar con el coach los 6 ejercicios (`por_validar`) y los campos propuestos por IA (`fields_proposed_by_ai`).
 - Identificar videos propios en el banco de contenidos y registrarlos en `strength/library/media`.
 - Primera publicación real: solo con aprobación del CEO y comprobando en un reloj.

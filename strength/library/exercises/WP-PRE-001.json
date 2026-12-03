@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-PRE-001",
+  "name_original": "Rotación externa de hombro con banda",
+  "name_es": "Rotación externa de hombro con banda",
+  "name_en": "Banded shoulder external rotation",
+  "aliases": [],
+  "categories": [
+    "08",
+    "09"
+  ],
+  "tags": [],
+  "primary_muscle": "manguito rotador",
+  "secondary_muscles": [],
+  "movement_pattern": "estabilidad",
+  "sports": [
+    "natacion",
+    "triatlon"
+  ],
+  "difficulty": "inicial",
+  "equipment": [
+    "banda elástica larga"
+  ],
+  "default_mode": "reps_per_side",
+  "instructions": [],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Programa WOLFPACK Fuerza Parque (propuesta de Claude Code, 2026-12-03)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "movement_pattern",
+      "categories",
+      "difficulty",
+      "sports"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

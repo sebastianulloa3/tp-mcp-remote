@@ -75,6 +75,11 @@ def load_media(lib: Path = LIB) -> dict[str, dict]:
     return {m["media_id"]: m for m in _read_dir(lib / "media")}
 
 
+def load_programs(lib: Path = LIB) -> dict[str, dict]:
+    path = lib / "programs"
+    return {p["program_id"]: p for p in _read_dir(path)} if path.exists() else {}
+
+
 # ---------------------------------------------------------------- validación
 def validate_exercise(ex: dict, existing: dict[str, dict] | None = None) -> list[str]:
     """Errores de un ejercicio. Con `existing`, detecta duplicados por id o por nombre."""
@@ -278,6 +283,64 @@ def block_duration_seconds(b: dict) -> int | None:
         s = int(p.get("sets") or 1)
         total += s * p["duration_seconds"] + (s - 1) * (p.get("rest_seconds") or 0)
     return total
+
+
+def estimate_duration_seconds(w: dict, seconds_per_rep: float = 3.0, transitions_s: int = 180) -> int | None:
+    """Duración estimada de la sesión completa (incluye bloques por repeticiones).
+    Supone `seconds_per_rep` por repetición (las de 'por lado' cuentan doble) y `transitions_s`
+    para cambiar de bloque. Es una estimación para planificar, no un dato medido."""
+    total = transitions_s
+    for b in w.get("blocks") or []:
+        if b.get("status") == "pendiente_recuperar":
+            return None
+        if b.get("duration_seconds"):
+            total += int(b["duration_seconds"])
+            continue
+        exs = b.get("exercises") or []
+        grouped = b.get("type") in GROUPED
+        per_round = 0.0
+        for p in exs:
+            work = p.get("duration_seconds") or seconds_per_rep * (p.get("reps") or 2 * (p.get("reps_per_side") or 0))
+            sets = 1 if grouped else int(p.get("sets") or 1)
+            per_round += sets * work + (0 if grouped else (sets - 1) * (p.get("rest_seconds") or 0))
+        rounds = int(b.get("rounds") or 1) if grouped else 1
+        per_round += (b.get("rest_between_exercises_seconds") or 0) * max(len(exs) - 1, 0)
+        total += rounds * per_round + (rounds - 1) * (b.get("rest_between_rounds_seconds") or 0)
+    return int(round(total))
+
+
+def duration_range_minutes(w: dict) -> list[int] | None:
+    lo, hi = estimate_duration_seconds(w, 3.0), estimate_duration_seconds(w, 4.0)
+    return None if lo is None else [round(lo / 60), round(hi / 60)]
+
+
+def validate_program(prog: dict, workouts: dict[str, dict]) -> list[str]:
+    err = []
+    if prog.get("schema_version") != SCHEMA_VERSION:
+        err.append(f"schema_version debe ser '{SCHEMA_VERSION}'")
+    if prog.get("phase") not in PHASES:
+        err.append("fase desconocida")
+    seen = set()
+    weeks = prog.get("weeks") or []
+    for wk in weeks:
+        for s in wk.get("sessions") or []:
+            if s["workout_id"] not in workouts:
+                err.append(f"semana {wk['week']}: {s['workout_id']} no existe")
+            if s["workout_id"] in seen:
+                err.append(f"semana {wk['week']}: {s['workout_id']} repetida")
+            seen.add(s["workout_id"])
+    variables = [wk.get("variable_que_progresa") for wk in weeks]
+    if any(v and v not in PROGRESSION_VARIABLES for v in variables):
+        err.append("variable de progresión desconocida")
+    tm = prog.get("target_minutes")
+    if tm:
+        for wk in weeks:
+            for s in wk.get("sessions") or []:
+                w = workouts.get(s["workout_id"])
+                r = duration_range_minutes(w) if w else None
+                if r and r[0] > tm[1]:
+                    err.append(f"{s['workout_id']}: {r[0]}–{r[1]} min supera el objetivo de {tm[0]}–{tm[1]} min")
+    return err
 
 
 # ---------------------------------------------------------------- ejecutado

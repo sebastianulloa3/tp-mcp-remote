@@ -37,6 +37,15 @@ def ref(lib):
     return copy.deepcopy(lib[1]["WP-STR-001"])
 
 
+def partial(lib):
+    """Fuerza WOLFPACK 1 como estaba antes de recuperar C, D y E: caso de referencia parcial."""
+    w = ref(lib)
+    w["status"] = "partial_reference"
+    w["blocks"] = w["blocks"][:2] + [{"id": "C", "order": 3, "type": "circuit", "name": "Circuito 1",
+                                      "status": "pendiente_recuperar", "exercises": []}]
+    return w
+
+
 # ---------------------------------------------------------------- esquemas y biblioteca
 def test_schemas_are_json_and_versioned():
     for p in (ROOT / "schemas").glob("*.json"):
@@ -53,11 +62,15 @@ def test_library_conforms_to_json_schema(lib):
         jsonschema.validate(e, schemas["exercise"])
     for w in lib[1].values():
         jsonschema.validate(w, schemas["workout"])
+    prog = json.loads((ROOT / "schemas" / "program.schema.json").read_text())
+    for p in sm.load_programs().values():
+        jsonschema.validate(p, prog)
 
 
 def test_library_exercises_valid_and_unique(lib):
     ex = lib[0]
-    assert set(ex) == {"WP-MOB-001", "WP-MOB-002", "WP-CORE-001", "WP-CORE-002", "WP-CORE-003", "WP-CORE-004"}
+    assert len(ex) == 36
+    assert {"WP-MOB-001", "WP-CORE-004", "WP-UPP-004", "WP-SWM-001"} <= set(ex)
     for eid, e in ex.items():
         others = {k: v for k, v in ex.items() if k != eid}
         assert sm.validate_exercise(e, others) == [], eid
@@ -70,32 +83,38 @@ def test_definition_separated_from_prescription(lib):
 
 
 # ---------------------------------------------------------------- sesión de referencia
-def test_reference_is_partial_and_c_not_invented(lib):
+def test_reference_complete_matches_trainingpeaks(lib):
     w = ref(lib)
     res = sm.validate_workout(w, lib[0])
     assert res["valid"], res
-    assert w["status"] == "partial_reference"
-    c = next(b for b in w["blocks"] if b["id"] == "C")
-    assert c["status"] == "pendiente_recuperar" and c["exercises"] == []
+    assert w["status"] == "completa" and not w["source"]["pending"]
+    t = sm.planned_volume(w, lib[0])["totales"]
+    d = w["source"]["declared_metrics"]
+    assert t["ejercicios"] == d["exercises"] == 16
+    assert t["series"] == d["sets"] == 36          # circuitos: rondas, no rondas x series
+    assert t["repeticiones"] + t["repeticiones_por_lado"] == d["reps"] == 221
+    assert t["tonelaje_kg"] == 972.0               # TrainingPeaks declara 2.820 kg con otro método: se guarda aparte
+
+
+def test_partial_reference_not_invented(lib):
+    w = partial(lib)
+    res = sm.validate_workout(w, lib[0])
+    assert res["valid"], res
     assert any("pendientes" in x for x in res["warnings"])
-
-
-def test_reference_volume_rounds_not_double_counted(lib):
-    v = sm.planned_volume(ref(lib), lib[0])
+    v = sm.planned_volume(w, lib[0])
     t = v["totales"]
     assert t["ejercicios"] == 6
-    assert t["series"] == 2 + 8            # A: 1+1; B: 4 ejercicios × 2 rondas
-    assert t["repeticiones"] == 0
+    assert t["series"] == 2 + 8            # A: 1+1; B: 4 ejercicios x 2 rondas
     assert t["repeticiones_por_lado"] == 20
     assert t["segundos_trabajo"] == 8 * 30
-    assert t["tonelaje_kg"] == 0           # peso corporal / tiempo: sin tonelaje
-    assert len(v["fuera_del_tonelaje"]) == 6
+    assert t["tonelaje_kg"] == 0
     assert v["por_bloque"][1]["duracion_s"] == 2 * (4 * 30 + 3 * 10) + 30
-    assert v["duracion_estimada_s"] is None  # falta el bloque C
+    assert v["duracion_estimada_s"] is None
+    assert sm.estimate_duration_seconds(w) is None
 
 
 def test_completa_with_pending_block_is_rejected(lib):
-    w = ref(lib)
+    w = partial(lib)
     w["status"] = "completa"
     assert not sm.validate_workout(w, lib[0])["valid"]
 
@@ -157,7 +176,7 @@ def test_planned_vs_done(lib):
              "duration_seconds": 30} for i in range(1, 5) for r in (1, 2)]
     sets[-1]["completed"] = False
     sets += [{"label": "A1", "exercise_id": "WP-MOB-001", "set_index": 1, "completed": True, "reps_per_side": 10}]
-    res = sm.compare_planned_vs_done(ref(lib), {"workout_id": "WP-STR-001", "date": "2026-12-03", "sets": sets},
+    res = sm.compare_planned_vs_done(partial(lib), {"workout_id": "WP-STR-001", "date": "2026-12-03", "sets": sets},
                                      lib[0])
     assert res["planificado"]["series"] == 10
     assert res["ejecutado"]["series_hechas"] == 8
@@ -182,7 +201,7 @@ def test_plan_template_one_variable_and_deload():
 
 # ---------------------------------------------------------------- adaptador Intervals
 def test_intervals_partial_blocked_by_default(lib):
-    res = si.build_intervals_session(ref(lib), "2026-12-10", lib[0], today=date(2026, 12, 3))
+    res = si.build_intervals_session(partial(lib), "2026-12-10", lib[0], today=date(2026, 12, 3))
     assert not res["publicable"]
     assert any("parcial" in b for b in res["bloqueos"])
     assert res["compatibilidad"]["sincronizacion_nativa"] is False
@@ -190,7 +209,7 @@ def test_intervals_partial_blocked_by_default(lib):
 
 def test_intervals_session_shape_and_text(lib, monkeypatch):
     monkeypatch.delenv("MANADA_STRENGTH_URL", raising=False)
-    res = si.build_intervals_session(ref(lib), "2026-12-10", lib[0], allow_partial=True, today=date(2026, 12, 3))
+    res = si.build_intervals_session(partial(lib), "2026-12-10", lib[0], allow_partial=True, today=date(2026, 12, 3))
     assert res["publicable"]
     s = res["session"]
     assert set(s) == {"date", "type", "name", "description", "key"}
@@ -218,13 +237,13 @@ def test_intervals_url_from_env(lib, monkeypatch):
 
 # ---------------------------------------------------------------- herramientas MCP
 def test_tools_read_paths(tools):
-    assert run(tools["st_list_exercises"](category="02"))["count"] == 4
+    assert run(tools["st_list_exercises"](category="02"))["count"] == 9  # 8 de core + marcha en puente (etiqueta 02)
     assert run(tools["st_search_exercises"]("crunch"))["ejercicios"][0]["exercise_id"] == "WP-CORE-004"
     assert run(tools["st_search_exercises"]("hollow body"))["count"] == 1
     ws = run(tools["st_list_workouts"]())
-    assert ws["sesiones"][0]["estado"] == "partial_reference"
+    assert ws["count"] == 9 and {s["estado"] for s in ws["sesiones"]} == {"completa", "borrador"}
     an = run(tools["st_analyze_workout"]("WP-STR-001"))
-    assert an["cifras_de_la_fuente"]["sets"] == 36 and an["totales"]["series"] == 10
+    assert an["cifras_de_la_fuente"]["sets"] == 36 and an["totales"]["series"] == 36
     assert run(tools["st_get_exercise"]("WP-CORE-001"))["media_resuelta"] == []
 
 
@@ -234,7 +253,7 @@ def test_tool_draft_exercise_does_not_write(tools, lib):
                                           "categories": ["03", "08"],
                                           "source": {"author": "WOLFPACK SXH", "origin": "prueba"}},
                                          prefix="CORE"))
-    assert res["valido"] and res["ejercicio"]["exercise_id"] == "WP-CORE-005" and res["escrito"] is False
+    assert res["valido"] and res["ejercicio"]["exercise_id"] == "WP-CORE-009" and res["escrito"] is False
     assert sorted(p.name for p in (ROOT / "library" / "exercises").glob("*.json")) == before
     dup = run(tools["st_draft_exercise"]({"name_original": "Doble crunch", "name_es": "Doble crunch",
                                           "categories": ["02"], "source": {"author": "x", "origin": "y"}},
@@ -253,3 +272,39 @@ def test_no_tool_writes():
     src = inspect.getsource(st) + inspect.getsource(si) + inspect.getsource(sm)
     for bad in ("httpx", "write_text(", "open(", ".post(", ".put("):
         assert bad not in src, bad
+
+
+# ---------------------------------------------------------------- programa parque
+def test_park_program_valid_and_in_time(lib):
+    progs = sm.load_programs()
+    p = progs["WP-PRG-001"]
+    assert sm.validate_program(p, lib[1]) == []
+    assert [w["variable_que_progresa"] for w in p["weeks"]] == [None, "series", "descanso", None]
+    banned = {"mancuernas", "step"}
+    for w in p["weeks"]:
+        for s in w["sessions"]:
+            wk = lib[1][s["workout_id"]]
+            assert sm.validate_workout(wk, lib[0])["valid"], s
+            lo, hi = sm.duration_range_minutes(wk)
+            assert 33 <= lo and hi <= 47, (s["workout_id"], lo, hi)
+            for b in wk["blocks"]:
+                for pr in b["exercises"]:
+                    assert not banned & set(lib[0][pr["exercise_id"]]["equipment"]), pr
+                    assert "load_kg" not in pr  # dosis por RIR, nunca kg iguales para todos
+
+
+def test_park_progression_one_variable(lib):
+    w1, w2, w3 = (lib[1][i] for i in ("WP-STR-002", "WP-STR-004", "WP-STR-006"))
+    c = lambda w: next(b for b in w["blocks"] if b["id"] == "C")
+    assert (c(w1)["rounds"], c(w2)["rounds"], c(w3)["rounds"]) == (2, 3, 3)
+    assert c(w1)["exercises"][0]["reps"] == c(w2)["exercises"][0]["reps"] == c(w3)["exercises"][0]["reps"]
+    assert c(w2)["rest_between_rounds_seconds"] > c(w3)["rest_between_rounds_seconds"]
+
+
+def test_tool_get_program(lib):
+    data = lib + (sm.load_programs(),)
+    tools = st.register_strength_tools(FakeMCP(), loader=lambda: data)
+    assert run(tools["st_get_program"]())["count"] == 1
+    p = run(tools["st_get_program"]("WP-PRG-001"))
+    assert p["errores"] == [] and len(p["semanas"]) == 4
+    assert p["semanas"][1]["sesiones"][0]["duracion_estimada_min"][1] <= 47

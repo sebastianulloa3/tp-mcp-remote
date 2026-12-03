@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-RUN-001",
+  "name_original": "Elevación de talones a una pierna",
+  "name_es": "Elevación de talones a una pierna",
+  "name_en": "Single-leg calf raise",
+  "aliases": [],
+  "categories": [
+    "11",
+    "08",
+    "05"
+  ],
+  "tags": [],
+  "primary_muscle": "soleo / gemelo",
+  "secondary_muscles": [],
+  "movement_pattern": "estabilidad",
+  "sports": [
+    "running",
+    "triatlon"
+  ],
+  "difficulty": "inicial",
+  "equipment": [],
+  "default_mode": "reps_per_side",
+  "instructions": [],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Programa WOLFPACK Fuerza Parque (propuesta de Claude Code, 2026-12-03)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "movement_pattern",
+      "categories",
+      "difficulty",
+      "sports"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

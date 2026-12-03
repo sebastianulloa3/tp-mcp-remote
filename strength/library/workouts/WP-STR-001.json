@@ -3,18 +3,20 @@
   "workout_id": "WP-STR-001",
   "name": "Fuerza WOLFPACK 1",
   "sport": "strength",
-  "status": "partial_reference",
+  "status": "completa",
   "review_status": "PENDING_REVIEW",
   "objective": null,
   "phase": null,
   "level": null,
   "equipment": [
-    "colchoneta"
+    "colchoneta",
+    "mancuernas",
+    "step"
   ],
-  "coach_notes": null,
+  "coach_notes": "Cargas tal como están en la sesión original de TrainingPeaks (referencia grupal). No son prescripciones individuales. D2 venía en libras (10 lb = 4,5 kg).",
   "source": {
     "platform": "TrainingPeaks",
-    "reference": "Sesión 'Fuerza WOLFPACK 1' (Strength Builder), vista en el calendario del 2026-12-02",
+    "reference": "Sesión 'Fuerza WOLFPACK 1' (Strength Builder), vista en el calendario del 2026-12-02; bloques C, D y E recuperados de capturas del CEO (2026-12-03)",
     "recovered_at": "2026-12-03",
     "declared_metrics": {
       "exercises": 16,
@@ -22,9 +24,7 @@
       "reps": 221,
       "volume_kg": 2820
     },
-    "pending": [
-      "Bloque C (Circuito 1) y los 10 ejercicios restantes: TrainingPeaks responde HTTP 402 (TSK-2026-050) y no hay respaldo en Drive. No se inventan."
-    ]
+    "pending": []
   },
   "external_ids": {
     "trainingpeaks": null,
@@ -102,9 +102,103 @@
       "type": "circuit",
       "name": "Circuito 1",
       "objective": null,
-      "status": "pendiente_recuperar",
-      "coach_notes": "Contenido pendiente de recuperar de la sesión original.",
-      "exercises": []
+      "status": "completo",
+      "rounds": 3,
+      "coach_notes": "Pausas no indicadas en la fuente.",
+      "exercises": [
+        {
+          "label": "C1",
+          "exercise_id": "WP-UNI-001",
+          "name_snapshot": "Tijera con step al frente con mancuernas",
+          "reps": 12,
+          "load_kg": 5
+        },
+        {
+          "label": "C2",
+          "exercise_id": "WP-UPP-001",
+          "name_snapshot": "Elevaciones frontales con mancuernas",
+          "reps": 6,
+          "load_kg": 7
+        },
+        {
+          "label": "C3",
+          "exercise_id": "WP-ACT-001",
+          "name_snapshot": "Marcha en puente de cadera con mancuerna arriba",
+          "reps": 6,
+          "load_kg": 7
+        },
+        {
+          "label": "C4",
+          "exercise_id": "WP-UPP-002",
+          "name_snapshot": "Elevaciones laterales con mancuernas",
+          "reps": 6,
+          "load_kg": 7
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "order": 4,
+      "type": "circuit",
+      "name": "Circuito 2",
+      "objective": null,
+      "status": "completo",
+      "rounds": 3,
+      "coach_notes": "Pausas no indicadas en la fuente.",
+      "exercises": [
+        {
+          "label": "D1",
+          "exercise_id": "WP-UNI-002",
+          "name_snapshot": "Peso muerto búlgaro en step con mancuernas",
+          "reps": 6,
+          "load_kg": 7
+        },
+        {
+          "label": "D2",
+          "exercise_id": "WP-UPP-003",
+          "name_snapshot": "Copa de tríceps unilateral con mancuerna sentado",
+          "reps": 8,
+          "load_kg": 4.5,
+          "notes": "Original: 10 lb"
+        },
+        {
+          "label": "D3",
+          "exercise_id": "WP-MOB-003",
+          "name_snapshot": "Flexor de cadera desde rodilla con extensión",
+          "reps": 12
+        },
+        {
+          "label": "D4",
+          "exercise_id": "WP-UPP-004",
+          "name_snapshot": "Remo con mancuernas agarre prono",
+          "reps": 6,
+          "load_kg": 10
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "order": 5,
+      "type": "cooldown",
+      "name": "Enfriamiento",
+      "status": "completo",
+      "duration_seconds": 600,
+      "exercises": [
+        {
+          "label": "E1",
+          "exercise_id": "WP-MOB-004",
+          "name_snapshot": "Movilidad 90 a una pierna",
+          "sets": 1,
+          "reps": 5
+        },
+        {
+          "label": "E2",
+          "exercise_id": "WP-MOB-005",
+          "name_snapshot": "Movilidad de espalda",
+          "sets": 1,
+          "reps": 10
+        }
+      ]
     }
   ]
 }

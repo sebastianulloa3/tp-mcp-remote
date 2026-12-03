@@ -138,13 +138,11 @@ def build_intervals_session(w: dict, on_date: str, exercises: dict[str, dict] | 
         blockers.append("Fecha inválida (YYYY-MM-DD).")
     base = os.environ.get("MANADA_STRENGTH_URL", "").rstrip("/")
     url = f"{base}/{w['workout_id']}" if base else None
-    vol = sm.planned_volume(w, exercises)
     session = {"date": on_date, "type": "WeightTraining", "name": w["name"].upper(),
                "description": describe(w, exercises, url),
                "key": f"fuerza:{w['workout_id']}:{on_date}"}
     return {"publicable": not blockers, "bloqueos": blockers, "avisos": warnings,
-            "session": session, "duracion_estimada_min": round(vol["duracion_estimada_s"] / 60)
-            if vol["duracion_estimada_s"] else None,
+            "session": session, "duracion_estimada_min": sm.duration_range_minutes(w),
             "compatibilidad": COMPATIBILITY,
             "siguiente_paso": "Para escribir: iv_upsert_workouts(athlete_id, expected_name, [session]) — "
                               "dry-run primero; escribir exige confirm=True, lista blanca y aprobación del CEO."}

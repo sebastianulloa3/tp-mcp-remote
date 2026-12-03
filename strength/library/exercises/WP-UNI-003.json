@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-UNI-003",
+  "name_original": "Zancada atrás alterna",
+  "name_es": "Zancada atrás alterna",
+  "name_en": "Alternating reverse lunge",
+  "aliases": [],
+  "categories": [
+    "05",
+    "03",
+    "11"
+  ],
+  "tags": [],
+  "primary_muscle": "cuadriceps",
+  "secondary_muscles": [],
+  "movement_pattern": "zancada",
+  "sports": [
+    "running",
+    "triatlon"
+  ],
+  "difficulty": "inicial",
+  "equipment": [],
+  "default_mode": "reps_per_side",
+  "instructions": [],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Programa WOLFPACK Fuerza Parque (propuesta de Claude Code, 2026-12-03)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "movement_pattern",
+      "categories",
+      "difficulty",
+      "sports"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}
