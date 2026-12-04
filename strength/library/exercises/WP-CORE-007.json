@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-CORE-007",
+  "name_original": "Bird dog",
+  "name_es": "Cuadrupedia alterna (bird dog)",
+  "name_en": "Bird dog",
+  "aliases": [],
+  "categories": [
+    "02",
+    "08"
+  ],
+  "tags": [],
+  "primary_muscle": "erectores espinales",
+  "secondary_muscles": [],
+  "movement_pattern": "antirrotacion",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [
+    "colchoneta"
+  ],
+  "default_mode": "time",
+  "instructions": [],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Programa Fuerza WOLFPACK Donde Sea (propuesta de Claude Code, 2026-12-03)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "movement_pattern",
+      "categories",
+      "difficulty",
+      "sports"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

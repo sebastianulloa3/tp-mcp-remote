@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-ACT-003",
+  "name_original": "Puente de glúteo con mini banda",
+  "name_es": "Puente de glúteo con mini banda",
+  "name_en": "Mini-band glute bridge",
+  "aliases": [],
+  "categories": [
+    "01",
+    "03"
+  ],
+  "tags": [],
+  "primary_muscle": "gluteo mayor",
+  "secondary_muscles": [],
+  "movement_pattern": "bisagra",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [
+    "mini banda",
+    "colchoneta"
+  ],
+  "default_mode": "reps",
+  "instructions": [],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Programa Fuerza WOLFPACK Donde Sea (propuesta de Claude Code, 2026-12-03)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "movement_pattern",
+      "categories",
+      "difficulty",
+      "sports"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

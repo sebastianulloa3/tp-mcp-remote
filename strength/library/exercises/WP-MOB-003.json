@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-MOB-003",
+  "name_original": "0. Flexor de cadera desde rodilla con extensión",
+  "name_es": "Flexor de cadera desde rodilla con extensión",
+  "name_en": "Half-kneeling hip flexor stretch with reach",
+  "aliases": [],
+  "categories": [
+    "00",
+    "12",
+    "11"
+  ],
+  "tags": [],
+  "primary_muscle": "flexores de cadera",
+  "secondary_muscles": [],
+  "movement_pattern": "movilidad",
+  "sports": [
+    "general"
+  ],
+  "difficulty": null,
+  "equipment": [
+    "colchoneta"
+  ],
+  "default_mode": "reps",
+  "instructions": [],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "TrainingPeaks · Fuerza WOLFPACK 1 (capturas del CEO, 2026-12-03); sesión diseñada por Diego Peña",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "movement_pattern",
+      "categories",
+      "difficulty",
+      "sports"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

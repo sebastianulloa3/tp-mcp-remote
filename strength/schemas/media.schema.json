@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wolfpack-sxh.com/schemas/strength/media/1.0",
+  "title": "WOLFPACK · Video o imagen demostrativa",
+  "description": "Un registro por demostración, reutilizable en muchos ejercicios y sesiones. Solo material propio de WOLFPACK o con autorización registrada. Se guarda el enlace, nunca el archivo.",
+  "type": "object",
+  "required": ["schema_version", "media_id", "kind", "url", "owner", "rights", "validation_status"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "media_id": {"type": "string", "pattern": "^WP-MED-[0-9]{3}$"},
+    "kind": {"enum": ["video", "imagen"]},
+    "title": {"type": "string"},
+    "url": {"type": "string", "pattern": "^https://"},
+    "host": {"enum": ["youtube_no_listado", "vimeo", "supabase_storage", "google_drive", "otro"]},
+    "duration_seconds": {"type": ["integer", "null"], "minimum": 1},
+    "owner": {"type": "string", "description": "Titular del material (p. ej. 'WOLFPACK SXH')."},
+    "rights": {"enum": ["propio", "autorizado_por_escrito"]},
+    "authorization_ref": {"type": ["string", "null"], "description": "Referencia del permiso cuando rights = autorizado_por_escrito."},
+    "athletes_visible": {"type": "boolean", "description": "Si aparece una persona identificable, debe constar su autorización de imagen.", "default": false},
+    "validation_status": {"enum": ["por_validar", "validado", "obsoleto"]}
+  }
+}

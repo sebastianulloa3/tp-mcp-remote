@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-MOB-001",
+  "name_original": "0. Movilidad articular inicial",
+  "name_es": "Movilidad articular inicial",
+  "name_en": null,
+  "aliases": [],
+  "categories": [
+    "00"
+  ],
+  "tags": [],
+  "primary_muscle": null,
+  "secondary_muscles": [],
+  "movement_pattern": "movilidad",
+  "sports": [
+    "general"
+  ],
+  "difficulty": null,
+  "equipment": [],
+  "default_mode": "reps_per_side",
+  "instructions": [],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "TrainingPeaks · Fuerza WOLFPACK 1 (captura del CEO, 2026-12-03)",
+    "fields_proposed_by_ai": []
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

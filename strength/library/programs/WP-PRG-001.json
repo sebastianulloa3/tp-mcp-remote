@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "template": "monthly-program",
+  "program_id": "WP-PRG-001",
+  "name": "Fuerza WOLFPACK Donde Sea · Mes 1 (fortalecimiento básico)",
+  "phase": "adaptacion_anatomica",
+  "review_status": "PENDING_REVIEW",
+  "days": [
+    "miercoles",
+    "viernes"
+  ],
+  "equipment": [
+    "colchoneta",
+    "banda elástica larga",
+    "mini banda",
+    "cauchos de natación"
+  ],
+  "target_minutes": [
+    35,
+    45
+  ],
+  "progression": {
+    "1": null,
+    "2": "series",
+    "3": "descanso",
+    "4": null
+  },
+  "weeks": [
+    {
+      "week": 1,
+      "variable_que_progresa": null,
+      "nota": "Semana base: aprender la técnica. RIR 4 (podrías hacer 4 más).",
+      "sessions": [
+        {
+          "day": "miercoles",
+          "workout_id": "WP-STR-002"
+        },
+        {
+          "day": "viernes",
+          "workout_id": "WP-STR-003"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "variable_que_progresa": "series",
+      "nota": "Sube solo el número de rondas de los circuitos (2 → 3). Todo lo demás igual. RIR 3–4.",
+      "sessions": [
+        {
+          "day": "miercoles",
+          "workout_id": "WP-STR-004"
+        },
+        {
+          "day": "viernes",
+          "workout_id": "WP-STR-005"
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "variable_que_progresa": "descanso",
+      "nota": "Sube solo la densidad: menos pausa (15″ → 10″ entre ejercicios y 30″ → 15″ entre rondas). Mismas rondas y repeticiones. RIR 3.",
+      "sessions": [
+        {
+          "day": "miercoles",
+          "workout_id": "WP-STR-006"
+        },
+        {
+          "day": "viernes",
+          "workout_id": "WP-STR-007"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "variable_que_progresa": null,
+      "nota": "Descarga: vuelve a 2 rondas y pausas de la semana 1, foco total en técnica. RIR 4–5.",
+      "sessions": [
+        {
+          "day": "miercoles",
+          "workout_id": "WP-STR-008"
+        },
+        {
+          "day": "viernes",
+          "workout_id": "WP-STR-009"
+        }
+      ]
+    }
+  ]
+}

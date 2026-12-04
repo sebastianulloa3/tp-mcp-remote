@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "workout_id": "WP-STR-000",
+  "name": "",
+  "sport": "strength",
+  "status": "borrador",
+  "review_status": "PENDING_REVIEW",
+  "objective": null,
+  "phase": null,
+  "level": null,
+  "equipment": [],
+  "coach_notes": null,
+  "source": {
+    "platform": "MANADA"
+  },
+  "blocks": [
+    {
+      "id": "A",
+      "order": 1,
+      "type": "warmup",
+      "name": "Warm Up",
+      "duration_seconds": 600,
+      "exercises": [
+        {
+          "label": "A1",
+          "exercise_id": "WP-MOB-001",
+          "sets": 1,
+          "reps_per_side": 10
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "order": 2,
+      "type": "straight_sets",
+      "name": "Fuerza principal",
+      "exercises": [
+        {
+          "label": "B1",
+          "exercise_id": "WP-XXX-000",
+          "sets": 3,
+          "reps": 8,
+          "rir": 3,
+          "rest_seconds": 90
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "order": 3,
+      "type": "circuit",
+      "name": "Circuito",
+      "rounds": 2,
+      "rest_between_exercises_seconds": 15,
+      "rest_between_rounds_seconds": 60,
+      "exercises": [
+        {
+          "label": "C1",
+          "exercise_id": "WP-XXX-000",
+          "reps": 12
+        },
+        {
+          "label": "C2",
+          "exercise_id": "WP-XXX-000",
+          "duration_seconds": 30
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "order": 4,
+      "type": "cooldown",
+      "name": "Cool Down",
+      "duration_seconds": 300,
+      "exercises": []
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-UNI-001",
+  "name_original": "0. Tijera con step al frente con mancuernas",
+  "name_es": "Tijera con step al frente con mancuernas",
+  "name_en": "Dumbbell step-forward lunge",
+  "aliases": [],
+  "categories": [
+    "05",
+    "03"
+  ],
+  "tags": [],
+  "primary_muscle": "cuadriceps",
+  "secondary_muscles": [],
+  "movement_pattern": "zancada",
+  "sports": [
+    "general"
+  ],
+  "difficulty": null,
+  "equipment": [
+    "mancuernas",
+    "step"
+  ],
+  "default_mode": "reps",
+  "instructions": [],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "TrainingPeaks · Fuerza WOLFPACK 1 (capturas del CEO, 2026-12-03); sesión diseñada por Diego Peña",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "movement_pattern",
+      "categories",
+      "difficulty",
+      "sports"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

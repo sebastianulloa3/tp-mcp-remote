@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wolfpack-sxh.com/schemas/strength/workout/1.0",
+  "title": "WOLFPACK · Sesión de fuerza",
+  "description": "Modelo interno de MANADA. NO es el formato de la API de Intervals.icu: el adaptador strength_intervals.py lo traduce. Regla de volumen: en bloques agrupados (superset, triset, circuit, tabata, emom, amrap) las series de cada ejercicio salen de 'rounds' del bloque y la prescripción no lleva 'sets'; en bloques de series tradicionales cada ejercicio lleva 'sets' y el bloque no lleva 'rounds'. Así nunca se multiplica dos veces.",
+  "type": "object",
+  "required": ["schema_version", "workout_id", "name", "sport", "status", "blocks"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "workout_id": {"type": "string", "pattern": "^WP-STR-[0-9]{3}$"},
+    "name": {"type": "string", "minLength": 1},
+    "sport": {"const": "strength"},
+    "status": {"enum": ["borrador", "partial_reference", "completa"], "description": "partial_reference: falta contenido de la fuente; no se declara migrada."},
+    "review_status": {"enum": ["PENDING_REVIEW", "CONFIRMED", "SUPERSEDED"]},
+    "objective": {"type": ["string", "null"]},
+    "phase": {"$ref": "#/$defs/phase"},
+    "level": {"enum": [null, "inicial", "intermedio", "avanzado"]},
+    "equipment": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "coach_notes": {"type": ["string", "null"]},
+    "source": {
+      "type": "object", "additionalProperties": false, "required": ["platform"],
+      "properties": {
+        "platform": {"type": "string"},
+        "reference": {"type": "string"},
+        "recovered_at": {"type": "string", "format": "date"},
+        "declared_metrics": {
+          "type": "object", "additionalProperties": false,
+          "description": "Cifras que muestra la fuente. Se guardan tal cual, sin recalcular.",
+          "properties": {
+            "exercises": {"type": "integer"}, "sets": {"type": "integer"},
+            "reps": {"type": "integer"}, "volume_kg": {"type": "number"}
+          }
+        },
+        "pending": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "external_ids": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"trainingpeaks": {"type": ["string", "integer", "null"]}, "intervals": {"type": ["string", "integer", "null"]}}
+    },
+    "blocks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/block"}}
+  },
+  "$defs": {
+    "phase": {"enum": [null, "adaptacion_anatomica", "desarrollo_fuerza", "fuerza_maxima", "transferencia", "mantenimiento", "descarga", "semana_competitiva", "recuperacion_post_competencia"]},
+    "block": {
+      "type": "object", "required": ["id", "order", "type", "name", "exercises"], "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[A-Z]$"},
+        "order": {"type": "integer", "minimum": 1},
+        "type": {"enum": ["warmup", "mobility", "activation", "core", "straight_sets", "superset", "triset", "circuit", "tabata", "emom", "amrap", "max_strength", "strength_endurance", "power", "cooldown"]},
+        "name": {"type": "string"},
+        "objective": {"type": ["string", "null"]},
+        "status": {"enum": ["completo", "pendiente_recuperar"], "default": "completo"},
+        "rounds": {"type": "integer", "minimum": 1},
+        "duration_seconds": {"type": "integer", "minimum": 1},
+        "work_seconds": {"type": "integer", "minimum": 1, "description": "Tabata/EMOM: trabajo por intervalo."},
+        "rest_between_exercises_seconds": {"type": "integer", "minimum": 0},
+        "rest_between_rounds_seconds": {"type": "integer", "minimum": 0},
+        "coach_notes": {"type": ["string", "null"]},
+        "exercises": {"type": "array", "items": {"$ref": "#/$defs/prescription"}}
+      }
+    },
+    "prescription": {
+      "type": "object", "required": ["label", "exercise_id"], "additionalProperties": false,
+      "description": "Prescripción individual del ejercicio dentro de la sesión. Ningún parámetro es obligatorio salvo la etiqueta y el ejercicio; al menos uno de reps, reps_per_side, duration_seconds o distance_m.",
+      "properties": {
+        "label": {"type": "string", "pattern": "^[A-Z][0-9]{1,2}$"},
+        "exercise_id": {"type": "string", "pattern": "^WP-[A-Z]{2,5}-[0-9]{3}$"},
+        "name_snapshot": {"type": "string", "description": "Nombre visible al momento de crear la sesión (solo lectura humana)."},
+        "sets": {"type": "integer", "minimum": 1},
+        "reps": {"type": "integer", "minimum": 1},
+        "reps_per_side": {"type": "integer", "minimum": 1},
+        "duration_seconds": {"type": "integer", "minimum": 1},
+        "distance_m": {"type": "number", "exclusiveMinimum": 0},
+        "load_kg": {"type": "number", "exclusiveMinimum": 0, "description": "Carga individual. Nunca se copia la misma a todos los atletas."},
+        "percent_1rm": {"type": "number", "exclusiveMinimum": 0, "maximum": 110},
+        "rpe": {"type": "number", "minimum": 1, "maximum": 10},
+        "rir": {"type": "integer", "minimum": 0, "maximum": 10},
+        "tempo": {"type": "string", "pattern": "^[0-9X]{4}$", "description": "Excéntrica-pausa-concéntrica-pausa, p. ej. 3010."},
+        "rest_seconds": {"type": "integer", "minimum": 0},
+        "laterality": {"enum": ["bilateral", "unilateral", "alternado"]},
+        "notes": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-MOB-004",
+  "name_original": "0.5 Movilidad 90 a una pierna",
+  "name_es": "Movilidad 90 a una pierna",
+  "name_en": null,
+  "aliases": [],
+  "categories": [
+    "00",
+    "12"
+  ],
+  "tags": [],
+  "primary_muscle": null,
+  "secondary_muscles": [],
+  "movement_pattern": "movilidad",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [
+    "colchoneta"
+  ],
+  "default_mode": "reps",
+  "instructions": [],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "TrainingPeaks · Fuerza WOLFPACK 1 (capturas del CEO, 2026-12-03); sesión diseñada por Diego Peña",
+    "fields_proposed_by_ai": []
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

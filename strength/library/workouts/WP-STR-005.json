@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "workout_id": "WP-STR-005",
+  "name": "Fuerza WOLFPACK Donde Sea · Viernes · S2",
+  "sport": "strength",
+  "status": "borrador",
+  "review_status": "PENDING_REVIEW",
+  "objective": "Fuerza unilateral, empuje, pie-tobillo y core antirrotación",
+  "phase": "adaptacion_anatomica",
+  "level": "inicial",
+  "equipment": [
+    "colchoneta",
+    "banda elástica larga",
+    "mini banda",
+    "cauchos de natación"
+  ],
+  "coach_notes": "Semana 2: Sube solo el número de rondas de los circuitos (2 → 3). Todo lo demás igual. RIR 3–4. Banda o caucho con una tensión que te deje terminar cada serie con 3 repeticiones en reserva. Si la técnica se rompe, baja la tensión o el rango.",
+  "source": {
+    "platform": "MANADA",
+    "reference": "Programa Fuerza WOLFPACK Donde Sea (propuesta de Claude Code, 2026-12-03)"
+  },
+  "blocks": [
+    {
+      "id": "A",
+      "order": 1,
+      "type": "warmup",
+      "name": "Calentamiento",
+      "duration_seconds": 300,
+      "status": "completo",
+      "exercises": [
+        {
+          "label": "A1",
+          "exercise_id": "WP-MOB-001",
+          "sets": 1,
+          "reps_per_side": 10
+        },
+        {
+          "label": "A2",
+          "exercise_id": "WP-MOB-002",
+          "sets": 1,
+          "reps_per_side": 10
+        },
+        {
+          "label": "A3",
+          "exercise_id": "WP-ACT-002",
+          "sets": 1,
+          "reps_per_side": 10
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "order": 2,
+      "type": "circuit",
+      "name": "Core y estabilidad",
+      "status": "completo",
+      "rounds": 2,
+      "work_seconds": 30,
+      "rest_between_exercises_seconds": 10,
+      "rest_between_rounds_seconds": 30,
+      "coach_notes": "Tipo tabata: trabajo / 10″ de pausa / 30″ entre rondas. En la plancha lateral alterna el lado en cada ronda.",
+      "exercises": [
+        {
+          "label": "B1",
+          "exercise_id": "WP-CORE-005",
+          "duration_seconds": 30
+        },
+        {
+          "label": "B2",
+          "exercise_id": "WP-CORE-006",
+          "duration_seconds": 30
+        },
+        {
+          "label": "B3",
+          "exercise_id": "WP-CORE-007",
+          "duration_seconds": 30
+        },
+        {
+          "label": "B4",
+          "exercise_id": "WP-CORE-008",
+          "duration_seconds": 30
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "order": 3,
+      "type": "circuit",
+      "name": "Circuito 1",
+      "status": "completo",
+      "rounds": 3,
+      "rest_between_exercises_seconds": 15,
+      "rest_between_rounds_seconds": 30,
+      "coach_notes": null,
+      "exercises": [
+        {
+          "label": "C1",
+          "exercise_id": "WP-UNI-004",
+          "reps_per_side": 8,
+          "rir": 3
+        },
+        {
+          "label": "C2",
+          "exercise_id": "WP-UPP-005",
+          "reps": 12,
+          "rir": 3
+        },
+        {
+          "label": "C3",
+          "exercise_id": "WP-UNI-005",
+          "reps_per_side": 8,
+          "rir": 3
+        },
+        {
+          "label": "C4",
+          "exercise_id": "WP-RUN-001",
+          "reps_per_side": 8,
+          "rir": 3
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "order": 4,
+      "type": "circuit",
+      "name": "Circuito 2",
+      "status": "completo",
+      "rounds": 3,
+      "rest_between_exercises_seconds": 15,
+      "rest_between_rounds_seconds": 30,
+      "coach_notes": "Ancla los cauchos en un poste o árbol firme, a la altura del pecho.",
+      "exercises": [
+        {
+          "label": "D1",
+          "exercise_id": "WP-UNI-006",
+          "reps_per_side": 8,
+          "rir": 3
+        },
+        {
+          "label": "D2",
+          "exercise_id": "WP-SWM-003",
+          "reps": 12,
+          "rir": 3
+        },
+        {
+          "label": "D3",
+          "exercise_id": "WP-MOB-003",
+          "reps_per_side": 5
+        },
+        {
+          "label": "D4",
+          "exercise_id": "WP-UPP-007",
+          "reps": 12,
+          "rir": 3
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "order": 5,
+      "type": "cooldown",
+      "name": "Enfriamiento",
+      "duration_seconds": 300,
+      "status": "completo",
+      "exercises": [
+        {
+          "label": "E1",
+          "exercise_id": "WP-MOB-004",
+          "sets": 1,
+          "reps": 5
+        },
+        {
+          "label": "E2",
+          "exercise_id": "WP-MOB-005",
+          "sets": 1,
+          "reps": 10
+        }
+      ]
+    }
+  ]
+}

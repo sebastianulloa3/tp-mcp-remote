@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wolfpack-sxh.com/schemas/strength/athlete-strength/1.0",
+  "title": "WOLFPACK · Perfil de fuerza y registro del atleta",
+  "description": "Estructura del dato individual. Los registros reales viven en MANADA (Supabase) o en Intervals, NUNCA en el repositorio ni en WOLFPACK BRAIN. Solo identificadores internos: sin cédula, teléfono, correo ni datos médicos detallados.",
+  "type": "object",
+  "required": ["schema_version", "athlete_ref"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "athlete_ref": {"type": "string", "description": "Id interno (p. ej. id de Intervals 'i123456')."},
+    "strength_experience": {"enum": [null, "ninguna", "inicial", "intermedia", "avanzada"]},
+    "is_master": {"type": ["boolean", "null"]},
+    "weekly_strength_sessions_available": {"type": ["integer", "null"], "minimum": 0, "maximum": 7},
+    "session_minutes_available": {"type": ["integer", "null"], "minimum": 10},
+    "phase": {"enum": [null, "adaptacion_anatomica", "desarrollo_fuerza", "fuerza_maxima", "transferencia", "mantenimiento", "descarga", "semana_competitiva", "recuperacion_post_competencia"]},
+    "target_event": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "properties": {"name": {"type": "string"}, "date": {"type": "string", "format": "date"}, "sport": {"type": "string"}}
+    },
+    "equipment_available": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "limitations_flag": {"type": "boolean", "description": "Hay molestias o lesiones conocidas: el coach revisa antes de prescribir. El detalle clínico no se guarda aquí."},
+    "excluded_exercises": {"type": "array", "items": {"type": "string", "pattern": "^WP-[A-Z]{2,5}-[0-9]{3}$"}, "uniqueItems": true},
+    "max_records": {
+      "type": "array",
+      "description": "1RM medidos o estimados. Cada valor exige fuente y fecha: nunca se inventa.",
+      "items": {
+        "type": "object", "required": ["exercise_id", "value_kg", "method", "date"], "additionalProperties": false,
+        "properties": {
+          "exercise_id": {"type": "string", "pattern": "^WP-[A-Z]{2,5}-[0-9]{3}$"},
+          "value_kg": {"type": "number", "exclusiveMinimum": 0},
+          "method": {"enum": ["test_1rm", "estimado_repeticiones", "registro_coach"]},
+          "date": {"type": "string", "format": "date"}
+        }
+      }
+    },
+    "executed_sessions": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["workout_id", "date", "sets"], "additionalProperties": false,
+        "properties": {
+          "workout_id": {"type": "string", "pattern": "^WP-STR-[0-9]{3}$"},
+          "date": {"type": "string", "format": "date"},
+          "session_rpe": {"type": ["number", "null"], "minimum": 1, "maximum": 10},
+          "duration_seconds": {"type": ["integer", "null"], "minimum": 1},
+          "sets": {
+            "type": "array",
+            "items": {
+              "type": "object", "required": ["label", "exercise_id", "set_index", "completed"], "additionalProperties": false,
+              "properties": {
+                "label": {"type": "string"},
+                "exercise_id": {"type": "string", "pattern": "^WP-[A-Z]{2,5}-[0-9]{3}$"},
+                "set_index": {"type": "integer", "minimum": 1},
+                "completed": {"type": "boolean"},
+                "reps": {"type": "integer", "minimum": 0},
+                "reps_per_side": {"type": "integer", "minimum": 0},
+                "duration_seconds": {"type": "integer", "minimum": 0},
+                "load_kg": {"type": "number", "minimum": 0},
+                "rpe": {"type": "number", "minimum": 1, "maximum": 10},
+                "rir": {"type": "integer", "minimum": 0, "maximum": 10}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

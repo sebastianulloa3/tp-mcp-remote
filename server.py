@@ -814,6 +814,10 @@ register_migration_tools(mcp, _tp_get_url)
 from intervals_tools import register_intervals_tools
 register_intervals_tools(mcp)
 
+from intervals_tools import today_bogota
+from strength_tools import register_strength_tools
+register_strength_tools(mcp, today=today_bogota)
+
 
 class _NormalizeMcpPath:
     """Hace que /mcp (sin barra final) funcione igual que /mcp/ sin redirect 307.
