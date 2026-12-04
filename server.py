@@ -818,6 +818,38 @@ register_migration_tools(mcp, _tp_get_url)
 from intervals_tools import register_intervals_tools
 register_intervals_tools(mcp)
 
+from intervals_library import register_intervals_library_tools
+register_intervals_library_tools(mcp)
+
+_THRESHOLD_KEYS = ("threshold", "zone", "ftp", "heartrate", "heart_rate", "power", "speed", "pace", "maximum", "resting")
+
+
+def _threshold_subset(obj: Any) -> Any:
+    """Solo las partes de la configuración de TP que hablan de umbrales y zonas."""
+    if isinstance(obj, dict):
+        out = {}
+        for k, v in obj.items():
+            if any(t in k.lower() for t in _THRESHOLD_KEYS):
+                out[k] = v
+            elif isinstance(v, (dict, list)):
+                sub = _threshold_subset(v)
+                if sub:
+                    out[k] = sub
+        return out
+    if isinstance(obj, list):
+        return [x for x in (_threshold_subset(i) for i in obj) if x]
+    return None
+
+
+@mcp.tool()
+async def tp_get_athlete_thresholds(athlete: str) -> dict[str, Any]:
+    """Umbrales y zonas de un atleta en TrainingPeaks (FC umbral, FTP, ritmo umbral...), tal
+    como los guarda TP. Solo devuelve la parte de umbrales/zonas de su configuración. Solo lectura.
+    Args: athlete: nombre o athleteId."""
+    athlete_id = await client._resolve_athlete(athlete)
+    raw = await _tp_get_url(f"https://tpapi.trainingpeaks.com/fitness/v1/athletes/{athlete_id}/settings")
+    return {"athlete_id": athlete_id, "umbrales_y_zonas": _threshold_subset(raw), "fuente": "trainingpeaks"}
+
 
 class _NormalizeMcpPath:
     """Hace que /mcp (sin barra final) funcione igual que /mcp/ sin redirect 307.
