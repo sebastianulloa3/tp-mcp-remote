@@ -135,3 +135,10 @@ def test_writes_go_in_chunks(monkeypatch):
     with patch.dict(os.environ, ENV_ON):
         asyncio.run(tools_with(fake)["wp_migrate_library_to_intervals"](7, confirm=True))
     assert len([c for c in fake.calls if c[1].endswith("/workouts/bulk")]) == 2
+
+
+def test_long_names_are_cut_to_80_and_kept_in_description():
+    long = "Sesión " + "muy larga " * 12
+    item = tim.convert(long, 3, "Notas", None, None, "origen")
+    assert len(item["name"]) == 80 and item["name"].endswith("…")
+    assert item["description"].startswith(long.strip())

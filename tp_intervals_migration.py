@@ -21,6 +21,7 @@ from intervals_translator import (REST_DAY, SPORT_TYPE, Unsupported,
 
 PREFIX = "TP · "
 CHUNK = 50
+MAX_NAME = 80  # límite de Intervals para el nombre de una sesión
 
 
 def _description(notes: str | None, comments: str | None, steps: str | None,
@@ -41,7 +42,11 @@ def convert(title: str | None, sport_id: int | None, notes: str | None,
             steps, status = translate_structure(structure), "estructurada"
         except Unsupported as exc:
             status = f"solo_texto ({exc})"
-    return {"name": (title or "Sin título").strip(),
+    full = (title or "Sin título").strip()
+    name = full if len(full) <= MAX_NAME else full[:MAX_NAME - 1].rstrip() + "…"
+    if name != full:  # Intervals no acepta nombres de más de 80 caracteres: el título completo va en la descripción
+        notes = f"{full}\n\n{notes}" if notes else full
+    return {"name": name,
             "type": SPORT_TYPE.get(sport_id, "Workout"),
             "description": _description(notes, comments, steps, origin),
             "_status": status}
