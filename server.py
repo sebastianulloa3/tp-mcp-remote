@@ -848,6 +848,14 @@ class _NormalizeMcpPath:
                     return
             elif path == "/mcp":
                 path = "/mcp/"
+            if path == "/mcp/" and scope.get("method") in ("GET", "DELETE"):
+                # Servidor sin sesiones (stateless_http): no hay flujo SSE por GET ni sesión
+                # que cerrar con DELETE. La especificación MCP pide 405 en ese caso; con 406
+                # el cliente de claude.ai lo toma como fallo y salta al inicio de sesión OAuth.
+                await send({"type": "http.response.start", "status": 405,
+                            "headers": [(b"allow", b"POST"), (b"content-type", b"text/plain")]})
+                await send({"type": "http.response.body", "body": b"Method Not Allowed"})
+                return
             if path != scope.get("path"):
                 scope = dict(scope)
                 scope["path"] = path
