@@ -73,6 +73,8 @@ def _norm(s: str | None) -> str:
 
 def name_matches(expected: str, actual: str | None) -> bool:
     """Todas las palabras de `expected` (mín. 2) deben estar en el nombre real."""
+    if _norm(expected) and _norm(expected) == _norm(actual):
+        return True  # nombre idéntico, aunque sea de una sola palabra (p. ej. "kelamartinez")
     exp = [t for t in _norm(expected).split() if len(t) > 1]
     act = set(_norm(actual).split())
     return len(exp) >= 2 and all(t in act for t in exp)

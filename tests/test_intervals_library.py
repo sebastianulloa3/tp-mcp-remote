@@ -102,3 +102,11 @@ def test_set_thresholds_rejects_wrong_athlete_name():
     with patch.dict(os.environ, ENV_ON):
         r = asyncio.run(tools(fake)["iv_set_thresholds"]("i5", "Luis Eduardo", "Run", lthr=160, confirm=True))
     assert r["write_performed"] is False and not [c for c in fake.calls if c[0] == "PUT"]
+
+
+def test_single_word_profile_name_matches_only_exactly():
+    from intervals_tools import name_matches
+    assert name_matches("kelamartinez", "kelamartinez")
+    assert name_matches("KelaMartinez", "kelamartinez")
+    assert not name_matches("kela", "kelamartinez")
+    assert not name_matches("luchomartinez", "kelamartinez")

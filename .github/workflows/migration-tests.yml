@@ -15,7 +15,7 @@ on:
       - 'requirements.txt'
       - '.github/workflows/migration-tests.yml'
   push:
-    branches: ['feature/wolfpack-intervals-migration', 'feature/intervals-translator', 'feature/intervals-test-upload', 'feature/intervals-mcp-ampliado', 'feature/migracion-masiva', 'fix/conector-get-405', 'fix/server-discover', 'feature/libreria-edicion']
+    branches: ['feature/wolfpack-intervals-migration', 'feature/intervals-translator', 'feature/intervals-test-upload', 'feature/intervals-mcp-ampliado', 'feature/migracion-masiva', 'fix/conector-get-405', 'fix/server-discover', 'feature/libreria-edicion', 'fix/nombre-una-palabra']
 jobs:
   test:
     runs-on: ubuntu-latest
