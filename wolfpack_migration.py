@@ -10,9 +10,12 @@ from datetime import datetime, timezone
 import httpx
 from intervals_translator import translate_workouts
 import intervals_test_upload as itu
+import tp_intervals_migration as tim
+from intervals_tools import _call as iv_call, make_client as iv_make_client, write_blockers as iv_write_blockers
 
-def register_migration_tools(mcp, tp_get, intervals_client_factory=None):
+def register_migration_tools(mcp, tp_get, intervals_client_factory=None, library_client_factory=None):
     intervals_client_factory = intervals_client_factory or itu.intervals_client
+    library_client_factory = library_client_factory or iv_make_client
 
     async def fetch(url):
         return await tp_get(url)
@@ -78,6 +81,55 @@ def register_migration_tools(mcp, tp_get, intervals_client_factory=None):
         async with intervals_client_factory() as client:
             result = await itu.upload_test_workout(payload, client)
         return {"dry_run": False, "payload": payload, **result}
+
+    @mcp.tool()
+    async def wp_migrate_library_to_intervals(library_id: int, confirm: bool = False) -> dict:
+        """Migrate a whole TrainingPeaks library into the Intervals.icu coach library as folder
+        'TP · <library name>', with structured steps where TP has structure. Dry run by default;
+        writes only with confirm=True, MCP_SECRET and INTERVALS_WRITE_ENABLED=1. Never touches
+        athlete calendars, never edits or deletes; re-running only adds what is missing."""
+        root = "https://tpapi.trainingpeaks.com"
+        libs = await fetch(f"{root}/exerciselibrary/v2/libraries") or []
+        lib = next((l for l in libs if l.get("exerciseLibraryId") == library_id), None)
+        name = tim.PREFIX + ((lib or {}).get("libraryName") or str(library_id))
+        raw = await fetch(f"{root}/exerciselibrary/v2/libraries/{library_id}/items") or []
+        items = tim.library_items(raw, library_id)
+        resumen = tim._summary(items)
+        blockers = iv_write_blockers(confirm)
+        if blockers:
+            return {"dry_run": True, "write_performed": False, "bloqueado_por": blockers,
+                    "carpeta": name, **resumen,
+                    "muestra": [{k: v for k, v in i.items()} for i in items[:2]]}
+        async with library_client_factory() as c:
+            result = await tim.write_folder(iv_call, c, name, "FOLDER",
+                                            f"Migrado de la librería TrainingPeaks {library_id}", items)
+        return {**result, **resumen}
+
+    @mcp.tool()
+    async def wp_migrate_plan_to_intervals(plan_id: int, confirm: bool = False) -> dict:
+        """Migrate a TrainingPeaks plan into the Intervals.icu coach library as PLAN
+        'TP · <plan title>', each session on its day of the plan, with structured steps where
+        TP has structure. Rest days are skipped. Same protections as the library migration."""
+        root = "https://tpapi.trainingpeaks.com"
+        plan = await fetch(f"{root}/plans/v1/plans/{plan_id}") or {}
+        start = (plan.get("startDate") or "")[:10]
+        end = (plan.get("endDate") or "")[:10]
+        if not start or not end:
+            return {"error": "El plan no tiene fechas de inicio y fin en TP; revisar a mano",
+                    "plan_id": plan_id, "write_performed": False}
+        workouts = await fetch(f"{root}/plans/v1/plans/{plan_id}/workouts/{start}/{end}") or []
+        items, rest = tim.plan_items(plan, workouts)
+        name = tim.PREFIX + (plan.get("title") or str(plan_id))
+        resumen = {**tim._summary(items), "dias_de_descanso_omitidos": rest,
+                   "semanas": plan.get("weekCount")}
+        blockers = iv_write_blockers(confirm)
+        if blockers:
+            return {"dry_run": True, "write_performed": False, "bloqueado_por": blockers,
+                    "plan": name, **resumen, "muestra": items[:2]}
+        async with library_client_factory() as c:
+            result = await tim.write_folder(iv_call, c, name, "PLAN",
+                                            f"Migrado del plan TrainingPeaks {plan_id}", items)
+        return {**result, **resumen}
 
     @mcp.tool()
     async def wp_export_plan_json(plan_id: int) -> dict:

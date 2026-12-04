@@ -11,8 +11,12 @@ METRIC_SUFFIX = {
     "percentOfThresholdPace": "Pace",
     "percentOfThresholdHr": "LTHR",
     "percentOfFtp": "",  # en Intervals "75%" a secas es % de FTP
+    "percentOfMaxHr": "HR",  # en Intervals "75% HR" es % de la FC máxima
 }
-SPORT_TYPE = {1: "Swim", 2: "Ride", 3: "Run", 9: "WeightTraining"}
+SPORT_TYPE = {1: "Swim", 2: "Ride", 3: "Run", 4: "Workout", 5: "Workout", 6: "Workout",
+              8: "MountainBikeRide", 9: "WeightTraining", 10: "Workout", 11: "NordicSki",
+              12: "Rowing", 13: "Walk", 100: "Workout"}
+REST_DAY = 7  # "Day Off" de TrainingPeaks: no es una sesión
 
 
 class Unsupported(Exception):
@@ -40,6 +44,12 @@ def format_length(length):
 def format_target(targets, metric):
     if not targets:
         return ""
+    if metric == "rpe":
+        # Intervals no tiene objetivo por RPE: se deja el paso por tiempo/distancia
+        # (estructura que el reloj sí sigue) y el RPE como indicación de texto.
+        lo, hi = targets[0].get("minValue"), targets[0].get("maxValue")
+        rng = _num(lo) if hi is None or lo == hi else f"{_num(lo)}-{_num(hi)}"
+        return f"esfuerzo RPE {rng}"
     if metric not in METRIC_SUFFIX:
         raise Unsupported(f"métrica de intensidad no soportada: {metric}")
     lo, hi = targets[0].get("minValue"), targets[0].get("maxValue")

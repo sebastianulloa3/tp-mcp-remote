@@ -646,6 +646,9 @@ mcp = FastMCP(
     "trainingpeaks-demo",
     host="0.0.0.0",
     port=int(os.environ.get("PORT", "8000")),
+    # Sin sesiones en memoria: un redespliegue de Railway no deja al conector
+    # de Claude con un "No valid session ID" (cada petición es independiente).
+    stateless_http=True,
 )
 client = TPClient()
 

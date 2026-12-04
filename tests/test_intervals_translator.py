@@ -58,7 +58,7 @@ def test_rest_without_real_target_has_no_target():
 
 def test_unknown_metric_is_reported_not_guessed():
     s = swim_structure()
-    s["primaryIntensityMetric"] = "rpe"
+    s["primaryIntensityMetric"] = "metricaInventada"
     with pytest.raises(Unsupported):
         translate_structure(s)
 
