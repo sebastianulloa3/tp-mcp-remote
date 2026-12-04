@@ -274,8 +274,8 @@ def test_no_tool_writes():
         assert bad not in src, bad
 
 
-# ---------------------------------------------------------------- programa parque
-def test_park_program_valid_and_in_time(lib):
+# ---------------------------------------------------------------- programa Donde Sea (cualquier lugar, sin mancuernas)
+def test_donde_sea_program_valid_and_in_time(lib):
     progs = sm.load_programs()
     p = progs["WP-PRG-001"]
     assert sm.validate_program(p, lib[1]) == []
@@ -293,7 +293,7 @@ def test_park_program_valid_and_in_time(lib):
                     assert "load_kg" not in pr  # dosis por RIR, nunca kg iguales para todos
 
 
-def test_park_progression_one_variable(lib):
+def test_donde_sea_progression_one_variable(lib):
     w1, w2, w3 = (lib[1][i] for i in ("WP-STR-002", "WP-STR-004", "WP-STR-006"))
     c = lambda w: next(b for b in w["blocks"] if b["id"] == "C")
     assert (c(w1)["rounds"], c(w2)["rounds"], c(w3)["rounds"]) == (2, 3, 3)

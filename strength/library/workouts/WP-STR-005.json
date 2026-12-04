@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "workout_id": "WP-STR-005",
-  "name": "Fuerza WOLFPACK Parque · Viernes · S2",
+  "name": "Fuerza WOLFPACK Donde Sea · Viernes · S2",
   "sport": "strength",
   "status": "borrador",
   "review_status": "PENDING_REVIEW",
@@ -17,7 +17,7 @@
   "coach_notes": "Semana 2: Sube solo el número de rondas de los circuitos (2 → 3). Todo lo demás igual. RIR 3–4. Banda o caucho con una tensión que te deje terminar cada serie con 3 repeticiones en reserva. Si la técnica se rompe, baja la tensión o el rango.",
   "source": {
     "platform": "MANADA",
-    "reference": "Programa WOLFPACK Fuerza Parque (propuesta de Claude Code, 2026-12-03)"
+    "reference": "Programa Fuerza WOLFPACK Donde Sea (propuesta de Claude Code, 2026-12-03)"
   },
   "blocks": [
     {

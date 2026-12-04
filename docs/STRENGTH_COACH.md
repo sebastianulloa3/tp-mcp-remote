@@ -9,8 +9,8 @@ Procedimiento para agentes (SKILL): WOLFPACK BRAIN → `06_SKILLS/wolfpack-stren
 |---|---|
 | `strength/schemas/*.schema.json` | Esquemas JSON 1.0: ejercicio, sesión, programa, perfil/registro del atleta y medios |
 | `strength/library/exercises/` | Biblioteca maestra (un JSON por ejercicio, independiente de plataformas) |
-| `strength/library/workouts/` | Sesiones. `WP-STR-001` = Fuerza WOLFPACK 1 (completa, original de TrainingPeaks); `WP-STR-002…009` = programa Parque |
-| `strength/library/programs/` | Programas por semanas. `WP-PRG-001` = WOLFPACK Fuerza Parque · Mes 1 |
+| `strength/library/workouts/` | Sesiones. `WP-STR-001` = Fuerza WOLFPACK 1 (completa, original de TrainingPeaks); `WP-STR-002…009` = programa Donde Sea |
+| `strength/library/programs/` | Programas por semanas. `WP-PRG-001` = Fuerza WOLFPACK Donde Sea · Mes 1 |
 | `strength/library/media/` | Videos e imágenes propios o autorizados (enlaces, nunca archivos) |
 | `strength/templates/` | Plantillas de ejercicio, sesión y semana |
 | `strength_model.py` | Carga, validación, volumen planificado y ejecutado, progreso, periodización |
@@ -44,11 +44,11 @@ No hay un segundo camino de escritura a Intervals: se reutiliza `iv_upsert_worko
 - Una sesión con bloques `pendiente_recuperar` no puede estar `completa` y no se publica sin `allow_partial=True`.
 
 ## Biblioteca (2026-12-03)
-- 36 ejercicios, todos `por_validar`: 6 originales de A–B, 10 de los bloques C–E de Fuerza WOLFPACK 1 y 20 para el programa Parque.
+- 36 ejercicios, todos `por_validar`: 6 originales de A–B, 10 de los bloques C–E de Fuerza WOLFPACK 1 y 20 para el programa Donde Sea.
 - **WP-STR-001 Fuerza WOLFPACK 1, completa:** 16 ejercicios, 36 series, 221 repeticiones (201 + 20 por lado), igual que
   TrainingPeaks. Tonelaje calculado 972 kg; TrainingPeaks declara 2.820 kg con un método desconocido (se guarda aparte).
   Las cargas son las de la sesión grupal original, no prescripciones individuales.
-- **WP-PRG-001 WOLFPACK Fuerza Parque · Mes 1:** miércoles y viernes, 4 semanas, solo colchoneta, banda larga, mini banda y
+- **WP-PRG-001 Fuerza WOLFPACK Donde Sea · Mes 1:** miércoles y viernes, 4 semanas, solo colchoneta, banda larga, mini banda y
   cauchos de natación. Progresión de una variable por semana: base → series (2 → 3 rondas) → descanso (pausas más cortas) →
   descarga. Duración estimada 33–47 min (3–4 s por repetición). Dosis por RIR, sin kg.
 
@@ -79,7 +79,7 @@ El texto evita líneas que empiecen con `-` o terminen en `Nx` para que Interval
 - `MANADA_STRENGTH_URL` (opcional): base del enlace a la sesión en MANADA, p. ej. `https://…/manada/fuerza`.
 
 ## Pendientes
-- Validar con el coach el programa Parque y su fecha de inicio antes de publicarlo.
+- Validar con el coach el programa Donde Sea y su fecha de inicio antes de publicarlo.
 - Validar con el coach los 6 ejercicios (`por_validar`) y los campos propuestos por IA (`fields_proposed_by_ai`).
 - Identificar videos propios en el banco de contenidos y registrarlos en `strength/library/media`.
 - Primera publicación real: solo con aprobación del CEO y comprobando en un reloj.
