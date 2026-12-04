@@ -43,6 +43,7 @@ from typing import Any
 from html.parser import HTMLParser
 
 import httpx
+import mcp_compat
 from mcp.server.fastmcp import FastMCP
 
 # ---------------------------------------------------------------------------
@@ -860,6 +861,9 @@ class _NormalizeMcpPath:
                 scope = dict(scope)
                 scope["path"] = path
                 scope["raw_path"] = path.encode()
+            if path == "/mcp/" and scope.get("method") == "POST":
+                # server/discover (protocolo 2026-07-28) -> -32601 para que el cliente use initialize
+                return await mcp_compat.handle_post(scope, receive, send, self.app)
         await self.app(scope, receive, send)
 
 
