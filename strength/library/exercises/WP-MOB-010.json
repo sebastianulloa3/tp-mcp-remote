@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-MOB-010",
+  "name_original": "Giros de cadera",
+  "name_es": "Giros de cadera",
+  "name_en": "Hip circles",
+  "aliases": [],
+  "categories": [
+    "00"
+  ],
+  "tags": [
+    "calentamiento"
+  ],
+  "primary_muscle": "gluteos / zona lumbar",
+  "secondary_muscles": [],
+  "movement_pattern": "movilidad",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [],
+  "default_mode": "reps_per_side",
+  "instructions": [
+    "Manos en la cintura y pies un poco más abiertos que la cadera.",
+    "Dibuja un círculo amplio con la cadera.",
+    "10 hacia un lado y 10 hacia el otro."
+  ],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Rutina de calentamiento dictada por el CEO (2026-12-04): de tobillos a hombros; MOB-011 y MOB-014 propuestos por Claude y aprobados por el CEO como complemento",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "instructions",
+      "default_mode"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

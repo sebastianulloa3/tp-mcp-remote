@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-MOB-006",
+  "name_original": "Tobillos: punta arriba y abajo",
+  "name_es": "Tobillos: punta arriba y abajo",
+  "name_en": "Ankle dorsiflexion / plantarflexion",
+  "aliases": [],
+  "categories": [
+    "00"
+  ],
+  "tags": [
+    "calentamiento"
+  ],
+  "primary_muscle": "sóleo / gemelo / tibial",
+  "secondary_muscles": [],
+  "movement_pattern": "movilidad",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [],
+  "default_mode": "reps_per_side",
+  "instructions": [
+    "Levanta un pie unos centímetros del piso.",
+    "Lleva la punta del pie hacia arriba y luego hacia abajo, en todo el rango.",
+    "10 por pie."
+  ],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Rutina de calentamiento dictada por el CEO (2026-12-04): de tobillos a hombros; MOB-011 y MOB-014 propuestos por Claude y aprobados por el CEO como complemento",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "instructions",
+      "default_mode"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-MOB-007",
+  "name_original": "Talón a la cola",
+  "name_es": "Talón a la cola",
+  "name_en": "Standing heel-to-glute",
+  "aliases": [],
+  "categories": [
+    "00"
+  ],
+  "tags": [
+    "calentamiento"
+  ],
+  "primary_muscle": "cuadriceps",
+  "secondary_muscles": [],
+  "movement_pattern": "movilidad",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [],
+  "default_mode": "reps_per_side",
+  "instructions": [
+    "Dobla la rodilla y lleva el talón hacia la cola, con la rodilla apuntando al piso.",
+    "Alterna piernas a ritmo suave.",
+    "10 por pierna."
+  ],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Rutina de calentamiento dictada por el CEO (2026-12-04): de tobillos a hombros; MOB-011 y MOB-014 propuestos por Claude y aprobados por el CEO como complemento",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "instructions",
+      "default_mode"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

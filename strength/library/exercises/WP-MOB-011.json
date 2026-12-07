@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-MOB-011",
+  "name_original": "Abrir la puerta (rodilla a 90°)",
+  "name_es": "Abrir la puerta (rodilla a 90°)",
+  "name_en": "Standing hip opener (gate opener)",
+  "aliases": [],
+  "categories": [
+    "00"
+  ],
+  "tags": [
+    "calentamiento"
+  ],
+  "primary_muscle": "rotadores de cadera / aductores",
+  "secondary_muscles": [],
+  "movement_pattern": "movilidad",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [],
+  "default_mode": "reps_per_side",
+  "instructions": [
+    "Sube la rodilla al frente hasta 90°.",
+    "Ábrela hacia el lado como una puerta, sin girar el tronco.",
+    "Baja y repite: 5 por lado."
+  ],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Rutina de calentamiento dictada por el CEO (2026-12-04): de tobillos a hombros; MOB-011 y MOB-014 propuestos por Claude y aprobados por el CEO como complemento",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "instructions",
+      "default_mode"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

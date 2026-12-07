@@ -69,7 +69,7 @@ def test_library_conforms_to_json_schema(lib):
 
 def test_library_exercises_valid_and_unique(lib):
     ex = lib[0]
-    assert len(ex) == 36
+    assert len(ex) == 45
     assert {"WP-MOB-001", "WP-CORE-004", "WP-UPP-004", "WP-SWM-001"} <= set(ex)
     for eid, e in ex.items():
         others = {k: v for k, v in ex.items() if k != eid}

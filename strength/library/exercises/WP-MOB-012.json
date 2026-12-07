@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-MOB-012",
+  "name_original": "Giro de torso",
+  "name_es": "Giro de torso",
+  "name_en": "Standing trunk rotation",
+  "aliases": [],
+  "categories": [
+    "00"
+  ],
+  "tags": [
+    "calentamiento"
+  ],
+  "primary_muscle": "oblicuos",
+  "secondary_muscles": [],
+  "movement_pattern": "movilidad",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [],
+  "default_mode": "reps_per_side",
+  "instructions": [
+    "Codos a la altura de los hombros y manos frente al pecho.",
+    "Gira el tronco a un lado y al otro; la cadera y los pies miran al frente.",
+    "10 a cada lado."
+  ],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Rutina de calentamiento dictada por el CEO (2026-12-04): de tobillos a hombros; MOB-011 y MOB-014 propuestos por Claude y aprobados por el CEO como complemento",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "instructions",
+      "default_mode"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

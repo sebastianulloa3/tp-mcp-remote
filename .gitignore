@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# visor 3D: página armada (se genera con strength/viewer/build.py)
+strength/viewer/dist/
