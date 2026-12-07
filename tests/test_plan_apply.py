@@ -120,6 +120,7 @@ class FakeMCP:
 class Fake:
     def __init__(self):
         self.calls, self.events = [], []
+        self.coach_athletes = None
         self.folders = [
             {"id": 50, "type": "PLAN", "name": "TP · Plantilla WP Media Maratón - Metodo Noruego", "children": plan(15)},
             {"id": 51, "type": "PLAN", "name": "TP · 5K PACE Level 2", "children": plan(9)},
@@ -132,6 +133,10 @@ class Fake:
         self.calls.append((m, path))
         if path == "/athlete/0/folders":
             return httpx.Response(200, json=self.folders)
+        if path == "/athlete/0/athlete-summary.json" and self.coach_athletes is not None:
+            return httpx.Response(200, json=[{"athlete_id": i, "athlete_name": "X"} for i in self.coach_athletes])
+        if path == "/athlete/0" and self.coach_athletes is not None:
+            return httpx.Response(200, json={"id": "i1", "name": "Coach"})
         if path == f"/athlete/{ATH}":
             return httpx.Response(200, json={"id": ATH, "name": "Atleta Prueba", "sportSettings": []})
         if m == "GET" and path == f"/athlete/{ATH}/events":
@@ -200,3 +205,39 @@ def test_plan_sin_dia_de_carrera_no_se_alinea():
     with patch.dict(os.environ, ENV_ON, clear=True), patch.object(pa, "load_meta", return_value=meta):
         p = run(tool(fake)("TP · X", ATH, "Atleta Prueba", race_date="2027-01-31"))
     assert "no tiene confirmado" in p["error"]
+
+
+# ------------------------------------------------------------- autorización por cuenta coach
+ENV_SIN_LISTA = {k: v for k, v in ENV_ON.items() if k != "INTERVALS_WRITE_ATHLETES"}
+
+
+def test_atleta_conectado_a_la_cuenta_coach_queda_autorizado_sin_lista():
+    fake = Fake()
+    fake.coach_athletes = [ATH]
+    with patch.dict(os.environ, ENV_SIN_LISTA, clear=True):
+        out = run(tool(fake)("50", ATH, "Atleta Prueba", race_date="2027-01-31", confirm=True))
+    assert out["write_performed"] is True
+
+
+def test_atleta_no_conectado_queda_bloqueado():
+    fake = Fake()
+    fake.coach_athletes = ["i555"]
+    with patch.dict(os.environ, ENV_SIN_LISTA, clear=True):
+        out = run(tool(fake)("50", ATH, "Atleta Prueba", race_date="2027-01-31", confirm=True))
+    assert out["write_performed"] is False and not [e for e in fake.events]
+    assert any("no está conectado a la cuenta coach" in b for b in out["bloqueado_por"])
+
+
+def test_excluido_bloquea_aunque_este_conectado():
+    fake = Fake()
+    fake.coach_athletes = [ATH]
+    with patch.dict(os.environ, {**ENV_ON, "INTERVALS_WRITE_EXCLUDE": ATH}, clear=True):
+        out = run(tool(fake)("50", ATH, "Atleta Prueba", race_date="2027-01-31", confirm=True))
+    assert out["write_performed"] is False and any("excluido" in b for b in out["bloqueado_por"])
+
+
+def test_si_intervals_no_lista_atletas_no_se_abre_a_todos():
+    fake = Fake()  # sin athlete-summary: responde 404
+    with patch.dict(os.environ, ENV_SIN_LISTA, clear=True):
+        out = run(tool(fake)("50", ATH, "Atleta Prueba", race_date="2027-01-31", confirm=True))
+    assert out["write_performed"] is False

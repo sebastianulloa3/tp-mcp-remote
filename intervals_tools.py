@@ -7,8 +7,10 @@ Credenciales (variables de Railway, servicio `web`; nunca en el código):
 Escritura (todas obligatorias, apagadas por defecto):
   MCP_SECRET               mismo candado que la edición de TrainingPeaks
   INTERVALS_WRITE_ENABLED  "1" para permitir escribir
-  INTERVALS_WRITE_ATHLETES lista blanca de ids de atleta (p. ej. "i123,i456")
-                           en cuyos calendarios se permite escribir
+  Atletas: se puede escribir en el calendario de cualquier atleta conectado a la cuenta
+  coach en Intervals (aceptó la solicitud de coach) y en el de la propia cuenta coach.
+  INTERVALS_WRITE_ATHLETES ids autorizados además de esos (opcional, p. ej. "i123,i456")
+  INTERVALS_WRITE_EXCLUDE  ids en cuyos calendarios NUNCA se escribe (opcional)
 
 Reglas de seguridad de las herramientas que escriben:
   - dry-run por defecto: sin confirm=True solo muestran lo que harían.
@@ -86,7 +88,29 @@ def _aid(athlete_id: str) -> str:
     return f"i{a}" if a.isdigit() and a != "0" else a
 
 
-def write_blockers(confirm: bool, athlete_id: str | None = None) -> list[str]:
+def _ids(var: str) -> set[str]:
+    return {_aid(x) for x in os.environ.get(var, "").split(",") if x.strip()}
+
+
+async def coach_athlete_ids(c: httpx.AsyncClient) -> set[str]:
+    """Atletas conectados a la cuenta coach en Intervals, más la propia cuenta coach.
+    Si Intervals no responde, devuelve vacío: solo quedan los ids de INTERVALS_WRITE_ATHLETES."""
+    ids: set[str] = set()
+    try:
+        me = await _call(c, "GET", "/athlete/0")
+        if me and me.get("id"):
+            ids.add(_aid(me["id"]))
+        rows = await _call(c, "GET", "/athlete/0/athlete-summary.json") or []
+        for r in rows if isinstance(rows, list) else []:
+            if r.get("athlete_id") or r.get("id"):
+                ids.add(_aid(r.get("athlete_id") or r.get("id")))
+    except Exception:  # cerrado ante cualquier fallo: no se autoriza a nadie extra
+        return set()
+    return ids
+
+
+def write_blockers(confirm: bool, athlete_id: str | None = None,
+                   coach_ids: set[str] | None = None) -> list[str]:
     reasons = []
     if not confirm:
         reasons.append("confirm=False: solo simulación")
@@ -97,9 +121,12 @@ def write_blockers(confirm: bool, athlete_id: str | None = None) -> list[str]:
     if not os.environ.get("INTERVALS_API_KEY"):
         reasons.append("falta INTERVALS_API_KEY en Railway")
     if athlete_id is not None:
-        allowed = {_aid(x) for x in os.environ.get("INTERVALS_WRITE_ATHLETES", "").split(",") if x.strip()}
-        if _aid(athlete_id) not in allowed:
-            reasons.append(f"el atleta {_aid(athlete_id)} no está en INTERVALS_WRITE_ATHLETES")
+        aid = _aid(athlete_id)
+        if aid in _ids("INTERVALS_WRITE_EXCLUDE"):
+            reasons.append(f"el atleta {aid} está excluido (INTERVALS_WRITE_EXCLUDE)")
+        elif aid not in _ids("INTERVALS_WRITE_ATHLETES") | (coach_ids or set()):
+            reasons.append(f"el atleta {aid} no está conectado a la cuenta coach en Intervals "
+                           "(debe aceptar la solicitud de coach)")
     return reasons
 
 
@@ -158,7 +185,9 @@ def register_intervals_tools(mcp, client_factory: Callable[[], httpx.AsyncClient
         """Estado del conector Intervals.icu: llave, cuenta coach e interruptores de escritura. Solo lectura."""
         out = {"api_key": bool(os.environ.get("INTERVALS_API_KEY")),
                "escritura_bloqueada_por": write_blockers(True) or None,
-               "atletas_autorizados_escritura": [a for a in os.environ.get("INTERVALS_WRITE_ATHLETES", "").split(",") if a]}
+               "atletas_autorizados_escritura": "los conectados a la cuenta coach en Intervals",
+               "autorizados_extra": sorted(_ids("INTERVALS_WRITE_ATHLETES")),
+               "excluidos": sorted(_ids("INTERVALS_WRITE_EXCLUDE"))}
         if out["api_key"]:
             me = await get("/athlete/0")
             out["cuenta"] = {"id": me.get("id"), "nombre": me.get("name")}
@@ -335,8 +364,8 @@ def register_intervals_tools(mcp, client_factory: Callable[[], httpx.AsyncClient
         past = _future_only(events, today())
         if past:
             return {"write_performed": False, "error": f"Fechas pasadas no permitidas: {sorted(set(past))}"}
-        blockers = write_blockers(confirm, athlete_id)
         async with factory() as c:
+            blockers = write_blockers(confirm, athlete_id, await coach_athlete_ids(c))
             prof = await check_identity(c, athlete_id, expected_name)
             days = sorted(e["start_date_local"][:10] for e in events)
             existing = await _call(c, "GET", f"/athlete/{_aid(athlete_id)}/events",
@@ -366,7 +395,7 @@ def register_intervals_tools(mcp, client_factory: Callable[[], httpx.AsyncClient
     async def iv_publish_block(block_key: str, start_monday: str, athlete_id: str, expected_name: str,
                                confirm: bool = False, allow_conflicts: bool = False) -> dict:
         """Publica un bloque WOLFPACK en el calendario de un atleta. Dry-run salvo confirm=True.
-        Verifica identidad (expected_name), lista blanca, fechas futuras y choques; luego relee y verifica."""
+        Verifica identidad (expected_name), atleta conectado a la cuenta coach, fechas futuras y choques; luego relee y verifica."""
         events = wb.build_events(block_key, start_monday, _aid(athlete_id))
         return await _upsert(athlete_id, expected_name, events, confirm, allow_conflicts)
 
@@ -393,8 +422,8 @@ def register_intervals_tools(mcp, client_factory: Callable[[], httpx.AsyncClient
                "description": text, "external_id": f"wp:{_aid(athlete_id)}:nota:{date}:{_norm(title)[:40]}"}]
         if date < today().isoformat():
             return {"write_performed": False, "error": "Fecha pasada no permitida"}
-        blockers = write_blockers(confirm, athlete_id)
         async with factory() as c:
+            blockers = write_blockers(confirm, athlete_id, await coach_athlete_ids(c))
             await check_identity(c, athlete_id, expected_name)
             if blockers:
                 return {"dry_run": True, "write_performed": False, "bloqueado_por": blockers, "nota": ev[0]}
@@ -408,8 +437,8 @@ def register_intervals_tools(mcp, client_factory: Callable[[], httpx.AsyncClient
         t = today().isoformat()
         if new_date < t:
             return {"write_performed": False, "error": "La nueva fecha es pasada"}
-        blockers = write_blockers(confirm, athlete_id)
         async with factory() as c:
+            blockers = write_blockers(confirm, athlete_id, await coach_athlete_ids(c))
             await check_identity(c, athlete_id, expected_name)
             ev = await _call(c, "GET", f"/athlete/{_aid(athlete_id)}/events/{event_id}")
             if (ev.get("start_date_local") or "")[:10] < t:
@@ -537,8 +566,8 @@ def register_intervals_tools(mcp, client_factory: Callable[[], httpx.AsyncClient
         """OPERACIÓN DESTRUCTIVA. Borra sesiones FUTURAS por id. Sin confirm_delete=True solo lista
         lo que se borraría. Nunca borra sesiones pasadas."""
         t = today().isoformat()
-        blockers = write_blockers(confirm_delete, athlete_id)
         async with factory() as c:
+            blockers = write_blockers(confirm_delete, athlete_id, await coach_athlete_ids(c))
             await check_identity(c, athlete_id, expected_name)
             targets = []
             for i in event_ids:

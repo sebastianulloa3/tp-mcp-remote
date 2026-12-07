@@ -8,11 +8,11 @@ Herramientas:
   iv_delete_library_folder   borra una carpeta/plan completo de la librería (confirm_delete)
   iv_mark_plan_race_days     marca '🏁 CARRERA' en el día de carrera de los planes (plan_meta.json)
   iv_get_thresholds          umbrales por deporte de un atleta (FTP, LTHR, FC máx, ritmo umbral)
-  iv_set_thresholds          cambia umbrales de un atleta (dry-run, lista blanca, nombre esperado)
+  iv_set_thresholds          cambia umbrales de un atleta (dry-run, atleta autorizado, nombre esperado)
 
 Escritura y borrado: mismos candados que el resto de Intervals (MCP_SECRET,
-INTERVALS_WRITE_ENABLED=1, confirm); los umbrales además exigen que el atleta esté en
-INTERVALS_WRITE_ATHLETES y que el nombre esperado coincida con su perfil.
+INTERVALS_WRITE_ENABLED=1, confirm); los umbrales además exigen que el atleta esté conectado a la
+cuenta coach (o en INTERVALS_WRITE_ATHLETES) y que el nombre esperado coincida con su perfil.
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ from typing import Any, Callable
 import httpx
 
 import plan_apply as pa
-from intervals_tools import _aid, _call, make_client, name_matches, write_blockers
+from intervals_tools import _aid, _call, coach_athlete_ids, make_client, name_matches, write_blockers
 
 SPORT_SETTING = {"Run": "Run", "Ride": "Ride", "Swim": "Swim"}
 
@@ -232,7 +232,7 @@ def register_intervals_library_tools(mcp, client_factory: Callable[[], httpx.Asy
                                 confirm: bool = False) -> dict:
         """Cambia los umbrales de un atleta para un deporte (Run, Ride o Swim). threshold_pace en
         'min:seg' por km (Run) o por 100 m (Swim). Solo los campos que se pasen. Dry-run salvo
-        confirm=True; exige atleta en la lista blanca y nombre esperado. No inventa valores."""
+        confirm=True; exige atleta conectado a la cuenta coach y nombre esperado. No inventa valores."""
         if sport not in SPORT_SETTING:
             return {"error": "sport debe ser Run, Ride o Swim", "write_performed": False}
         body: dict[str, Any] = {}
@@ -255,7 +255,7 @@ def register_intervals_library_tools(mcp, client_factory: Callable[[], httpx.Asy
             if setting is None:
                 return {"error": f"El atleta no tiene configuración de {sport}", "write_performed": False}
             before = _summ_setting(setting)
-            blockers = write_blockers(confirm, athlete_id)
+            blockers = write_blockers(confirm, athlete_id, await coach_athlete_ids(c))
             if blockers:
                 return {"dry_run": True, "write_performed": False, "bloqueado_por": blockers,
                         "antes": before, "cambios": body}
