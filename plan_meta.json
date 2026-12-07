@@ -1,5 +1,5 @@
 {
- "_doc": "Metadatos de los planes TP migrados a Intervals (aprobado por el CEO 2026-12-07). dia = días desde el inicio del plan (día 0). modo carrera: se alinea dia_carrera con la fecha de la carrera; modo inicio: se aplica desde una fecha de inicio. confianza pendiente = falta confirmar el día de carrera: la herramienta no alinea automáticamente.",
+ "_doc": "Metadatos de los planes TP migrados a Intervals (aprobado por el CEO 2026-12-07; confirmaciones del 2026-12-07). dia = días desde el inicio del plan (día 0). modo carrera: se alinea dia_carrera con la fecha de la carrera; modo inicio: se aplica desde una fecha de inicio. confianza pendiente = falta confirmar el día de carrera: la herramienta no alinea automáticamente.",
  "reglas": {
   "semanas_minimas": {
    "5k": 4,
@@ -153,22 +153,24 @@
    "tp_plan_id": 576582,
    "inicio_tp": "2025-08-18",
    "estado": "vigente",
-   "modo": "carrera",
+   "modo": "inicio",
    "distancia": "ciclismo",
    "dia_carrera": null,
    "fuente_dia": null,
-   "confianza": "pendiente"
+   "confianza": null,
+   "nota": "sin carrera: plan de base (CEO 2026-12-07)"
   },
   "TP · GRAN FONDO": {
    "intervals_id": 1126146,
    "tp_plan_id": 500630,
    "inicio_tp": "2024-09-09",
    "estado": "historico",
-   "modo": "carrera",
+   "modo": "inicio",
    "distancia": "gran_fondo",
-   "dia_carrera": 126,
-   "fuente_dia": "dia_siguiente_a_ultima_sesion",
-   "confianza": "media"
+   "dia_carrera": null,
+   "fuente_dia": null,
+   "confianza": null,
+   "nota": "sin carrera: plan de base (CEO 2026-12-07)"
   },
   "TP · Half Marathon Level 2 PACE": {
    "intervals_id": 1126152,
@@ -200,8 +202,8 @@
    "modo": "carrera",
    "distancia": "70.3",
    "dia_carrera": 124,
-   "fuente_dia": "dia_siguiente_a_ultima_sesion",
-   "confianza": "media"
+   "fuente_dia": "confirmado_por_CEO",
+   "confianza": "alta"
   },
   "TP · IRONMAN 70.3 Level 2 Plus": {
    "intervals_id": 1126156,
@@ -315,8 +317,8 @@
    "modo": "carrera",
    "distancia": "42k",
    "dia_carrera": 125,
-   "fuente_dia": "dia_siguiente_a_ultima_sesion",
-   "confianza": "media"
+   "fuente_dia": "confirmado_por_CEO",
+   "confianza": "alta"
   },
   "TP · Plantilla WP 5150 - Metodo noruego": {
    "intervals_id": 1126100,
@@ -490,9 +492,9 @@
    "estado": "vigente",
    "modo": "carrera",
    "distancia": "70.3",
-   "dia_carrera": null,
-   "fuente_dia": null,
-   "confianza": "pendiente"
+   "dia_carrera": 125,
+   "fuente_dia": "confirmado_por_CEO (carrera 2026-11-29)",
+   "confianza": "alta"
   },
   "TP · WP MEMBER PACK RUNNING": {
    "intervals_id": 1126119,

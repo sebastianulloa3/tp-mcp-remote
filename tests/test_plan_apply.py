@@ -99,7 +99,9 @@ def test_meta_aprobada_coherente():
     meta = pa.load_meta()["planes"]
     assert meta["TP · WC NIZA 70.3 2026"]["dia_carrera"] == 53
     assert meta["TP · Plantilla WP 70.3 - Metodo noruego (7-9 horas semanales)"]["dia_carrera"] == 131
-    assert meta["TP · CYCLING WOLFPACK"]["confianza"] == "pendiente"
+    assert meta["TP · CYCLING WOLFPACK"]["modo"] == meta["TP · GRAN FONDO"]["modo"] == "inicio"
+    assert meta["TP · WP IM 70.3 CARTAGENA DIN 2026"]["dia_carrera"] == 125
+    assert not [n for n, m in meta.items() if m.get("confianza") == "pendiente"]
     assert meta["TP · 5K PACE Level 2"]["estado"] == "historico"
     assert meta["TP · WOLFPACK Base 70.3 - INICIAL (RPE) 16 sem"]["modo"] == "inicio"
 
@@ -187,5 +189,14 @@ def test_herramienta_bloquea_historico_y_pendiente():
     fake = Fake()
     with patch.dict(os.environ, ENV_ON, clear=True):
         h = run(tool(fake)("5K PACE Level 2", ATH, "Atleta Prueba", race_date="2027-01-31"))
-        p = run(tool(fake)("CYCLING WOLFPACK", ATH, "Atleta Prueba", race_date="2027-01-31"))
-    assert "histórico" in h["error"] and "no tiene confirmado" in p["error"]
+    assert "histórico" in h["error"]
+
+
+def test_plan_sin_dia_de_carrera_no_se_alinea():
+    meta = {"planes": {"TP · X": {"modo": "carrera", "estado": "vigente", "distancia": "70.3",
+                                   "dia_carrera": None, "confianza": "pendiente"}}, "reglas": RULES}
+    fake = Fake()
+    fake.folders.append({"id": 60, "type": "PLAN", "name": "TP · X", "children": plan(10)})
+    with patch.dict(os.environ, ENV_ON, clear=True), patch.object(pa, "load_meta", return_value=meta):
+        p = run(tool(fake)("TP · X", ATH, "Atleta Prueba", race_date="2027-01-31"))
+    assert "no tiene confirmado" in p["error"]
