@@ -29,6 +29,7 @@ from typing import Any, Callable
 import httpx
 
 import intervals_analysis as ana
+import plan_apply as pa
 import wolfpack_blocks as wb
 
 BASE = "https://intervals.icu/api/v1"
@@ -145,7 +146,7 @@ def register_intervals_tools(mcp, client_factory: Callable[[], httpx.AsyncClient
             e = by_ext.get(s["external_id"])
             ok = bool(e) and (e.get("start_date_local") or "")[:10] == s["start_date_local"][:10]
             steps = len(((e or {}).get("workout_doc") or {}).get("steps") or [])
-            needs_steps = s["type"] != "WeightTraining"
+            needs_steps = s["type"] != "WeightTraining" and s.get("category", "WORKOUT") == "WORKOUT"
             rows.append({"fecha": s["start_date_local"][:10], "nombre": s["name"], "en_calendario": ok,
                          "pasos_estructurados": steps,
                          "estructura_ok": (steps > 0) if needs_steps else True})
@@ -443,6 +444,92 @@ def register_intervals_tools(mcp, client_factory: Callable[[], httpx.AsyncClient
         if not events:
             return {"write_performed": False, "error": "La semana origen no tiene sesiones"}
         return await _upsert(athlete_id, expected_name, events, confirm)
+
+    @tool
+    async def iv_apply_plan(plan: str, athlete_id: str, expected_name: str, race_date: str | None = None,
+                            start_date: str | None = None, nivel: str | None = None, forzar_minimo: bool = False,
+                            permitir_historico: bool = False, allow_conflicts: bool = False,
+                            confirm: bool = False) -> dict:
+        """Aplica un plan de la librería coach (carpeta tipo PLAN, por id o parte del nombre) al
+        calendario de un atleta. Planes de carrera: se alinean con race_date (YYYY-MM-DD) y solo se
+        aplica lo que falta desde start_date (por defecto el próximo lunes): recorte desde el inicio,
+        semanas 1-2 de adaptación si se recorta > 40 %, mínimo de semanas por distancia (nivel
+        'principiante' sube el del 70.3). Planes de inicio: se aplican desde start_date. Revisa
+        umbrales y choques. Dry-run salvo confirm=True; mismas protecciones que iv_publish_block."""
+        meta = pa.load_meta()
+        t = today()
+        start = date.fromisoformat(start_date) if start_date else pa.next_monday(t)
+        if start < t:
+            return {"write_performed": False, "error": f"start_date {start} es pasada"}
+        async with factory() as c:
+            rows = await _call(c, "GET", "/athlete/0/folders") or []
+        cands = [f for f in rows if f.get("type") == "PLAN" and
+                 (str(f.get("id")) == str(plan).strip() or _norm(plan) in _norm(f.get("name")))]
+        if len(cands) != 1:
+            return {"write_performed": False, "error": "El plan debe coincidir con exactamente uno",
+                    "coincidencias": [{"id": f.get("id"), "nombre": f.get("name")} for f in cands][:15]}
+        folder = cands[0]
+        m = pa.find_plan_meta(meta, folder.get("name")) or {}
+        if m.get("estado") == "historico" and not permitir_historico:
+            return {"write_performed": False, "error": f"'{folder.get('name')}' está marcado como histórico; "
+                    "usa un plan vigente o pasa permitir_historico=True."}
+        children = folder.get("children") or []
+        modo = m.get("modo") or ("carrera" if race_date else "inicio")
+        dia_carrera = m.get("dia_carrera") if m else None
+        if modo == "carrera" and (dia_carrera is None or m.get("confianza") == "pendiente"):
+            dia_carrera = None if m.get("confianza") == "pendiente" else pa.detect_race_day(children)
+            if dia_carrera is None:
+                return {"write_performed": False, "error": f"'{folder.get('name')}' no tiene confirmado el día de "
+                        "carrera (plan_meta.json). Confírmalo antes de aplicarlo alineado a una carrera."}
+        if modo == "carrera" and not race_date:
+            return {"write_performed": False, "error": "Este plan es de carrera: falta race_date."}
+        sch = pa.build_schedule(children, modo=modo, dia_carrera=dia_carrera, distancia=m.get("distancia"),
+                                rules=meta.get("reglas") or {}, start=start,
+                                race=date.fromisoformat(race_date) if race_date else None,
+                                nivel=nivel, forzar=forzar_minimo)
+        if not sch.get("ok"):
+            return {"write_performed": False, **{k: v for k, v in sch.items() if k != "ok"}}
+        aid = _aid(athlete_id)
+        events = [{"category": "WORKOUT", "start_date_local": f"{r['fecha'].isoformat()}T00:00:00",
+                   "type": r["child"].get("type") or "Workout", "name": r["child"].get("name"),
+                   "description": r["child"].get("description") or "",
+                   "external_id": f"wp:{aid}:plan:{folder.get('id')}:{r['child'].get('id')}"}
+                  for r in sch["sesiones"]]
+        if modo == "carrera" and not sch.get("tiene_sesion_de_carrera"):
+            events.append({"category": "NOTE", "start_date_local": f"{race_date}T00:00:00", "type": "Note",
+                           "name": "🏁 CARRERA", "description": f"Carrera objetivo · plan {folder.get('name')}",
+                           "external_id": f"wp:{aid}:plan:{folder.get('id')}:carrera"})
+        if not events:
+            return {"write_performed": False, "error": "No queda ninguna sesión por aplicar desde el inicio."}
+        semanas: dict[str, dict] = {}
+        for r in sch["sesiones"]:
+            lun = (r["fecha"] - timedelta(days=r["fecha"].weekday())).isoformat()
+            w = semanas.setdefault(lun, {"lunes": lun, "semana_plan": set(), "sesiones": 0, "origen": set()})
+            w["semana_plan"].add(r["semana_plan"])
+            w["sesiones"] += 1
+            w["origen"].add(r["origen"])
+        resumen = [{**w, "semana_plan": sorted(w["semana_plan"]), "origen": sorted(w["origen"])}
+                   for w in semanas.values()]
+        async with factory() as c:
+            prof = await _call(c, "GET", f"/athlete/{aid}")
+        faltan = pa.missing_thresholds(prof, {e["type"] for e in events})
+        info = {"plan": {"id": folder.get("id"), "nombre": folder.get("name"), "modo": modo,
+                         "estado": m.get("estado"), "distancia": m.get("distancia"), "dia_carrera": dia_carrera},
+                "inicio": start.isoformat(), "carrera": race_date,
+                **{k: v for k, v in sch.items() if k not in ("ok", "sesiones")},
+                "semanas": resumen, "umbrales_faltantes": faltan}
+        if faltan:
+            info["avisos"] = info.get("avisos", []) + [
+                "Faltan umbrales: las intensidades en % no tendrán referencia hasta cargarlos (iv_set_thresholds)."]
+        res = await _upsert(athlete_id, expected_name, events, confirm, allow_conflicts)
+        if res.get("write_performed"):
+            det = (res.get("verificacion") or {}).get("detalle") or []
+            res["verificacion_plan"] = {
+                "en_calendario": sum(1 for d in det if d["en_calendario"]), "esperadas": len(events),
+                "con_pasos": sum(1 for d in det if d["pasos_estructurados"]),
+                "con_pasos_en_libreria": sum(1 for r in sch["sesiones"]
+                                             if (r["child"].get("workout_doc") or {}).get("steps"))}
+        return {**info, **res}
 
     @tool
     async def iv_delete_sessions(athlete_id: str, expected_name: str, event_ids: list[int],

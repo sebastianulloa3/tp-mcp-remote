@@ -10,12 +10,15 @@ on:
       - 'intervals_tools.py'
       - 'intervals_analysis.py'
       - 'wolfpack_blocks.py'
+      - 'plan_apply.py'
+      - 'plan_meta.json'
+      - 'intervals_library.py'
       - 'server.py'
       - 'tests/**'
       - 'requirements.txt'
       - '.github/workflows/migration-tests.yml'
   push:
-    branches: ['feature/wolfpack-intervals-migration', 'feature/intervals-translator', 'feature/intervals-test-upload', 'feature/intervals-mcp-ampliado', 'feature/migracion-masiva', 'fix/conector-get-405', 'fix/server-discover', 'feature/libreria-edicion', 'fix/nombre-una-palabra']
+    branches: ['feature/wolfpack-intervals-migration', 'feature/intervals-translator', 'feature/intervals-test-upload', 'feature/intervals-mcp-ampliado', 'feature/migracion-masiva', 'fix/conector-get-405', 'fix/server-discover', 'feature/libreria-edicion', 'fix/nombre-una-palabra', 'feature/aplicar-plan-carrera']
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -25,5 +28,5 @@ jobs:
         with:
           python-version: '3.13'
       - run: pip install -r requirements.txt pytest
-      - run: python -m compileall -q wolfpack_migration.py intervals_translator.py intervals_test_upload.py intervals_tools.py intervals_analysis.py wolfpack_blocks.py tp_intervals_migration.py mcp_compat.py intervals_library.py server.py
+      - run: python -m compileall -q wolfpack_migration.py intervals_translator.py intervals_test_upload.py intervals_tools.py intervals_analysis.py wolfpack_blocks.py tp_intervals_migration.py mcp_compat.py intervals_library.py plan_apply.py server.py
       - run: python -m pytest -q tests

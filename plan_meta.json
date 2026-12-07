@@ -1,0 +1,547 @@
+{
+ "_doc": "Metadatos de los planes TP migrados a Intervals (aprobado por el CEO 2026-12-07). dia = días desde el inicio del plan (día 0). modo carrera: se alinea dia_carrera con la fecha de la carrera; modo inicio: se aplica desde una fecha de inicio. confianza pendiente = falta confirmar el día de carrera: la herramienta no alinea automáticamente.",
+ "reglas": {
+  "semanas_minimas": {
+   "5k": 4,
+   "10k": 4,
+   "21k": 8,
+   "42k": 12,
+   "olimpico": 8,
+   "70.3": 10,
+   "70.3_principiante": 12,
+   "ironman": 16,
+   "gran_fondo": 8,
+   "ciclismo": 8
+  },
+  "taper_semanas": {
+   "5k": 1,
+   "10k": 1,
+   "21k": 1,
+   "42k": 2,
+   "olimpico": 1,
+   "70.3": 2,
+   "ironman": 2,
+   "gran_fondo": 1,
+   "ciclismo": 1
+  },
+  "umbral_recorte_adaptacion": 0.4,
+  "semanas_adaptacion": 2
+ },
+ "planes": {
+  "TP · 5K LEVEL 3 PACE": {
+   "intervals_id": 1126148,
+   "tp_plan_id": 438961,
+   "inicio_tp": "2023-11-27",
+   "estado": "historico",
+   "modo": "carrera",
+   "distancia": "5k",
+   "dia_carrera": 61,
+   "fuente_dia": "sesion_race_en_plan",
+   "confianza": "alta"
+  },
+  "TP · 5K PACE Level 2": {
+   "intervals_id": 1126149,
+   "tp_plan_id": 426088,
+   "inicio_tp": "2023-09-18",
+   "estado": "historico",
+   "modo": "carrera",
+   "distancia": "5k",
+   "dia_carrera": 61,
+   "fuente_dia": "sesion_race_en_plan",
+   "confianza": "alta"
+  },
+  "TP · 70.3 8020 - 2025": {
+   "intervals_id": 1126134,
+   "tp_plan_id": 534472,
+   "inicio_tp": "2025-01-27",
+   "estado": "historico",
+   "modo": "carrera",
+   "distancia": "70.3",
+   "dia_carrera": 146,
+   "fuente_dia": "dia_siguiente_a_ultima_sesion",
+   "confianza": "alta"
+  },
+  "TP · 70.3 LEVEL 3 POWER": {
+   "intervals_id": 1126143,
+   "tp_plan_id": 486435,
+   "inicio_tp": "2024-06-24",
+   "estado": "historico",
+   "modo": "carrera",
+   "distancia": "70.3",
+   "dia_carrera": 146,
+   "fuente_dia": "sesion_race_en_plan",
+   "confianza": "alta"
+  },
+  "TP · 70.3 Level 1 Pace/power": {
+   "intervals_id": 1126142,
+   "tp_plan_id": 472672,
+   "inicio_tp": "2024-04-22",
+   "estado": "historico",
+   "modo": "carrera",
+   "distancia": "70.3",
+   "dia_carrera": 125,
+   "fuente_dia": "sesion_race_en_plan",
+   "confianza": "alta"
+  },
+  "TP · 8020 OLIMPICO - 2025": {
+   "intervals_id": 1126136,
+   "tp_plan_id": 534475,
+   "inicio_tp": "2025-01-27",
+   "estado": "historico",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · 8020 full distance -2025": {
+   "intervals_id": 1126135,
+   "tp_plan_id": 534473,
+   "inicio_tp": "2025-01-27",
+   "estado": "historico",
+   "modo": "carrera",
+   "distancia": "ironman",
+   "dia_carrera": 160,
+   "fuente_dia": "dia_siguiente_a_ultima_sesion",
+   "confianza": "alta"
+  },
+  "TP · ACTIVIDADES MES / NADADORES": {
+   "intervals_id": 1126137,
+   "tp_plan_id": 553456,
+   "inicio_tp": "2025-05-02",
+   "estado": "historico",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · ACTIVIDADES MES / RUNNERS": {
+   "intervals_id": 1126138,
+   "tp_plan_id": 553455,
+   "inicio_tp": "2025-05-06",
+   "estado": "historico",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · ACTIVIDADES MES / TRIATLETAS": {
+   "intervals_id": 1126139,
+   "tp_plan_id": 553457,
+   "inicio_tp": "2025-05-05",
+   "estado": "historico",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · BASE 4 SEMANAS - TRI 70.3 LEVEL 0 HR": {
+   "intervals_id": 1126150,
+   "tp_plan_id": 425870,
+   "inicio_tp": "2023-09-19",
+   "estado": "historico",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · CORE": {
+   "intervals_id": 1126145,
+   "tp_plan_id": 500631,
+   "inicio_tp": "2024-09-09",
+   "estado": "historico",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · CYCLING WOLFPACK": {
+   "intervals_id": 1126123,
+   "tp_plan_id": 576582,
+   "inicio_tp": "2025-08-18",
+   "estado": "vigente",
+   "modo": "carrera",
+   "distancia": "ciclismo",
+   "dia_carrera": null,
+   "fuente_dia": null,
+   "confianza": "pendiente"
+  },
+  "TP · GRAN FONDO": {
+   "intervals_id": 1126146,
+   "tp_plan_id": 500630,
+   "inicio_tp": "2024-09-09",
+   "estado": "historico",
+   "modo": "carrera",
+   "distancia": "gran_fondo",
+   "dia_carrera": 126,
+   "fuente_dia": "dia_siguiente_a_ultima_sesion",
+   "confianza": "media"
+  },
+  "TP · Half Marathon Level 2 PACE": {
+   "intervals_id": 1126152,
+   "tp_plan_id": 427175,
+   "inicio_tp": "2023-09-25",
+   "estado": "historico",
+   "modo": "carrera",
+   "distancia": "21k",
+   "dia_carrera": 104,
+   "fuente_dia": "sesion_race_en_plan",
+   "confianza": "alta"
+  },
+  "TP · IM 140.6 LEVEL 0 - S/PACE - B/HR - R/HR": {
+   "intervals_id": 1126153,
+   "tp_plan_id": 425869,
+   "inicio_tp": "2023-09-19",
+   "estado": "historico",
+   "modo": "carrera",
+   "distancia": "ironman",
+   "dia_carrera": 145,
+   "fuente_dia": "dia_siguiente_a_ultima_sesion",
+   "confianza": "alta"
+  },
+  "TP · IM 70.3 LEVEL 0 - S/PACE - B/HR - R/HR (Copy)": {
+   "intervals_id": 1126155,
+   "tp_plan_id": 425871,
+   "inicio_tp": "2023-09-19",
+   "estado": "historico",
+   "modo": "carrera",
+   "distancia": "70.3",
+   "dia_carrera": 124,
+   "fuente_dia": "dia_siguiente_a_ultima_sesion",
+   "confianza": "media"
+  },
+  "TP · IRONMAN 70.3 Level 2 Plus": {
+   "intervals_id": 1126156,
+   "tp_plan_id": 426118,
+   "inicio_tp": "2023-09-18",
+   "estado": "historico",
+   "modo": "carrera",
+   "distancia": "70.3",
+   "dia_carrera": 132,
+   "fuente_dia": "sesion_race_en_plan",
+   "confianza": "alta"
+  },
+  "TP · MACRO ACTIVIDADES 2026": {
+   "intervals_id": 1126124,
+   "tp_plan_id": 528942,
+   "inicio_tp": "2025-01-09",
+   "estado": "vigente",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · MARATON WB 2026": {
+   "intervals_id": 1126127,
+   "tp_plan_id": 606039,
+   "inicio_tp": "2025-12-15",
+   "estado": "vigente",
+   "modo": "carrera",
+   "distancia": "42k",
+   "dia_carrera": 125,
+   "fuente_dia": "sesion_race_en_plan",
+   "confianza": "alta"
+  },
+  "TP · MEDIA MARATON": {
+   "intervals_id": 1126129,
+   "tp_plan_id": 599339,
+   "inicio_tp": "2025-11-17",
+   "estado": "vigente",
+   "modo": "carrera",
+   "distancia": "21k",
+   "dia_carrera": 104,
+   "fuente_dia": "sesion_race_en_plan",
+   "confianza": "alta"
+  },
+  "TP · MEMBER PACK": {
+   "intervals_id": 1126096,
+   "tp_plan_id": 684598,
+   "inicio_tp": "2026-10-09",
+   "estado": "vigente",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · Maratón PACE Level 2": {
+   "intervals_id": 1126157,
+   "tp_plan_id": 426086,
+   "inicio_tp": "2023-09-18",
+   "estado": "historico",
+   "modo": "carrera",
+   "distancia": "42k",
+   "dia_carrera": 125,
+   "fuente_dia": "sesion_race_en_plan",
+   "confianza": "alta"
+  },
+  "TP · NATACION 2026": {
+   "intervals_id": 1126097,
+   "tp_plan_id": 605660,
+   "inicio_tp": "2026-01-06",
+   "estado": "vigente",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · OLIMPICO 8020 - 2025": {
+   "intervals_id": 1126140,
+   "tp_plan_id": 534476,
+   "inicio_tp": "2025-01-27",
+   "estado": "historico",
+   "modo": "carrera",
+   "distancia": "olimpico",
+   "dia_carrera": 132,
+   "fuente_dia": "dia_siguiente_a_ultima_sesion",
+   "confianza": "alta"
+  },
+  "TP · OLIMPICO Level 2": {
+   "intervals_id": 1126147,
+   "tp_plan_id": 502238,
+   "inicio_tp": "2024-09-16",
+   "estado": "historico",
+   "modo": "carrera",
+   "distancia": "olimpico",
+   "dia_carrera": 132,
+   "fuente_dia": "sesion_race_en_plan",
+   "confianza": "alta"
+  },
+  "TP · Plantilla FULL DISTANCE Metodo Noruego": {
+   "intervals_id": 1126098,
+   "tp_plan_id": 633764,
+   "inicio_tp": "2026-03-30",
+   "estado": "vigente",
+   "modo": "carrera",
+   "distancia": "ironman",
+   "dia_carrera": 152,
+   "fuente_dia": "dia_siguiente_a_ultima_sesion",
+   "confianza": "alta"
+  },
+  "TP · Plantilla Maraton WP - Metodo Noruego": {
+   "intervals_id": 1126099,
+   "tp_plan_id": 628852,
+   "inicio_tp": "2026-03-09",
+   "estado": "vigente",
+   "modo": "carrera",
+   "distancia": "42k",
+   "dia_carrera": 125,
+   "fuente_dia": "dia_siguiente_a_ultima_sesion",
+   "confianza": "media"
+  },
+  "TP · Plantilla WP 5150 - Metodo noruego": {
+   "intervals_id": 1126100,
+   "tp_plan_id": 628845,
+   "inicio_tp": "2026-03-09",
+   "estado": "vigente",
+   "modo": "carrera",
+   "distancia": "olimpico",
+   "dia_carrera": 110,
+   "fuente_dia": "dia_siguiente_a_ultima_sesion",
+   "confianza": "alta"
+  },
+  "TP · Plantilla WP 70.3 - Metodo noruego (7-9 horas semanales)": {
+   "intervals_id": 1126101,
+   "tp_plan_id": 628835,
+   "inicio_tp": "2026-03-09",
+   "estado": "vigente",
+   "modo": "carrera",
+   "distancia": "70.3",
+   "dia_carrera": 131,
+   "fuente_dia": "dia_siguiente_a_ultima_sesion",
+   "confianza": "alta"
+  },
+  "TP · Plantilla WP Media Maratón - Metodo Noruego": {
+   "intervals_id": 1126102,
+   "tp_plan_id": 628851,
+   "inicio_tp": "2026-03-09",
+   "estado": "vigente",
+   "modo": "carrera",
+   "distancia": "21k",
+   "dia_carrera": 104,
+   "fuente_dia": "sesion_race_en_plan",
+   "confianza": "alta"
+  },
+  "TP · STREGHT TRIATHLON 23 SEMANAS": {
+   "intervals_id": 1126141,
+   "tp_plan_id": 534474,
+   "inicio_tp": "2025-01-27",
+   "estado": "historico",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · SWIMMING WOLFPACK": {
+   "intervals_id": 1126130,
+   "tp_plan_id": 576581,
+   "inicio_tp": "2025-08-18",
+   "estado": "vigente",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · TEST": {
+   "intervals_id": 1126103,
+   "tp_plan_id": 616830,
+   "inicio_tp": "2026-01-21",
+   "estado": "vigente",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · TRIATHLON HALF 2026": {
+   "intervals_id": 1126132,
+   "tp_plan_id": 599340,
+   "inicio_tp": "2025-11-17",
+   "estado": "vigente",
+   "modo": "carrera",
+   "distancia": "70.3",
+   "dia_carrera": 125,
+   "fuente_dia": "sesion_race_en_plan",
+   "confianza": "alta"
+  },
+  "TP · Triatlón Olimpico Level 2": {
+   "intervals_id": 1126159,
+   "tp_plan_id": 426124,
+   "inicio_tp": "2023-09-18",
+   "estado": "historico",
+   "modo": "carrera",
+   "distancia": "olimpico",
+   "dia_carrera": 132,
+   "fuente_dia": "sesion_race_en_plan",
+   "confianza": "alta"
+  },
+  "TP · Triatlón maintenance PACE/POWER": {
+   "intervals_id": 1126158,
+   "tp_plan_id": 427619,
+   "inicio_tp": "2023-10-02",
+   "estado": "historico",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · WC NIZA 70.3 2026": {
+   "intervals_id": 1126104,
+   "tp_plan_id": 662243,
+   "inicio_tp": "2026-07-21",
+   "estado": "vigente",
+   "modo": "carrera",
+   "distancia": "70.3",
+   "dia_carrera": 53,
+   "fuente_dia": "sesion_race_en_plan",
+   "confianza": "alta"
+  },
+  "TP · WOLFPACK Base 70.3 - AVANZADO (Potencia y ritmo) 16 sem": {
+   "intervals_id": 1126105,
+   "tp_plan_id": 685703,
+   "inicio_tp": "2026-10-12",
+   "estado": "vigente",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · WOLFPACK Base 70.3 - INICIAL (RPE) 16 sem": {
+   "intervals_id": 1126109,
+   "tp_plan_id": 685685,
+   "inicio_tp": "2026-10-12",
+   "estado": "vigente",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · WOLFPACK Base 70.3 - INTERMEDIO (FC y ritmo) 16 sem": {
+   "intervals_id": 1126111,
+   "tp_plan_id": 685702,
+   "inicio_tp": "2026-10-12",
+   "estado": "vigente",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · WOLFPACK GRUPALES TRIATLÓN 2026 (Copy)": {
+   "intervals_id": 1126112,
+   "tp_plan_id": 674200,
+   "inicio_tp": "2026-03-09",
+   "estado": "vigente",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · WP CARTAGENA 5150 2026 (06-sep) DINAMICO": {
+   "intervals_id": 1126114,
+   "tp_plan_id": 661216,
+   "inicio_tp": "2026-07-27",
+   "estado": "vigente",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · WP GRUPALES RUNNING": {
+   "intervals_id": 1126116,
+   "tp_plan_id": 674201,
+   "inicio_tp": "2026-09-02",
+   "estado": "vigente",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · WP GRUPALES TRIATLÓN 2026": {
+   "intervals_id": 1126117,
+   "tp_plan_id": 627361,
+   "inicio_tp": "2026-03-09",
+   "estado": "vigente",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · WP IM 70.3 CARTAGENA DIN 2026": {
+   "intervals_id": 1126118,
+   "tp_plan_id": 663012,
+   "inicio_tp": "2026-07-27",
+   "estado": "vigente",
+   "modo": "carrera",
+   "distancia": "70.3",
+   "dia_carrera": null,
+   "fuente_dia": null,
+   "confianza": "pendiente"
+  },
+  "TP · WP MEMBER PACK RUNNING": {
+   "intervals_id": 1126119,
+   "tp_plan_id": 686154,
+   "inicio_tp": "2026-10-19",
+   "estado": "vigente",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · WP MEMBER PACK TRIATLÓN": {
+   "intervals_id": 1126120,
+   "tp_plan_id": 686144,
+   "inicio_tp": "2026-10-19",
+   "estado": "vigente",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  },
+  "TP · WP NUEVO PLAN 70.3 AVANZADOS": {
+   "intervals_id": 1126121,
+   "tp_plan_id": 685899,
+   "inicio_tp": "2026-10-12",
+   "estado": "vigente",
+   "modo": "carrera",
+   "distancia": "70.3",
+   "dia_carrera": 131,
+   "fuente_dia": "dia_siguiente_a_ultima_sesion",
+   "confianza": "alta"
+  },
+  "TP · WP RUNNING 21K MANTENIMIENTO": {
+   "intervals_id": 1126133,
+   "tp_plan_id": 608517,
+   "inicio_tp": "2025-12-08",
+   "estado": "vigente",
+   "modo": "carrera",
+   "distancia": "21k",
+   "dia_carrera": 433,
+   "fuente_dia": "dia_siguiente_a_ultima_sesion",
+   "confianza": "alta"
+  },
+  "TP · WP TRIATLON MANTENIMIENTO": {
+   "intervals_id": 1126122,
+   "tp_plan_id": 679494,
+   "inicio_tp": "2026-09-22",
+   "estado": "vigente",
+   "modo": "inicio",
+   "distancia": null,
+   "dia_carrera": null
+  }
+ }
+}

@@ -6,6 +6,7 @@ Herramientas:
   iv_update_library_workouts edita nombre/descripción/tipo de sesiones de la librería (dry-run)
   iv_delete_library_workouts borra sesiones de la librería (confirm_delete)
   iv_delete_library_folder   borra una carpeta/plan completo de la librería (confirm_delete)
+  iv_mark_plan_race_days     marca '🏁 CARRERA' en el día de carrera de los planes (plan_meta.json)
   iv_get_thresholds          umbrales por deporte de un atleta (FTP, LTHR, FC máx, ritmo umbral)
   iv_set_thresholds          cambia umbrales de un atleta (dry-run, lista blanca, nombre esperado)
 
@@ -19,6 +20,7 @@ from typing import Any, Callable
 
 import httpx
 
+import plan_apply as pa
 from intervals_tools import _aid, _call, make_client, name_matches, write_blockers
 
 SPORT_SETTING = {"Run": "Run", "Ride": "Ride", "Swim": "Swim"}
@@ -165,6 +167,46 @@ def register_intervals_library_tools(mcp, client_factory: Callable[[], httpx.Asy
             await _call(c, "DELETE", f"/athlete/0/folders/{folder_id}")
             still = any(x.get("id") == folder_id for x in await folders(c))
         return {"write_performed": True, "borrada": info, "verificacion": {"sigue_existiendo": still}}
+
+    @tool
+    async def iv_mark_plan_race_days(confirm: bool = False) -> dict:
+        """Agrega una sesión '🏁 CARRERA' en el día de carrera de cada plan de la librería coach que
+        lo tenga confirmado en plan_meta.json y aún no tenga sesión de carrera ese día. No toca
+        calendarios de atletas ni borra nada; repetir no duplica. Dry-run salvo confirm=True."""
+        meta = pa.load_meta()
+        async with factory() as c:
+            rows = {f.get("name"): f for f in await folders(c) if f.get("type") == "PLAN"}
+        todo, ya, sin_plan = [], [], []
+        for name, m in (meta.get("planes") or {}).items():
+            if m.get("modo") != "carrera" or m.get("dia_carrera") is None or m.get("confianza") == "pendiente":
+                continue
+            f = rows.get(name)
+            if f is None:
+                sin_plan.append(name)
+                continue
+            dia = m["dia_carrera"]
+            if any(k.get("day") == dia and (pa.RACE_NAME.match(k.get("name") or "") or
+                                            (k.get("name") or "").startswith("🏁"))
+                   for k in f.get("children") or []):
+                ya.append(name)
+                continue
+            todo.append({"folder_id": f["id"], "day": dia, "type": "Workout", "name": "🏁 CARRERA",
+                         "description": "Día de competencia: referencia para alinear el plan con la "
+                                        "fecha de la carrera del atleta.", "_plan": name})
+        base = {"a_marcar": [{"plan": t["_plan"], "dia": t["day"]} for t in todo],
+                "ya_tenian_carrera": len(ya), "no_encontrados": sin_plan}
+        blockers = write_blockers(confirm)
+        if blockers or not todo:
+            return {**base, "dry_run": True, "write_performed": False, "bloqueado_por": blockers or None}
+        async with factory() as c:
+            await _call(c, "POST", "/athlete/0/workouts/bulk",
+                        json=[{k: v for k, v in t.items() if not k.startswith("_")} for t in todo])
+            after = {f.get("id"): f for f in await folders(c)}
+        ver = [{"plan": t["_plan"], "dia": t["day"], "ok": any(
+            k.get("day") == t["day"] and k.get("name") == "🏁 CARRERA"
+            for k in (after.get(t["folder_id"]) or {}).get("children") or [])} for t in todo]
+        return {**base, "write_performed": True, "verificacion": ver,
+                "todas_ok": all(v["ok"] for v in ver)}
 
     def _summ_setting(s: dict) -> dict:
         types = s.get("types") or []
