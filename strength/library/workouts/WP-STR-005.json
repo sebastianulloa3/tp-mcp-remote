@@ -25,28 +25,71 @@
       "order": 1,
       "type": "warmup",
       "name": "Calentamiento",
-      "duration_seconds": 300,
+      "duration_seconds": 420,
       "status": "completo",
       "exercises": [
         {
           "label": "A1",
-          "exercise_id": "WP-MOB-001",
+          "exercise_id": "WP-MOB-006",
           "sets": 1,
           "reps_per_side": 10
         },
         {
           "label": "A2",
-          "exercise_id": "WP-MOB-002",
+          "exercise_id": "WP-MOB-007",
           "sets": 1,
           "reps_per_side": 10
         },
         {
           "label": "A3",
+          "exercise_id": "WP-MOB-008",
+          "sets": 1,
+          "reps_per_side": 10
+        },
+        {
+          "label": "A4",
+          "exercise_id": "WP-MOB-009",
+          "sets": 1,
+          "reps_per_side": 10
+        },
+        {
+          "label": "A5",
+          "exercise_id": "WP-MOB-010",
+          "sets": 1,
+          "reps_per_side": 10
+        },
+        {
+          "label": "A6",
+          "exercise_id": "WP-MOB-011",
+          "sets": 1,
+          "reps_per_side": 5
+        },
+        {
+          "label": "A7",
+          "exercise_id": "WP-MOB-012",
+          "sets": 1,
+          "reps_per_side": 10
+        },
+        {
+          "label": "A8",
+          "exercise_id": "WP-MOB-013",
+          "sets": 1,
+          "reps": 10
+        },
+        {
+          "label": "A9",
+          "exercise_id": "WP-MOB-014",
+          "sets": 1,
+          "reps_per_side": 10
+        },
+        {
+          "label": "A10",
           "exercise_id": "WP-ACT-002",
           "sets": 1,
           "reps_per_side": 10
         }
-      ]
+      ],
+      "coach_notes": "Calentamiento WOLFPACK: de tobillos a hombros, sin material (unos 6 min), y activación con mini banda. Se usa igual en todas las sesiones."
     },
     {
       "id": "B",
@@ -160,7 +203,7 @@
       "order": 5,
       "type": "cooldown",
       "name": "Enfriamiento",
-      "duration_seconds": 300,
+      "duration_seconds": 180,
       "status": "completo",
       "exercises": [
         {
@@ -175,7 +218,8 @@
           "sets": 1,
           "reps": 10
         }
-      ]
+      ],
+      "coach_notes": "Enfriamiento corto (3 min) en las semanas 2 y 3 para mantener la sesión cerca de 45 min."
     }
   ]
 }
