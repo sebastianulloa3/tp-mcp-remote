@@ -376,10 +376,11 @@ const WP3 = (() => {
     arm: { sf: 90, sa: 0, ef: 90, ea: 0, pn: { x: 0, y: 0, z: 1 }, grip: .15 } });
   // Puente: hombros en el piso, pies anclados
   const BR = (up, single) => {
-    const ik = { pel: up ? [0, .4, -.05] : [0, .14, 0], ankL: [-.13, .1, .46], ankR: [.13, .1, .46], toeL: [-.15, .03, .62], toeR: [.15, .03, .62],
+    // Arriba: cadera en línea rodilla–cadera–hombro (sin arquear la espalda) y nuca apoyada con la barbilla hacia el pecho
+    const ik = { pel: up ? [0, .36, -.04] : [0, .14, 0], ankL: [-.13, .1, .46], ankR: [.13, .1, .46], toeL: [-.15, .03, .62], toeR: [.15, .03, .62],
       poleL: [0, 1, .2], poleR: [0, 1, .2], handL: [-.29, .07, .02], handR: [.29, .07, .02], poleArmL: [-1, -.3, 0], poleArmR: [1, -.3, 0] };
     if (single) { ik.ankR = up ? [.1, .71, .74] : [.1, .52, .7]; ik.toeR = up ? [.1, .77, .9] : [.1, .6, .85]; }
-    return pz({ pitch: up ? -115.5 : -90, tr: 0, hd: 0, effort: up ? 1 : .3, ik, arm: { sf: 0, sa: 10, ef: 0, ea: 0, pn: { x: 0, y: -1, z: 0 }, grip: .1 } });
+    return pz({ pitch: up ? -112 : -90, tr: 0, hd: up ? 60 : 0, effort: up ? 1 : .3, ik, arm: { sf: 0, sa: 10, ef: 0, ea: 0, pn: { x: 0, y: -1, z: 0 }, grip: .1 } });
   };
 
   Object.assign(EX, {
