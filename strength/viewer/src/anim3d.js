@@ -228,13 +228,14 @@ const WP3 = (() => {
     },
     'WP-UNI-003': {
       title: 'Zancada atrás alterna', pin: { joint: 'ankL', at: [null, L.ank, 0] }, props: {},
+      // Abajo la rodilla de atrás queda a unos cm del piso (no apoyada)
       keys: [
         { t: 0, p: stand([0, .75, .03], ft(-.1, .03), ft(.1, .03), { effort: .2 }) },
-        { t: 1.3, p: stand([0, .49, -.2], ft(-.1, .03), ft(.1, -.6, .17), { tr: 8, effort: 1, ik: { toeR: [.1, .03, -.44], poleR: [0, -.4, 1] } }) },
-        { t: 1.6, p: stand([0, .49, -.2], ft(-.1, .03), ft(.1, -.6, .17), { tr: 8, effort: 1, ik: { toeR: [.1, .03, -.44], poleR: [0, -.4, 1] } }) },
+        { t: 1.3, p: stand([0, .53, -.2], ft(-.1, .03), ft(.1, -.6, .17), { tr: 8, effort: 1, ik: { toeR: [.1, .03, -.44], poleR: [0, -1, .25] } }) },
+        { t: 1.6, p: stand([0, .53, -.2], ft(-.1, .03), ft(.1, -.6, .17), { tr: 8, effort: 1, ik: { toeR: [.1, .03, -.44], poleR: [0, -1, .25] } }) },
         { t: 2.6, p: stand([0, .75, .03], ft(-.1, .03), ft(.1, .03), { effort: .2 }) },
-        { t: 3.9, p: stand([0, .49, -.2], ft(-.1, -.6, .17), ft(.1, .03), { tr: 8, effort: 1, ik: { toeL: [-.1, .03, -.44], poleL: [0, -.4, 1] } }) },
-        { t: 4.2, p: stand([0, .49, -.2], ft(-.1, -.6, .17), ft(.1, .03), { tr: 8, effort: 1, ik: { toeL: [-.1, .03, -.44], poleL: [0, -.4, 1] } }) },
+        { t: 3.9, p: stand([0, .53, -.2], ft(-.1, -.6, .17), ft(.1, .03), { tr: 8, effort: 1, ik: { toeL: [-.1, .03, -.44], poleL: [0, -1, .25] } }) },
+        { t: 4.2, p: stand([0, .53, -.2], ft(-.1, -.6, .17), ft(.1, .03), { tr: 8, effort: 1, ik: { toeL: [-.1, .03, -.44], poleL: [0, -1, .25] } }) },
         { t: 5.2, p: stand([0, .75, .03], ft(-.1, .03), ft(.1, .03), { effort: .2 }) }],
       views: {
         Lado: { az: 90, el: 6, d: 4.4, txt: 'Da un paso largo atrás y baja hasta que la rodilla de atrás casi toque el piso. La rodilla de adelante queda sobre el tobillo.' },
