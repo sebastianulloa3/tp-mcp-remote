@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.0",
+  "workout_id": "WP-STR-018",
+  "name": "Fuerza WOLFPACK Donde Sea · Mes 2 · Miércoles · S3",
+  "sport": "strength",
+  "status": "borrador",
+  "review_status": "PENDING_REVIEW",
+  "objective": "Fuerza a una pierna, tracción de natación y core antiextensión",
+  "phase": "fuerza_base",
+  "level": "inicial",
+  "equipment": [
+    "banda elástica larga",
+    "cauchos de natación",
+    "colchoneta",
+    "mini banda",
+    "poste o árbol para anclar"
+  ],
+  "coach_notes": "Plan de fortalecimiento general. Si tienes alguna molestia o dolor, repórtalo a tu coach antes de seguir: te ajustamos el plan según la molestia. Semana 3 del Mes 2: bajada lenta (3 s) y pausas más cortas. RIR 2. La semana siguiente es de descarga.",
+  "source": {
+    "platform": "MANADA",
+    "reference": "Programa Fuerza WOLFPACK Donde Sea · Mes 2 (propuesta de Claude Code, 2026-12-09; pendiente de validación del CEO)"
+  },
+  "blocks": [
+    {
+      "id": "A",
+      "order": 1,
+      "type": "warmup",
+      "name": "Calentamiento",
+      "duration_seconds": 420,
+      "status": "completo",
+      "exercises": [
+        {
+          "label": "A1",
+          "exercise_id": "WP-MOB-006",
+          "sets": 1,
+          "reps_per_side": 10
+        },
+        {
+          "label": "A2",
+          "exercise_id": "WP-MOB-007",
+          "sets": 1,
+          "reps_per_side": 10
+        },
+        {
+          "label": "A3",
+          "exercise_id": "WP-MOB-008",
+          "sets": 1,
+          "reps_per_side": 10
+        },
+        {
+          "label": "A4",
+          "exercise_id": "WP-MOB-009",
+          "sets": 1,
+          "reps_per_side": 10
+        },
+        {
+          "label": "A5",
+          "exercise_id": "WP-MOB-010",
+          "sets": 1,
+          "reps_per_side": 10
+        },
+        {
+          "label": "A6",
+          "exercise_id": "WP-MOB-011",
+          "sets": 1,
+          "reps_per_side": 5
+        },
+        {
+          "label": "A7",
+          "exercise_id": "WP-MOB-012",
+          "sets": 1,
+          "reps_per_side": 10
+        },
+        {
+          "label": "A8",
+          "exercise_id": "WP-MOB-013",
+          "sets": 1,
+          "reps": 10
+        },
+        {
+          "label": "A9",
+          "exercise_id": "WP-MOB-014",
+          "sets": 1,
+          "reps_per_side": 10
+        },
+        {
+          "label": "A10",
+          "exercise_id": "WP-ACT-002",
+          "sets": 1,
+          "reps_per_side": 10
+        }
+      ],
+      "coach_notes": "Calentamiento WOLFPACK: de tobillos a hombros, sin material (unos 6 min), y activación con mini banda. Se usa igual en todas las sesiones."
+    },
+    {
+      "id": "B",
+      "order": 2,
+      "type": "circuit",
+      "name": "Core",
+      "status": "completo",
+      "rounds": 2,
+      "rest_between_exercises_seconds": 10,
+      "rest_between_rounds_seconds": 30,
+      "coach_notes": null,
+      "exercises": [
+        {
+          "label": "B1",
+          "exercise_id": "WP-CORE-002",
+          "duration_seconds": 40
+        },
+        {
+          "label": "B2",
+          "exercise_id": "WP-CORE-001",
+          "duration_seconds": 40
+        },
+        {
+          "label": "B3",
+          "exercise_id": "WP-CORE-007",
+          "reps_per_side": 8
+        },
+        {
+          "label": "B4",
+          "exercise_id": "WP-CORE-008",
+          "reps_per_side": 10
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "order": 3,
+      "type": "circuit",
+      "name": "Circuito 1",
+      "status": "completo",
+      "rounds": 3,
+      "rest_between_exercises_seconds": 10,
+      "rest_between_rounds_seconds": 20,
+      "coach_notes": null,
+      "exercises": [
+        {
+          "label": "C1",
+          "exercise_id": "WP-UNI-004",
+          "reps_per_side": 10,
+          "rir": 2,
+          "tempo": "3-1-1"
+        },
+        {
+          "label": "C2",
+          "exercise_id": "WP-SWM-001",
+          "reps": 12,
+          "rir": 2
+        },
+        {
+          "label": "C3",
+          "exercise_id": "WP-UNI-005",
+          "reps_per_side": 10,
+          "rir": 2
+        },
+        {
+          "label": "C4",
+          "exercise_id": "WP-UPP-006",
+          "reps": 15,
+          "rir": 2
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "order": 4,
+      "type": "circuit",
+      "name": "Circuito 2",
+      "status": "completo",
+      "rounds": 3,
+      "rest_between_exercises_seconds": 10,
+      "rest_between_rounds_seconds": 20,
+      "coach_notes": null,
+      "exercises": [
+        {
+          "label": "D1",
+          "exercise_id": "WP-LEG-002",
+          "reps": 12,
+          "rir": 2,
+          "tempo": "3-1-1"
+        },
+        {
+          "label": "D2",
+          "exercise_id": "WP-SWM-002",
+          "reps": 12,
+          "rir": 2
+        },
+        {
+          "label": "D3",
+          "exercise_id": "WP-UNI-003",
+          "reps_per_side": 10,
+          "rir": 2
+        },
+        {
+          "label": "D4",
+          "exercise_id": "WP-PRE-001",
+          "reps": 12,
+          "rir": 2
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "order": 5,
+      "type": "cooldown",
+      "name": "Enfriamiento",
+      "duration_seconds": 180,
+      "status": "completo",
+      "exercises": [
+        {
+          "label": "E1",
+          "exercise_id": "WP-MOB-004",
+          "sets": 1,
+          "reps": 5
+        },
+        {
+          "label": "E2",
+          "exercise_id": "WP-MOB-005",
+          "sets": 1,
+          "reps": 10
+        }
+      ],
+      "coach_notes": "Enfriamiento corto (3 min) en las semanas 2 y 3 para mantener la sesión cerca de 45 min."
+    }
+  ]
+}
