@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "workout_id": "WP-STR-010",
+  "name": "Fuerza suave · Glúteo y core sin compresión",
+  "sport": "strength",
+  "status": "borrador",
+  "review_status": "PENDING_REVIEW",
+  "objective": "Activar glúteos y core sin cargar la espalda baja ni comprimir la cadera",
+  "phase": "adaptacion_anatomica",
+  "level": "inicial",
+  "equipment": [
+    "colchoneta",
+    "pared",
+    "banda elástica larga, poste o árbol para anclar"
+  ],
+  "coach_notes": "Regla del dolor: 0–2 sigue, 3–4 baja el volumen, 5+ para. Regla del nervio: si un ejercicio da hormigueo o adormecimiento en la pierna o el pie, se deja ese ejercicio ese día. Nada de abdominales tipo sit-up ni hiperextensiones.",
+  "source": {
+    "platform": "MANADA",
+    "reference": "Fuerza suave aprobada por el CEO (sesión Claude Code 2026-12-09)"
+  },
+  "blocks": [
+    {
+      "id": "A",
+      "order": 1,
+      "type": "warmup",
+      "name": "Entrada",
+      "duration_seconds": 300,
+      "status": "completo",
+      "exercises": [
+        {
+          "label": "A1",
+          "exercise_id": "WP-MOB-015",
+          "sets": 2,
+          "reps": 5,
+          "notes": "5 respiraciones lentas"
+        },
+        {
+          "label": "A2",
+          "exercise_id": "WP-MOB-006",
+          "sets": 1,
+          "reps_per_side": 10
+        },
+        {
+          "label": "A3",
+          "exercise_id": "WP-MOB-010",
+          "sets": 1,
+          "reps_per_side": 10,
+          "notes": "suaves"
+        },
+        {
+          "label": "A4",
+          "exercise_id": "WP-MOB-013",
+          "sets": 1,
+          "reps": 10
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "order": 2,
+      "type": "circuit",
+      "name": "Circuito",
+      "status": "completo",
+      "rounds": 2,
+      "rest_between_exercises_seconds": 20,
+      "rest_between_rounds_seconds": 60,
+      "coach_notes": "2 rondas; la 3.ª solo si las dos primeras salen sin dolor ni hormigueo. Rango corto y control total.",
+      "exercises": [
+        {
+          "label": "B1",
+          "exercise_id": "WP-ACT-004",
+          "reps": 10,
+          "tempo": "pausa 2″ arriba"
+        },
+        {
+          "label": "B2",
+          "exercise_id": "WP-CORE-005",
+          "reps_per_side": 6,
+          "notes": "versión fácil: solo piernas"
+        },
+        {
+          "label": "B3",
+          "exercise_id": "WP-CORE-007",
+          "reps_per_side": 6,
+          "notes": "si en cuatro apoyos molesta, solo brazo"
+        },
+        {
+          "label": "B4",
+          "exercise_id": "WP-CORE-008",
+          "reps_per_side": 10
+        },
+        {
+          "label": "B5",
+          "exercise_id": "WP-CORE-008",
+          "duration_seconds": 20,
+          "laterality": "por_lado",
+          "notes": "sostenido con los brazos estirados (reemplaza la plancha lateral)"
+        },
+        {
+          "label": "B6",
+          "exercise_id": "WP-ACT-005",
+          "reps_per_side": 10,
+          "notes": "sin banda"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "order": 3,
+      "type": "cooldown",
+      "name": "Salida",
+      "duration_seconds": 300,
+      "status": "completo",
+      "exercises": [
+        {
+          "label": "C1",
+          "exercise_id": "WP-MOB-016",
+          "sets": 1,
+          "reps": 8
+        },
+        {
+          "label": "C2",
+          "exercise_id": "WP-MOB-003",
+          "sets": 1,
+          "duration_seconds": 30,
+          "laterality": "por_lado",
+          "notes": "suave; solo si no da hormigueo"
+        }
+      ]
+    }
+  ]
+}

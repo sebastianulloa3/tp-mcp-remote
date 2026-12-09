@@ -38,6 +38,11 @@ const WP3 = (() => {
       const palm = add(hand, mul(pv, .1 / pl));
       Object.assign(pts, { ['hip' + k]: hip, ['knee' + k]: knee, ['ank' + k]: ank, ['toe' + k]: toe, ['sh' + k]: sh, ['elb' + k]: elb, ['hand' + k]: hand, ['palm' + k]: palm });
     }
+    if (p.lat) {   // inclinación lateral del tronco (+ = hacia la izquierda del motor)
+      const a = p.lat * R, c = Math.cos(a), sn = Math.sin(a);
+      for (const k of ['chest', 'neck', 'head', 'face', 'shL', 'elbL', 'handL', 'palmL', 'shR', 'elbR', 'handR', 'palmR'])
+        pts[k] = [pts[k][0] * c - pts[k][1] * sn, pts[k][0] * sn + pts[k][1] * c, pts[k][2]];
+    }
     if (p.tw) {   // giro del tronco alrededor de la vertical (+ = el pecho mira hacia la derecha del atleta)
       const a = p.tw * R, c = Math.cos(a), sn = Math.sin(a);
       for (const k of ['chest', 'neck', 'head', 'face', 'shL', 'elbL', 'handL', 'palmL', 'shR', 'elbR', 'handR', 'palmR'])
@@ -837,6 +842,69 @@ const WP3 = (() => {
     }
   });
 
+
+  // ================================================================ FUERZA SUAVE (glúteo y core sin compresión)
+  const BRS = (up) => { const b = BR(up); if (up) { b.ik = Object.assign({}, b.ik, { pel: [0, .27, -.02] }); b.pitch = -101; b.hd = 30; } return b; };
+  const CL = (open) => pz({ roll: 90, pitch: 0, tr: 4, hd: 4, lat: -13, effort: open ? 1 : .3,
+    legL: { hf: 48, ha: 0, kf: -38, ka: 0 }, legR: { hf: 48, ha: open ? 30 : 3, kf: -38, ka: open ? -22 : 3 },
+    armL: { sf: 168, sa: 4, ef: 168, ea: 4, pn: { x: -1, y: 0, z: 0 }, grip: 0 }, armR: { sf: 8, sa: 12, ef: 30, ea: -30, pn: { x: 1, y: 0, z: 0 }, grip: .2 } });
+  const B9 = (inh) => pz({ pitch: -90, tr: inh ? 2.5 : 0, hd: 5, effort: inh ? .55 : .25, footNeutral: true,
+    leg: { hf: 90, ha: 7, kf: 0, ka: 3 }, arm: { sf: 14, sa: 16, ef: 14, ea: 16, pn: { x: 0, y: -1, z: 0 }, grip: .1 } });
+  const CC = (m) => Object.assign(BD(), { tr: m === 'gato' ? 16 : m === 'vaca' ? -14 : 0, hd: m === 'gato' ? 30 : m === 'vaca' ? -40 : -14, effort: m ? .7 : .3 });
+  Object.assign(EX, {
+    'WP-ACT-004': {
+      title: 'Puente de glúteo corto', pin: { joint: 'pelvis', at: [0, .14, 0] }, props: { mat: true },
+      keys: seqKeys([[0, BRS()], [1.2, BRS(1)], [3.2, BRS(1)], [4.6, BRS()], [5.0, BRS()]]),
+      views: {
+        Lado: { az: 90, el: 8, d: 3.6, txt: 'Boca arriba, pies apoyados. Sube la cadera solo un poco, sin arquear la espalda, y sostén 2″ apretando los glúteos.' },
+        '3/4': { az: 40, el: 16, d: 3.6, txt: 'Rango corto y controlado. Si aparece hormigueo en la pierna, quédate abajo apretando los glúteos sin subir.' },
+        Frente: { az: 0, el: 14, d: 3.4, txt: 'Rodillas alineadas con los pies, al ancho de la cadera.' } },
+      muscles: {
+        primary: [['glutes', 'Glúteo mayor', 'Sube y sostiene la cadera.']],
+        secondary: [['hams', 'Isquiotibiales', 'Ayudan a extender la cadera.'], ['abs', 'Abdomen', 'Evita que la espalda se arquee.']],
+        why: [['Running', 'Glúteos activos sin cargar la espalda baja.'], ['Ciclismo', 'Cadera estable en el pedaleo.'], ['Natación', 'Cadera firme para la patada.']] },
+      gear: MAT_GEAR(['Acuéstate boca arriba con las rodillas dobladas y los pies apoyados.', 'Sin banda: el objetivo es control, no altura.'])
+    },
+    'WP-ACT-005': {
+      title: 'Clamshell (almeja)', pin: { joint: 'pelvis', at: [0, .17, 0], y: .17 }, props: { mat: true }, noFitRoll: true,
+      keys: seqKeys([[0, CL()], [1.1, CL(1)], [1.6, CL(1)], [2.8, CL()], [3.2, CL()]]),
+      views: {
+        Frente: { az: 0, el: 30, d: 3.2, txt: 'De lado, rodillas dobladas y pies juntos. Abre la rodilla de arriba como una almeja, sin girar la cadera hacia atrás.' },
+        Arriba: { az: 0, el: 70, d: 3, txt: 'Los pies no se separan. Sube solo hasta donde la cadera se quede quieta.' },
+        Atrás: { az: 180, el: 25, d: 3.2, txt: 'Espalda y cadera alineadas; sube en 1 tiempo y baja en 2.' } },
+      muscles: {
+        primary: [['gmed', 'Glúteo medio y rotadores de cadera', 'Abren la rodilla y estabilizan la cadera.']],
+        secondary: [['glutes', 'Glúteo mayor', 'Acompaña la apertura.'], ['obliques', 'Oblicuos', 'Mantienen la cadera quieta.']],
+        why: [['Running', 'Rodilla alineada y cadera estable en cada apoyo.'], ['Ciclismo', 'Rodillas que no se van hacia adentro.'], ['Natación', 'Cadera firme en la patada.']] },
+      gear: MAT_GEAR(['Acuéstate de lado con la cabeza apoyada en el brazo de abajo.', 'Empieza sin banda; con el tiempo puedes ponerla encima de las rodillas.'])
+    },
+    'WP-MOB-015': {
+      title: 'Respiración 90/90 con pies en la pared', pin: { joint: 'pelvis', at: [0, .14, 0], y: .1 }, props: { mat: true, wall: true },
+      keys: seqKeys([[0, B9()], [2.6, B9(1)], [3.2, B9(1)], [6.2, B9()], [6.8, B9()]]),
+      views: {
+        Lado: { az: 90, el: 10, d: 3.6, txt: 'Boca arriba, caderas y rodillas a 90° y las plantas apoyadas en la pared. Inhala por la nariz 4″ y exhala lento 6″.' },
+        '3/4': { az: 40, el: 20, d: 3.6, txt: 'Al exhalar, la espalda baja se acerca al piso sin empujar con fuerza. 5 respiraciones, 2 veces.' },
+        Arriba: { az: 10, el: 65, d: 3.2, txt: 'Relaja hombros y cuello; brazos sueltos a los lados.' } },
+      muscles: {
+        primary: [['abs', 'Abdomen profundo y diafragma', 'Respiración lenta que acomoda la pelvis y relaja la espalda baja.']],
+        secondary: [['erectors', 'Espalda baja', 'Se relaja al exhalar.']],
+        why: [['Running', 'Arranca la sesión con la espalda baja relajada.'], ['Ciclismo', 'Compensa la postura sobre la bici.'], ['Natación', 'Mejor control de la respiración.']] },
+      gear: MAT_GEAR(['Pon la colchoneta perpendicular a una pared.', 'Acuéstate y apoya las plantas en la pared con caderas y rodillas a 90°.'])
+    },
+    'WP-MOB-016': {
+      title: 'Gato-camello', pin: { joint: 'pelvis', at: [0, .41, 0] }, props: { mat: true },
+      keys: seqKeys([[0, CC()], [1.6, CC('gato')], [2.4, CC('gato')], [3.4, CC()], [5.0, CC('vaca')], [5.8, CC('vaca')], [6.8, CC()]]),
+      views: {
+        Lado: { az: 90, el: 8, d: 3.8, txt: 'En cuatro apoyos: redondea la espalda llevando la mirada al ombligo y luego húndela suave mirando al frente.' },
+        '3/4': { az: 40, el: 18, d: 3.8, txt: 'Movimiento lento y sin dolor, acompañado de la respiración. 8 a 10 repeticiones.' } },
+      muscles: {
+        primary: [['erectors', 'Espalda baja y media', 'Se mueven vértebra a vértebra.']],
+        secondary: [['abs', 'Abdomen', 'Redondea la espalda.']],
+        why: [['Running', 'Espalda móvil antes y después de correr.'], ['Ciclismo', 'Alivia la rigidez de la postura en la bici.'], ['Natación', 'Columna suelta para la rotación.']] },
+      gear: MAT_GEAR(['Manos debajo de los hombros y rodillas debajo de la cadera.', 'Si algo molesta, reduce el rango.'])
+    }
+  });
+
   // ---------------------------------------------------------------- render
   function viewer(host) {
     if (!window.THREE) return null;
@@ -1004,7 +1072,7 @@ const WP3 = (() => {
     const shoes = { L: makeShoe(), R: makeShoe() };
 
     const extra = new T.Group(); scene.add(extra);
-    let band = null, cords = [], handles = [], ex = null, glowSet = [];
+    let band = null, cords = [], handles = [], ex = null, glowSet = [], wallObj = null;
     // ---- Wolfie esculpido (modelo 3D generado en Artlist a partir de la hoja de personaje) con esqueleto hecho por código
     let rig = null, rigState = 'cargando';
     const setRigState = (st, msg) => { rigState = st; const el = document.getElementById('rigmsg'); if (el) { el.textContent = msg || ''; el.style.display = msg ? 'grid' : 'none'; } };
@@ -1066,13 +1134,15 @@ const WP3 = (() => {
       const glowAttr = new T.Float32BufferAttribute(new Float32Array(n), 1); geo.setAttribute('glow', glowAttr);
       // Coordenadas "de referencia" para las regiones musculares (brazos abajo, como el mapa original)
       const pos = geo.attributes.position, armV = new Uint8Array(n), mpos = new Float32Array(n * 3), samp = [];
+      const sIdx = geo.attributes.skinIndex, sWt = geo.attributes.skinWeight, boneNames = mesh.skeleton.bones.map(bn => bn.name);
+      const fingerV = i => { let bi = 0, bw = -1; for (let k = 0; k < 4; k++) if (sWt.array[i * 4 + k] > bw) { bw = sWt.array[i * 4 + k]; bi = sIdx.array[i * 4 + k]; } return /Hand(Thumb|Index)/.test(boneNames[bi]); };
       const shX = Math.abs(RJ.shR[0]), armLen = Math.abs(RJ.handR[0]) - shX, shY = RJ.shR[1];
       const ymap = y => { const P = [[0, 0], [RJ.ankR[1], .12], [RJ.kneeR[1], .42], [RJ.hipR[1], .76], [shY, 1.32], [RJ.head[1], 1.66], [3, 3.2]]; for (let i = 1; i < P.length; i++) if (y <= P[i][0]) { const [a, b] = [P[i - 1], P[i]]; return b[1] + 0 * a[1] + (y - b[0]) * (b[1] - a[1]) / (b[0] - a[0]); } return y; };
       for (let i = 0; i < n; i++) {
         const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), ax = Math.abs(x);
         const isArm = ax > shX + .03 && y > shY - .2 && y < shY + .18, isTail = z < RJ.pelvis[2] - .13 && ax < .13 && y < RJ.pelvis[1] + .02;
         armV[i] = isArm ? 1 : 0;
-        if (!isTail && i % 23 === 0) samp.push(i);
+        if (!isTail && i % 23 === 0 && !fingerV(i)) samp.push(i);   // los dedos no levantan el cuerpo
         if (isTail) { mpos[i * 3] = 9; mpos[i * 3 + 1] = -9; mpos[i * 3 + 2] = 0; continue; }
         if (isArm) { const d = Math.min(armLen + .15, ax - shX); mpos[i * 3] = .25 - (y - (shY - .01)) * .9; mpos[i * 3 + 1] = 1.32 - d; mpos[i * 3 + 2] = z; }
         else { mpos[i * 3] = ax; mpos[i * 3 + 1] = ymap(y); mpos[i * 3 + 2] = z - (RJ.pelvis[2] - .034); }
@@ -1276,7 +1346,8 @@ const WP3 = (() => {
         const onGround = ankA.y < RJ.ankL[1] + .06, upright = dS.y < -.75;
         if (!explicit && onGround && upright) { const h = Math.max(-.95, Math.min(.95, (RJ.toeL[1] - ankA.y) / BLEN['foot' + s])); const hz = new T.Vector3(fwdK.x, 0, fwdK.z).normalize(); dF = hz.multiplyScalar(Math.sqrt(1 - h * h)).add(new T.Vector3(0, h, 0)); }
         let th = Math.atan2(dF.dot(fwdK), dF.dot(dS));
-        if (!explicit && !(onGround && upright)) th = Math.abs(dS.y) < .6 ? r0 - .75 : r0 - .3;
+        if (pose && pose.footNeutral) th = r0 + .15;   // planta apoyada en una pared
+        else if (!explicit && !(onGround && upright)) th = Math.abs(dS.y) < .6 ? r0 - .75 : r0 - .3;
         th = Math.min(r0 + .5, Math.max(Math.max(.05, r0 - .85), th));
         dF = dS.clone().multiplyScalar(Math.cos(th)).addScaledVector(fwdK, Math.sin(th)).normalize();
         setWorldQ(B[m + 'Foot'], wq(frameQ(restDir('ank' + s, 'toe' + s), nR, dF, nL), m + 'Foot'));
@@ -1455,7 +1526,7 @@ const WP3 = (() => {
     let onRig = null;
     // En la plancha, ajusta la inclinación para que codo y pies apoyen con las proporciones del modelo.
     function fitRoll(e) {
-      if (!rig || !e.keys[0].p.roll) return;
+      if (!rig || !e.keys[0].p.roll || e.noFitRoll) return;
       for (const k of e.keys) {
         if (k.p._roll0 === undefined) k.p._roll0 = k.p.roll;
         let best = null;
@@ -1469,6 +1540,7 @@ const WP3 = (() => {
       for (const k in P) { P[k].mat.emissive.setHex(0x000000); P[k].mat.emissiveIntensity = 0; }
       glowSet = (e.glow || []).filter(k => P[k]).map(k => P[k].mat); for (const m of glowSet) m.emissive.setHex(0x13BFB8);
       rigGlow(e); fitRoll(e);
+      if (e.props.wall) { wallObj = new T.Mesh(new T.BoxGeometry(1.6, 1.3, .08), new T.MeshStandardMaterial({ color: 0xd9d2c3, roughness: .95 })); wallObj.receiveShadow = true; extra.add(wallObj); } else wallObj = null;
       if (e.props.mat) { const m = new T.Mesh(new T.BoxGeometry(2.1, .02, .75), matM); m.position.set(.35, .01, 0); m.receiveShadow = true; m.castShadow = true; extra.add(m); }
       if (e.props.pallof) {
         const A = e.props.pallof, post = new T.Mesh(new T.CylinderGeometry(.07, .09, 2.2, 24), propM); post.position.set(A[0] + .08, 1.1, A[2]); post.castShadow = true; extra.add(post);
@@ -1556,6 +1628,10 @@ const WP3 = (() => {
       const t3 = t2.clone().addScaledVector(back, .16).addScaledVector(down, .02).addScaledVector(tx, sw * 2.2);
       P.tail1.set(t0.toArray(), t1.toArray()); P.tail2.set(t1.toArray(), t2.toArray()); P.tail3.set(t2.toArray(), t3.toArray());
       for (const m of glowSet) m.emissiveIntensity = .02 + .1 * effort;
+      }
+      if (wallObj) {   // pared donde apoyan las plantas (respiración 90/90)
+        const d = V3(p.ankL).sub(V3(p.kneeL)).add(V3(p.ankR).sub(V3(p.kneeR))); d.y = 0; d.normalize();
+        const c = V3(mid(p.ankL, p.ankR)).addScaledVector(d, .13); wallObj.position.set(c.x, .65, c.z); wallObj.lookAt(c.x + d.x, .65, c.z + d.z);
       }
       // Banda y cauchos
       if (ex.props.band === 'squat') {

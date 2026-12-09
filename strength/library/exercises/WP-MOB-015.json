@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-MOB-015",
+  "name_original": "Respiración 90/90 con pies en la pared",
+  "name_es": "Respiración 90/90 con pies en la pared",
+  "name_en": "90/90 wall breathing",
+  "aliases": [],
+  "categories": [
+    "00"
+  ],
+  "tags": [
+    "fuerza-suave"
+  ],
+  "primary_muscle": "diafragma / abdomen profundo",
+  "secondary_muscles": [],
+  "movement_pattern": "movilidad",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [
+    "colchoneta",
+    "pared"
+  ],
+  "default_mode": "reps",
+  "instructions": [
+    "Boca arriba, caderas y rodillas a 90° y plantas en la pared.",
+    "Inhala por la nariz 4″ y exhala lento 6″.",
+    "5 respiraciones, 2 veces."
+  ],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Sesiones de fuerza suave aprobadas por el CEO (2026-12-09)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "instructions",
+      "default_mode"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

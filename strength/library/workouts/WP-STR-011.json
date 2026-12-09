@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "workout_id": "WP-STR-011",
+  "name": "Fuerza suave · Movilidad y core",
+  "sport": "strength",
+  "status": "borrador",
+  "review_status": "PENDING_REVIEW",
+  "objective": "Movilidad de cadera y columna y core sin compresión",
+  "phase": "adaptacion_anatomica",
+  "level": "inicial",
+  "equipment": [
+    "colchoneta",
+    "pared",
+    "banda elástica larga, poste o árbol para anclar"
+  ],
+  "coach_notes": "Regla del dolor: 0–2 sigue, 3–4 baja el volumen, 5+ para. Regla del nervio: si un ejercicio da hormigueo o adormecimiento en la pierna o el pie, se deja ese ejercicio ese día. Nada de abdominales tipo sit-up ni hiperextensiones.",
+  "source": {
+    "platform": "MANADA",
+    "reference": "Fuerza suave aprobada por el CEO (sesión Claude Code 2026-12-09)"
+  },
+  "blocks": [
+    {
+      "id": "A",
+      "order": 1,
+      "type": "warmup",
+      "name": "Entrada",
+      "duration_seconds": 120,
+      "status": "completo",
+      "exercises": [
+        {
+          "label": "A1",
+          "exercise_id": "WP-MOB-015",
+          "sets": 2,
+          "reps": 5,
+          "notes": "5 respiraciones lentas"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "order": 2,
+      "type": "core",
+      "name": "Core sin compresión",
+      "status": "completo",
+      "rest_between_sets_seconds": 30,
+      "coach_notes": "Series seguidas de cada ejercicio con 30″ de pausa. Si el miércoles algo dio síntomas, se quita hoy.",
+      "exercises": [
+        {
+          "label": "B1",
+          "exercise_id": "WP-CORE-005",
+          "sets": 3,
+          "reps_per_side": 8,
+          "notes": "lumbar pegada al piso; solo piernas si molesta"
+        },
+        {
+          "label": "B2",
+          "exercise_id": "WP-CORE-007",
+          "sets": 3,
+          "reps_per_side": 8,
+          "tempo": "pausa 2″ arriba"
+        },
+        {
+          "label": "B3",
+          "exercise_id": "WP-ACT-004",
+          "sets": 3,
+          "reps": 10,
+          "tempo": "pausa 2″ arriba"
+        },
+        {
+          "label": "B4",
+          "exercise_id": "WP-CORE-008",
+          "sets": 3,
+          "duration_seconds": 20,
+          "laterality": "por_lado",
+          "notes": "Pallof sostenido (reemplaza la plancha lateral de rodillas)"
+        },
+        {
+          "label": "B5",
+          "exercise_id": "WP-ACT-005",
+          "sets": 2,
+          "reps_per_side": 10,
+          "notes": "sin banda"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "order": 3,
+      "type": "cooldown",
+      "name": "Movilidad",
+      "duration_seconds": 240,
+      "status": "completo",
+      "exercises": [
+        {
+          "label": "C1",
+          "exercise_id": "WP-MOB-003",
+          "sets": 2,
+          "duration_seconds": 30,
+          "laterality": "por_lado",
+          "notes": "suave; solo si no da hormigueo"
+        },
+        {
+          "label": "C2",
+          "exercise_id": "WP-MOB-016",
+          "sets": 1,
+          "reps": 10
+        }
+      ]
+    }
+  ]
+}

@@ -69,7 +69,7 @@ def test_library_conforms_to_json_schema(lib):
 
 def test_library_exercises_valid_and_unique(lib):
     ex = lib[0]
-    assert len(ex) == 45
+    assert len(ex) == 49
     assert {"WP-MOB-001", "WP-CORE-004", "WP-UPP-004", "WP-SWM-001"} <= set(ex)
     for eid, e in ex.items():
         others = {k: v for k, v in ex.items() if k != eid}
@@ -241,7 +241,7 @@ def test_tools_read_paths(tools):
     assert run(tools["st_search_exercises"]("crunch"))["ejercicios"][0]["exercise_id"] == "WP-CORE-004"
     assert run(tools["st_search_exercises"]("hollow body"))["count"] == 1
     ws = run(tools["st_list_workouts"]())
-    assert ws["count"] == 9 and {s["estado"] for s in ws["sesiones"]} == {"completa", "borrador"}
+    assert ws["count"] == 11 and {s["estado"] for s in ws["sesiones"]} == {"completa", "borrador"}
     an = run(tools["st_analyze_workout"]("WP-STR-001"))
     assert an["cifras_de_la_fuente"]["sets"] == 36 and an["totales"]["series"] == 36
     assert run(tools["st_get_exercise"]("WP-CORE-001"))["media_resuelta"] == []

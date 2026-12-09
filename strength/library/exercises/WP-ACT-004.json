@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-ACT-004",
+  "name_original": "Puente de glúteo corto (sin banda)",
+  "name_es": "Puente de glúteo corto (sin banda)",
+  "name_en": "Short-range glute bridge",
+  "aliases": [],
+  "categories": [
+    "00"
+  ],
+  "tags": [
+    "fuerza-suave"
+  ],
+  "primary_muscle": "gluteo mayor",
+  "secondary_muscles": [],
+  "movement_pattern": "activacion",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [
+    "colchoneta"
+  ],
+  "default_mode": "reps",
+  "instructions": [
+    "Boca arriba, rodillas dobladas y pies apoyados.",
+    "Sube la cadera solo un poco, sin arquear la espalda, y sostén 2″.",
+    "Si aparece hormigueo en la pierna, quédate abajo apretando los glúteos."
+  ],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Sesiones de fuerza suave aprobadas por el CEO (2026-12-09)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "instructions",
+      "default_mode"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

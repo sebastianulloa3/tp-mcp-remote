@@ -28,7 +28,7 @@ h3{font-size:19px}
 .stamp{font-family:var(--l);font-weight:700;font-size:15px;border:3px solid var(--hi);color:var(--hi);padding:4px 10px;transform:rotate(-2deg);white-space:nowrap}
 .kit{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .kit span{font-family:var(--l);font-weight:600;font-size:15px;background:var(--panel);border:1px solid var(--line);padding:3px 10px}
-.month{display:grid;grid-template-columns:76px repeat(4,minmax(0,1fr));gap:6px;margin-top:28px}
+.month{display:grid;grid-template-columns:76px repeat(var(--nw,4),minmax(0,1fr));gap:6px;margin-top:28px}
 .wh{font-family:var(--l);font-weight:600;font-size:15px;color:var(--dim);padding:2px 4px 6px}
 .wh b{display:block;font-family:var(--d);font-size:22px;color:var(--ink)}
 .wh i{font-style:normal;color:var(--hi)}
@@ -162,8 +162,8 @@ td small{display:block;color:var(--dim)}
 <header class="band"><div class="wrap">
   <div class="lead">
     <div>
-      <h1>Fuerza Donde Sea · Mes 1</h1>
-      <p class="sub">Miércoles y viernes, 4 semanas de fortalecimiento básico sin mancuernas, para hacer en cualquier lugar. Cada semana sube una sola cosa. Toca una sesión para verla como la abriría el atleta en MANADA.</p>
+      <h1 id="pgTitle">Fuerza Donde Sea · Mes 1</h1>
+      <p class="sub" id="pgSub">Miércoles y viernes, 4 semanas de fortalecimiento básico sin mancuernas, para hacer en cualquier lugar. Cada semana sube una sola cosa. Toca una sesión para verla como la abriría el atleta en MANADA.</p>
     </div>
     <div class="stamp">Borrador para validar</div>
   </div>
@@ -213,8 +213,9 @@ __ANIM3D__
 const D = __DATA__;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P = D.program, VAR = {series:'+ rondas', descanso:'− pausa'};
-const weekLabel = w => w.var ? VAR[w.var] : (w.w === 1 ? 'base' : 'descarga');
-let cur = P.weeks[1].s[0], done = new Set();
+const weekLabel = w => w.label || (w.var ? VAR[w.var] : (w.w === 1 ? 'base' : 'descarga'));
+if (D.page) { if (D.page.hideOriginal) document.querySelector('.orig').style.display = 'none'; if (D.page.title) document.getElementById('pgTitle').textContent = D.page.title; if (D.page.sub) document.getElementById('pgSub').textContent = D.page.sub; if (D.page.title) document.title = D.page.title; }
+let cur = (P.weeks[1] || P.weeks[0]).s[0], done = new Set();
 
 document.getElementById('kit').innerHTML = P.equipment.map(e => `<span>${esc(e)}</span>`).join('') + '<span>33–47 min</span>';
 
@@ -228,6 +229,7 @@ function month(){
       <span class="track"><span class="goal" style="left:${pct(35)}%;width:${pct(45)-pct(35)}%"></span><span class="r" style="left:${pct(s.dur[0])}%;width:${Math.max(1.5,pct(s.dur[1])-pct(s.dur[0]))}%"></span></span>
       <span class="f">${s.series} series · ${s.blocks.length} bloques</span></button>`;
   }).join('')).join('');
+  document.getElementById('month').style.setProperty('--nw', P.weeks.length);
   document.getElementById('month').innerHTML = head + rows;
   document.getElementById('orig').setAttribute('aria-pressed', cur === D.original);
 }

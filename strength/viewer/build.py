@@ -30,6 +30,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--assets", default=os.path.expanduser("~/WOLFPACK-DEV/wolfie-3d-assets"))
     ap.add_argument("--out", default=str(HERE / "dist" / "index.html"))
+    ap.add_argument("--data", default=str(HERE / "src" / "data.json"), help="datos alternos (p. ej. una semana de prueba)")
     a = ap.parse_args()
     A = Path(a.assets)
     falta = [p for p in [A / "wolfie_mixamo_skin.fbx", A / "wolfie_tex.jpg", A / "wolfie_normal.jpg"] + [A / "clips" / f"{c}.fbx" for c in CLIPS_USADOS] if not p.exists()]
@@ -41,7 +42,7 @@ def main() -> None:
                  f'window.WOLFIE_NRM="data:image/jpeg;base64,{b64(A / "wolfie_normal.jpg")}";\n'
                  f'window.WOLFIE_CLIPS={{{clips}}};\n')
     t = (HERE / "src" / "template.html").read_text()
-    for k, v in [("__DATA__", (HERE / "src" / "data.json").read_text()), ("__ANIM3D__", (HERE / "src" / "anim3d.js").read_text()), ("__GLB__", assets_js)]:
+    for k, v in [("__DATA__", Path(a.data).read_text()), ("__ANIM3D__", (HERE / "src" / "anim3d.js").read_text()), ("__GLB__", assets_js)]:
         assert t.count(k) == 1, k
         t = t.replace(k, v)
     out = Path(a.out); out.parent.mkdir(parents=True, exist_ok=True); out.write_text(t)
