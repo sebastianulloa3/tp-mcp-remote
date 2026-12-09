@@ -249,12 +249,13 @@ const WP3 = (() => {
     },
     'WP-UNI-004': {
       title: 'Sentadilla dividida (split squat)', pin: { joint: 'ankL', at: [null, L.ank, 0] }, props: {},
+      // Abajo la rodilla de atrás queda a unos cm del piso (no apoyada) y el pie de atrás sobre la punta
       keys: [
-        { t: 0, p: stand([0, .69, -.05], ft(-.1, .28), ft(.1, -.38, .17), { effort: .2, ik: { toeR: [.1, .03, -.22], poleR: [0, -.3, 1] } }) },
-        { t: 1.6, p: stand([0, .45, -.07], ft(-.1, .28), ft(.1, -.38, .17), { tr: 6, effort: 1, ik: { toeR: [.1, .03, -.22], poleR: [0, -.5, 1] } }) },
-        { t: 1.9, p: stand([0, .45, -.07], ft(-.1, .28), ft(.1, -.38, .17), { tr: 6, effort: 1, ik: { toeR: [.1, .03, -.22], poleR: [0, -.5, 1] } }) },
-        { t: 2.9, p: stand([0, .69, -.05], ft(-.1, .28), ft(.1, -.38, .17), { effort: .2, ik: { toeR: [.1, .03, -.22], poleR: [0, -.3, 1] } }) },
-        { t: 3.3, p: stand([0, .69, -.05], ft(-.1, .28), ft(.1, -.38, .17), { effort: .2, ik: { toeR: [.1, .03, -.22], poleR: [0, -.3, 1] } }) }],
+        { t: 0, p: stand([0, .69, -.05], ft(-.1, .28), ft(.1, -.5, .17), { effort: .2, ik: { toeR: [.1, .03, -.34], poleR: [0, -.3, 1] } }) },
+        { t: 1.6, p: stand([0, .53, -.1], ft(-.1, .28), ft(.1, -.5, .17), { tr: 6, effort: 1, ik: { toeR: [.1, .03, -.34], poleR: [0, -1, .25] } }) },
+        { t: 1.9, p: stand([0, .53, -.1], ft(-.1, .28), ft(.1, -.5, .17), { tr: 6, effort: 1, ik: { toeR: [.1, .03, -.34], poleR: [0, -1, .25] } }) },
+        { t: 2.9, p: stand([0, .69, -.05], ft(-.1, .28), ft(.1, -.5, .17), { effort: .2, ik: { toeR: [.1, .03, -.34], poleR: [0, -.3, 1] } }) },
+        { t: 3.3, p: stand([0, .69, -.05], ft(-.1, .28), ft(.1, -.5, .17), { effort: .2, ik: { toeR: [.1, .03, -.34], poleR: [0, -.3, 1] } }) }],
       views: {
         Lado: { az: 90, el: 6, d: 4.2, txt: 'Pies fijos: uno adelante y otro atrás sobre la punta. Baja en vertical hasta que la rodilla de atrás casi toque el piso.' },
         '3/4': { az: 40, el: 10, d: 4.2, txt: '8 por lado: termina todas con una pierna y cambia.' },
