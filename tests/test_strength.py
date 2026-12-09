@@ -241,7 +241,7 @@ def test_tools_read_paths(tools):
     assert run(tools["st_search_exercises"]("crunch"))["ejercicios"][0]["exercise_id"] == "WP-CORE-004"
     assert run(tools["st_search_exercises"]("hollow body"))["count"] == 1
     ws = run(tools["st_list_workouts"]())
-    assert ws["count"] == 11 and {s["estado"] for s in ws["sesiones"]} == {"completa", "borrador"}
+    assert ws["count"] == 13 and {s["estado"] for s in ws["sesiones"]} == {"completa", "borrador"}
     an = run(tools["st_analyze_workout"]("WP-STR-001"))
     assert an["cifras_de_la_fuente"]["sets"] == 36 and an["totales"]["series"] == 36
     assert run(tools["st_get_exercise"]("WP-CORE-001"))["media_resuelta"] == []

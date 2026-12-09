@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "workout_id": "WP-STR-012",
+  "name": "Fuerza suave · Cadera y core sin impacto en rodilla",
+  "sport": "strength",
+  "status": "borrador",
+  "review_status": "PENDING_REVIEW",
+  "objective": "Fortalecer glúteos, cadera y core sin flexión profunda ni impacto en la rodilla",
+  "phase": "adaptacion_anatomica",
+  "level": "inicial",
+  "equipment": [
+    "colchoneta",
+    "mini banda",
+    "banda elástica larga, poste o árbol para anclar"
+  ],
+  "coach_notes": "Regla del dolor: 0–2 sigue, 3–4 baja el volumen, 5+ para. Rodilla: nada de saltos, sentadillas profundas ni zancadas; si un ejercicio molesta la rodilla, se deja ese día. Si arrodillarse molesta, dobla la colchoneta o pon una toalla debajo.",
+  "source": {
+    "platform": "MANADA",
+    "reference": "Fuerza suave aprobada por el CEO para la beta (sesión Claude Code 2026-12-09)"
+  },
+  "blocks": [
+    {
+      "id": "A",
+      "order": 1,
+      "type": "warmup",
+      "name": "Entrada",
+      "duration_seconds": 300,
+      "status": "completo",
+      "exercises": [
+        {
+          "label": "A1",
+          "exercise_id": "WP-MOB-015",
+          "sets": 2,
+          "reps": 5
+        },
+        {
+          "label": "A2",
+          "exercise_id": "WP-MOB-006",
+          "sets": 1,
+          "reps_per_side": 10
+        },
+        {
+          "label": "A3",
+          "exercise_id": "WP-MOB-010",
+          "sets": 1,
+          "reps_per_side": 10,
+          "notes": "suaves"
+        },
+        {
+          "label": "A4",
+          "exercise_id": "WP-MOB-013",
+          "sets": 1,
+          "reps": 10
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "order": 2,
+      "type": "circuit",
+      "name": "Circuito",
+      "status": "completo",
+      "rounds": 2,
+      "rest_between_exercises_seconds": 20,
+      "rest_between_rounds_seconds": 60,
+      "coach_notes": "2 rondas; la 3.ª solo si la rodilla no molesta. Rodillas siempre alineadas con los pies.",
+      "exercises": [
+        {
+          "label": "B1",
+          "exercise_id": "WP-ACT-003",
+          "reps": 12,
+          "tempo": "pausa 2″ arriba"
+        },
+        {
+          "label": "B2",
+          "exercise_id": "WP-ACT-005",
+          "reps_per_side": 12,
+          "notes": "con mini banda si no molesta"
+        },
+        {
+          "label": "B3",
+          "exercise_id": "WP-CORE-005",
+          "reps_per_side": 8
+        },
+        {
+          "label": "B4",
+          "exercise_id": "WP-CORE-008",
+          "reps_per_side": 10
+        },
+        {
+          "label": "B5",
+          "exercise_id": "WP-CORE-006",
+          "duration_seconds": 20,
+          "laterality": "por_lado",
+          "notes": "apoyada en antebrazo; de rodillas si cuesta"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "order": 3,
+      "type": "cooldown",
+      "name": "Salida",
+      "duration_seconds": 240,
+      "status": "completo",
+      "exercises": [
+        {
+          "label": "C1",
+          "exercise_id": "WP-MOB-008",
+          "sets": 1,
+          "reps_per_side": 10,
+          "notes": "suave, con apoyo en un poste"
+        },
+        {
+          "label": "C2",
+          "exercise_id": "WP-MOB-015",
+          "sets": 1,
+          "reps": 5
+        }
+      ]
+    }
+  ]
+}
