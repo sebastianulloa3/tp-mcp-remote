@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "nombre": "Fortalecimiento general · calendario de diciembre 2026 a enero 2027",
+  "review_status": "PENDING_REVIEW",
+  "aprobado_por": "CEO, sesión Claude Code 2026-12-09 (arranque «desde esta semana»; Mes 2 se diseña y se valida antes de cargarlo)",
+  "regla": "Plan de fortalecimiento general para todos los atletas de MANADA. Si alguien reporta una molestia, el coach le reajusta el plan (ver sesiones de fuerza suave WP-STR-010 a 013 como ejemplo).",
+  "festivos_sin_sesion": ["2026-12-25", "2027-01-01"],
+  "sesiones": [
+    {"fecha": "2026-12-09", "dia": "miercoles", "workout_id": "WP-STR-002", "semana": "Mes 1 · S1 base"},
+    {"fecha": "2026-12-11", "dia": "viernes", "workout_id": "WP-STR-003", "semana": "Mes 1 · S1 base"},
+    {"fecha": "2026-12-16", "dia": "miercoles", "workout_id": "WP-STR-004", "semana": "Mes 1 · S2 + rondas"},
+    {"fecha": "2026-12-18", "dia": "viernes", "workout_id": "WP-STR-005", "semana": "Mes 1 · S2 + rondas"},
+    {"fecha": "2026-12-23", "dia": "miercoles", "workout_id": "WP-STR-006", "semana": "Mes 1 · S3 − pausa"},
+    {"fecha": "2026-12-30", "dia": "miercoles", "workout_id": "WP-STR-007", "semana": "Mes 1 · S3 − pausa (pasa del viernes 25, festivo)"},
+    {"fecha": "2027-01-06", "dia": "miercoles", "workout_id": "WP-STR-008", "semana": "Mes 1 · S4 descarga"},
+    {"fecha": "2027-01-08", "dia": "viernes", "workout_id": "WP-STR-009", "semana": "Mes 1 · S4 descarga"},
+    {"fecha": "2027-01-13", "dia": "miercoles", "workout_id": null, "semana": "Mes 2 · S1 (pendiente de diseño y validación)"},
+    {"fecha": "2027-01-15", "dia": "viernes", "workout_id": null, "semana": "Mes 2 · S1"},
+    {"fecha": "2027-01-20", "dia": "miercoles", "workout_id": null, "semana": "Mes 2 · S2"},
+    {"fecha": "2027-01-22", "dia": "viernes", "workout_id": null, "semana": "Mes 2 · S2"},
+    {"fecha": "2027-01-27", "dia": "miercoles", "workout_id": null, "semana": "Mes 2 · S3"},
+    {"fecha": "2027-01-29", "dia": "viernes", "workout_id": null, "semana": "Mes 2 · S3"}
+  ]
+}
