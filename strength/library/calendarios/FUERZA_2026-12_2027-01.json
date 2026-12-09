@@ -61,38 +61,38 @@
       "fecha": "2027-01-13",
       "dia": "miercoles",
       "workout_id": "WP-STR-014",
-      "semana": "Mes 2 · S1 (borrador, pendiente de validación)"
+      "semana": "Mes 2 · S1"
     },
     {
       "fecha": "2027-01-15",
       "dia": "viernes",
       "workout_id": "WP-STR-015",
-      "semana": "Mes 2 · S1 (borrador, pendiente de validación)"
+      "semana": "Mes 2 · S1"
     },
     {
       "fecha": "2027-01-20",
       "dia": "miercoles",
       "workout_id": "WP-STR-016",
-      "semana": "Mes 2 · S2 (borrador, pendiente de validación)"
+      "semana": "Mes 2 · S2"
     },
     {
       "fecha": "2027-01-22",
       "dia": "viernes",
       "workout_id": "WP-STR-017",
-      "semana": "Mes 2 · S2 (borrador, pendiente de validación)"
+      "semana": "Mes 2 · S2"
     },
     {
       "fecha": "2027-01-27",
       "dia": "miercoles",
       "workout_id": "WP-STR-018",
-      "semana": "Mes 2 · S3 (borrador, pendiente de validación)"
+      "semana": "Mes 2 · S3"
     },
     {
       "fecha": "2027-01-29",
       "dia": "viernes",
       "workout_id": "WP-STR-019",
-      "semana": "Mes 2 · S3 (borrador, pendiente de validación)"
+      "semana": "Mes 2 · S3"
     }
   ],
-  "nota_mes2": "Mes 2 (WP-STR-014 a 019) en borrador: no se carga en Intervals ni en MANADA hasta que el CEO lo valide. Descarga del Mes 2: 3 y 5 de febrero."
+  "nota_mes2": "Mes 2 (WP-STR-014 a 019) aprobado por el CEO el 2026-12-09 («Apruebo el Mes 2»). Descarga del Mes 2: 3 y 5 de febrero."
 }
