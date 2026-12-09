@@ -61,3 +61,16 @@ A confirmar el formato en vivo: `athlete-summary.json` (lista de atletas del coa
 
 ChatGPT: usar la misma URL del conector (`https://<dominio-railway>/mcp/<MCP_SECRET>`) como conector MCP remoto
 en el modo desarrollador de ChatGPT.
+
+## Temporada (Planificación / Training Timeline) — `iv_upsert_season`
+Crea en el calendario de un atleta lo que muestra la pestaña Planificación de Intervals:
+- **Carreras** A/B/C (`RACE_A/B/C`). Si ya hay una carrera ese día no la duplica.
+- **Fases**: nota "📍 Fase …" el día que empieza cada una.
+- **Metas semanales**: evento `TARGET` cada lunes con `load_target` (TSS) y `time_target` (horas).
+
+Mismas protecciones que el resto de escritura (dry-run, `expected_name`, atleta conectado, relectura). Repetir no
+duplica (`wp:<atleta>:<temporada>:…`). Solo se planifican semanas desde el lunes de la semana actual.
+**Progresión: avisa (no bloquea) si una semana sube más de 5 % sobre la última semana normal**; la descarga no cuenta
+como referencia. Para borrar una temporada: `iv_get_calendar` + `iv_delete_sessions` con los ids (solo futuros).
+A confirmar en vivo: que Intervals acepte `type: "Workout"` en los `TARGET` (así están los de la temporada de Sebas).
+

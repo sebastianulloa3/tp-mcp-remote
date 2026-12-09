@@ -32,6 +32,7 @@ import httpx
 
 import intervals_analysis as ana
 import plan_apply as pa
+import season_plan as sp
 import wolfpack_blocks as wb
 
 BASE = "https://intervals.icu/api/v1"
@@ -174,9 +175,13 @@ def register_intervals_tools(mcp, client_factory: Callable[[], httpx.AsyncClient
             ok = bool(e) and (e.get("start_date_local") or "")[:10] == s["start_date_local"][:10]
             steps = len(((e or {}).get("workout_doc") or {}).get("steps") or [])
             needs_steps = s["type"] != "WeightTraining" and s.get("category", "WORKOUT") == "WORKOUT"
-            rows.append({"fecha": s["start_date_local"][:10], "nombre": s["name"], "en_calendario": ok,
-                         "pasos_estructurados": steps,
-                         "estructura_ok": (steps > 0) if needs_steps else True})
+            row = {"fecha": s["start_date_local"][:10], "nombre": s["name"], "en_calendario": ok,
+                   "pasos_estructurados": steps,
+                   "estructura_ok": (steps > 0) if needs_steps else True}
+            if s.get("category") == "TARGET":  # la meta semanal debe volver con los mismos números
+                row["meta_ok"] = all((e or {}).get(k) == s[k] for k in ("load_target", "time_target") if k in s)
+                row["estructura_ok"] = row["meta_ok"]
+            rows.append(row)
         return {"todas_ok": all(r["en_calendario"] and r["estructura_ok"] for r in rows), "detalle": rows}
 
     # ------------------------------------------------------------------ estado
@@ -360,8 +365,8 @@ def register_intervals_tools(mcp, client_factory: Callable[[], httpx.AsyncClient
         return out
 
     async def _upsert(athlete_id: str, expected_name: str, events: list[dict], confirm: bool,
-                      allow_conflicts: bool = False) -> dict:
-        past = _future_only(events, today())
+                      allow_conflicts: bool = False, min_date: date | None = None) -> dict:
+        past = _future_only(events, min_date or today())
         if past:
             return {"write_performed": False, "error": f"Fechas pasadas no permitidas: {sorted(set(past))}"}
         async with factory() as c:
@@ -429,6 +434,37 @@ def register_intervals_tools(mcp, client_factory: Callable[[], httpx.AsyncClient
                 return {"dry_run": True, "write_performed": False, "bloqueado_por": blockers, "nota": ev[0]}
             await _call(c, "POST", f"/athlete/{_aid(athlete_id)}/events/bulk", params={"upsert": "true"}, json=ev)
         return {"write_performed": True, "nota": ev[0]}
+
+    @tool
+    async def iv_upsert_season(athlete_id: str, expected_name: str, season: str, races: list[dict],
+                               phases: list[dict], weeks: list[dict], max_subida_pct: float = 5.0,
+                               confirm: bool = False) -> dict:
+        """Crea o actualiza la TEMPORADA de un atleta en su calendario de Intervals (lo que muestra
+        Planificación / Training Timeline): carreras A/B/C, notas de fase y metas semanales
+        (load_target en TSS y time_target en horas). Dry-run salvo confirm=True.
+        races:  [{date, name, priority A|B|C, type?: 5K|10K|21K|42K|70.3|5150..., goal?}]
+        phases: [{code, name, start, end, notes?}]
+        weeks:  [{monday, phase, load (TSS), hours, focus, descarga?: true}]  (monday = lunes)
+        season: clave corta de la temporada, p. ej. 'p27'; repetir la llamada no duplica.
+        Avisa (no bloquea) si una semana sube más de max_subida_pct (5 % por defecto) sobre la
+        última semana normal. Si ya hay una carrera ese día en el calendario, no la duplica."""
+        aid = _aid(athlete_id)
+        built = sp.build_season(aid, season, races, phases, weeks, today(), max_subida_pct)
+        events = built["events"]
+        this_monday = sp.monday_of(today())
+        days = sorted(e["start_date_local"][:10] for e in events)
+        async with factory() as c:
+            existing = await _call(c, "GET", f"/athlete/{aid}/events",
+                                   params={"oldest": days[0], "newest": days[-1]}) or []
+        ours = {e["external_id"] for e in events}
+        race_days = {(e.get("start_date_local") or "")[:10] for e in existing
+                     if str(e.get("category", "")).startswith("RACE") and e.get("external_id") not in ours}
+        omitidas = [e["name"] for e in events if e["category"].startswith("RACE")
+                    and e["start_date_local"][:10] in race_days]
+        events = [e for e in events if e["name"] not in omitidas]
+        res = await _upsert(aid, expected_name, events, confirm, min_date=this_monday)
+        return {"temporada": season, "resumen": built["resumen"], "avisos_progresion": built["avisos"],
+                "carreras_ya_existentes_no_duplicadas": omitidas, **res}
 
     @tool
     async def iv_reschedule(athlete_id: str, expected_name: str, event_id: int, new_date: str,
