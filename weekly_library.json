@@ -1,0 +1,118 @@
+{
+  "WP · Base 70.3 · Sesiones clave v1": [
+    {
+      "type": "Run",
+      "name": "Inicial · Fondo carrera · 45 min",
+      "description": "Ejecuta los pasos de esta versión. Si se pierde estabilidad o cambia el objetivo semanal, acorta el bloque principal con el coach. En natación por CSS, controla el parcial indicado manualmente.\n\n- 10m Trote muy suave\n- 30m Conversacional RPE 3-4/10\n- 5m Caminata\n\nReferencia del plan Base 70.3, sesión Intervals 2542: LLAVE · CARRERA - FONDO (Z2) 40'."
+    },
+    {
+      "type": "Ride",
+      "name": "Inicial · Fondo bici · 75 min",
+      "description": "Ejecuta los pasos de esta versión. Si se pierde estabilidad o cambia el objetivo semanal, acorta el bloque principal con el coach. En natación por CSS, controla el parcial indicado manualmente.\n\n- 15m Progresivo suave\n- 55m Conversacional RPE 3-4/10\n- 5m Muy suave\n\nReferencia del plan Base 70.3, sesión Intervals 2549: LLAVE · CICLISMO - FONDO (Z2) 1:10 en calle."
+    },
+    {
+      "type": "Swim",
+      "name": "Inicial · Umbral controlado · 4×250 m",
+      "description": "Ejecuta los pasos de esta versión. Si se pierde estabilidad o cambia el objetivo semanal, acorta el bloque principal con el coach. En natación por CSS, controla el parcial indicado manualmente.\n\n- 300mtr Suave\n\n4x\n- 50mtr Técnica suave\n- 15s intensity=rest\n\n4x\n- 250mtr RPE 5-6/10\n- 25s intensity=rest\n\n- 200mtr Suave\n\nReferencia del plan Base 70.3, sesión Intervals 2536: LLAVE · NATACIÓN - UMBRAL AERÓBICO (Zona X) 4×250."
+    },
+    {
+      "type": "Run",
+      "name": "Inicial · Umbral controlado carrera · 2×8 min",
+      "description": "Ejecuta los pasos de esta versión. Si se pierde estabilidad o cambia el objetivo semanal, acorta el bloque principal con el coach. En natación por CSS, controla el parcial indicado manualmente.\n\n- 10m Trote progresivo\n\n4x\n- 15s Aceleración controlada\n- 45s Trote suave\n\n2x\n- 8m RPE 5-6/10\n- 2m Trote suave\n\n- 8m Trote suave\n\nReferencia del plan Base 70.3, sesión Intervals 2579: CARRERA - UMBRAL AERÓBICO (Zona X) 2×8'."
+    },
+    {
+      "type": "Run",
+      "name": "Intermedio · Fondo carrera por FC · 65 min",
+      "description": "Ejecuta los pasos de esta versión. Si se pierde estabilidad o cambia el objetivo semanal, acorta el bloque principal con el coach. En natación por CSS, controla el parcial indicado manualmente.\n\n- 10m Trote muy suave\n- 50m 81-89% LTHR Fondo\n- 5m Caminata\n\nReferencia del plan Base 70.3, sesión Intervals 2672: LLAVE · CARRERA - FONDO (Z2) 1:00."
+    },
+    {
+      "type": "Ride",
+      "name": "Intermedio · Fondo bici por FC · 110 min",
+      "description": "Ejecuta los pasos de esta versión. Si se pierde estabilidad o cambia el objetivo semanal, acorta el bloque principal con el coach. En natación por CSS, controla el parcial indicado manualmente.\n\n- 15m Progresivo suave\n- 90m 81-89% LTHR Fondo\n- 5m Muy suave\n\nReferencia del plan Base 70.3, sesión Intervals 2681: LLAVE · CICLISMO - FONDO (Z2) 1:50 en calle."
+    },
+    {
+      "type": "Swim",
+      "name": "Intermedio · Umbral controlado · 6×250 m",
+      "description": "Ejecuta los pasos de esta versión. Si se pierde estabilidad o cambia el objetivo semanal, acorta el bloque principal con el coach. En natación por CSS, controla el parcial indicado manualmente.\n\n- 300mtr Suave\n\n6x\n- 50mtr Técnica suave\n- 15s intensity=rest\n\n6x\n- 250mtr CSS más 2 a 4 s por 100 m\n- 25s intensity=rest\n\n- 200mtr Suave\n\nReferencia del plan Base 70.3, sesión Intervals 2664: LLAVE · NATACIÓN - UMBRAL AERÓBICO (Zona X) 6×250."
+    },
+    {
+      "type": "Run",
+      "name": "Intermedio · Umbral controlado carrera por FC · 3×8 min",
+      "description": "Ejecuta los pasos de esta versión. Si se pierde estabilidad o cambia el objetivo semanal, acorta el bloque principal con el coach. En natación por CSS, controla el parcial indicado manualmente.\n\n- 10m Trote progresivo\n\n4x\n- 15s Aceleración controlada\n- 45s Trote suave\n\n3x\n- 8m 90-93% LTHR Sostén ritmo y usa FC ya estabilizada\n- 2m Trote suave\n\n- 8m Trote suave\n\nReferencia del plan Base 70.3, sesión Intervals 2718: LLAVE · CARRERA - UMBRAL AERÓBICO (Zona X) 3×8'."
+    },
+    {
+      "type": "Run",
+      "name": "Avanzado · Fondo carrera por ritmo · 75 min",
+      "description": "Ejecuta los pasos de esta versión. Si se pierde estabilidad o cambia el objetivo semanal, acorta el bloque principal con el coach. En natación por CSS, controla el parcial indicado manualmente.\n\n- 10m Trote muy suave\n- 60m 83-89% Pace Fondo\n- 5m Caminata\n\nReferencia del plan Base 70.3, sesión Intervals 2362: LLAVE · CARRERA - FONDO (Z2) 1:10."
+    },
+    {
+      "type": "Ride",
+      "name": "Avanzado · Fondo bici por potencia · 135 min",
+      "description": "Ejecuta los pasos de esta versión. Si se pierde estabilidad o cambia el objetivo semanal, acorta el bloque principal con el coach. En natación por CSS, controla el parcial indicado manualmente.\n\n- 15m Progresivo suave\n- 115m 56-75% Fondo\n- 5m Muy suave\n\nReferencia del plan Base 70.3, sesión Intervals 2372: LLAVE · CICLISMO - FONDO (Z2) 2:15 en calle."
+    },
+    {
+      "type": "Swim",
+      "name": "Avanzado · Umbral controlado · 5×400 m",
+      "description": "Ejecuta los pasos de esta versión. Si se pierde estabilidad o cambia el objetivo semanal, acorta el bloque principal con el coach. En natación por CSS, controla el parcial indicado manualmente.\n\n- 300mtr Suave\n\n8x\n- 50mtr Técnica suave\n- 15s intensity=rest\n\n5x\n- 400mtr CSS más 2 a 4 s por 100 m\n- 25s intensity=rest\n\n- 200mtr Suave\n\nReferencia del plan Base 70.3, sesión Intervals 2408: LLAVE · NATACIÓN - UMBRAL AERÓBICO (Zona X) 5×400."
+    },
+    {
+      "type": "Run",
+      "name": "Avanzado · Umbral controlado por ritmo · 3×8 min",
+      "description": "Ejecuta los pasos de esta versión. Si se pierde estabilidad o cambia el objetivo semanal, acorta el bloque principal con el coach. En natación por CSS, controla el parcial indicado manualmente.\n\n- 10m Trote progresivo\n\n4x\n- 15s Aceleración controlada\n- 45s Trote suave\n\n3x\n- 8m 93-96% Pace Ritmo estable\n- 2m 80% Pace Trote suave\n\n- 8m Trote suave\n\nReferencia del plan Base 70.3, sesión Intervals 2413: LLAVE · CARRERA - UMBRAL AERÓBICO (Zona X) 3×8'."
+    }
+  ],
+  "WP · Fuerza en casa y movilidad v1": [
+    {
+      "type": "WeightTraining",
+      "name": "Fuerza A · Empuje, pierna y core · Sin equipo",
+      "description": "Objetivo: control unilateral y estabilidad. Calienta 4 min con movilidad y sentadillas suaves. Haz 2–3 rondas: sentadilla 10, flexión inclinada 8, zancada atrás 8 por lado y plancha con toque de hombro 8 por lado. Descansa 30 s entre ejercicios y 60 s por ronda. Termina con movilidad suave de cadera. Variante corta: 2 rondas. Deja 2–3 repeticiones en reserva. Adaptada de Base 70.3 inicial, sesión 2535."
+    },
+    {
+      "type": "WeightTraining",
+      "name": "Fuerza B · Tirón, posterior y core · Banda",
+      "description": "Objetivo: estabilidad de cadera y tronco. Calienta 4 min con bisagra y bird dog. Haz 2–3 rondas: remo con banda 10–12, bisagra a una pierna con apoyo 8 por lado, puente 12 y Pallof press 8 por lado. Descansa 30 s entre ejercicios y 60 s por ronda. Cierra con movilidad suave. Variante corta: 2 rondas. Adaptada de Base 70.3 inicial, sesión 2636."
+    },
+    {
+      "type": "Workout",
+      "name": "Movilidad · Tobillo, cadera y columna · 8 min",
+      "description": "Objetivo: recuperar amplitud cómoda tras correr o pedalear. Haz 2 rondas de 1 min por ejercicio: rodilla al frente sobre el pie, cambios de cadera 90/90, extensión de cadera en media rodilla y rotación torácica en el suelo. Alterna lados a los 30 s. Variante corta: 1 ronda."
+    },
+    {
+      "type": "Workout",
+      "name": "Movilidad · Hombro y tórax para natación · 6 min",
+      "description": "Objetivo: mover hombros y tórax antes de nadar. Haz 2 rondas: 1 min de círculos lentos de hombro, 1 min de rotación torácica alternando lados y 1 min de deslizamientos en pared. Usa el rango cómodo. Variante corta: 1 ronda."
+    }
+  ],
+  "WP · Bricks y transiciones v1": [
+    {
+      "type": "Ride",
+      "name": "Brick 01 · Adaptación · 1/2 Bici",
+      "description": "Objetivo: practicar T2 con esfuerzo estable. Prepara tenis y agua. Al terminar, enlaza con «Brick 01 · Adaptación · 2/2 Carrera». Si falta tiempo, recorta el tramo aeróbico.\n\n- 10m Progresivo suave\n- 30m RPE 3-4/10 Conversacional\n- 5m RPE 2-3/10 Suave"
+    },
+    {
+      "type": "Run",
+      "name": "Brick 01 · Adaptación · 2/2 Carrera",
+      "description": "Empieza después de la bici de esta pareja. Toma el tiempo de cambio como dato de práctica. Si se pierde la técnica, reduce el trote.\n\n- 5m RPE 2-3/10 Salida fácil\n- 5m RPE 3-4/10 Trote estable\n- 5m Caminata"
+    },
+    {
+      "type": "Ride",
+      "name": "Brick 02 · Resistencia · 1/2 Bici",
+      "description": "Objetivo: practicar T2 con esfuerzo estable. Prepara tenis y agua. Al terminar, enlaza con «Brick 02 · Resistencia · 2/2 Carrera». Si falta tiempo, recorta el tramo aeróbico.\n\n- 15m Progresivo suave\n- 55m RPE 3-4/10 Conversacional\n- 5m RPE 2-3/10 Suave"
+    },
+    {
+      "type": "Run",
+      "name": "Brick 02 · Resistencia · 2/2 Carrera",
+      "description": "Empieza después de la bici de esta pareja. Toma el tiempo de cambio como dato de práctica. Si se pierde la técnica, reduce el trote.\n\n- 5m RPE 2-3/10 Salida fácil\n- 15m RPE 3-4/10 Trote estable\n- 5m Caminata"
+    },
+    {
+      "type": "Ride",
+      "name": "Brick 03 · Específico 70.3 · 1/2 Bici",
+      "description": "Objetivo: practicar T2 con esfuerzo estable. Prepara tenis y agua. Al terminar, enlaza con «Brick 03 · Específico 70.3 · 2/2 Carrera». Si falta tiempo, recorta el tramo aeróbico.\n\n- 15m Progresivo suave\n- 70m RPE 3-4/10 Conversacional\n- 15m RPE 5-6/10 Controlado"
+    },
+    {
+      "type": "Run",
+      "name": "Brick 03 · Específico 70.3 · 2/2 Carrera",
+      "description": "Empieza después de la bici de esta pareja. Toma el tiempo de cambio como dato de práctica. Si se pierde la técnica, reduce el trote.\n\n- 5m RPE 2-3/10 Salida fácil\n- 20m RPE 3-4/10 Trote estable\n- 5m Caminata"
+    }
+  ]
+}
