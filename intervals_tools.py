@@ -22,6 +22,7 @@ Reglas de seguridad de las herramientas que escriben:
 """
 from __future__ import annotations
 
+import asyncio
 import os
 import re
 import unicodedata
@@ -31,6 +32,7 @@ from typing import Any, Callable
 import httpx
 
 import intervals_analysis as ana
+import weekly_review as wr
 import plan_apply as pa
 import season_plan as sp
 import wolfpack_blocks as wb
@@ -317,6 +319,63 @@ def register_intervals_tools(mcp, client_factory: Callable[[], httpx.AsyncClient
             ac = await _call(c, "GET", f"/athlete/{_aid(athlete_id)}/activities",
                              params={"oldest": oldest, "newest": newest}) or []
         return ana.compare_planned_vs_done(ev, ac, today())
+
+    @tool
+    async def iv_review_training_week(athlete_id: str, expected_name: str, week_monday: str,
+                                      phase: str, available_hours: float,
+                                      objective: str, context: str = "",
+                                      easy_hr_zones: dict[str, int] | None = None,
+                                      changes: list[dict[str, Any]] | None = None) -> dict:
+        """Audita y prepara el ajuste semanal en Intervals. Solo lectura.
+        Primero llama sin changes; revisa datos, umbrales, disponibilidad, carreras y calendario.
+        80/20: usa minutos, por deporte. easy_hr_zones indica cuántas zonas iniciales de FC son fáciles
+        en el esquema verificado del atleta; deja vacío si el corte (incluida Zona X) es desconocido.
+        Conserva taper, progresión y sesiones clave; ante fatiga reduce calidad y revisa la tolerancia.
+        Para un estímulo noruego usa umbral controlado por defecto una vez en el día. Sin lactato,
+        guía por RPE y estabilidad de ritmo o potencia, y reduce dosis si pierde estabilidad.
+        Luego pasa changes con fecha, sesion_biblioteca_id, motivo, evento_original_id opcional,
+        calidad_original_min y calidad_propuesta_min si se calcularon con zonas verificadas.
+        Verifica los choques y muestra el original, la propuesta y sus diferencias para aprobación."""
+        start = wr.monday(week_monday)
+        now = today()
+        if start + timedelta(days=6) < now:
+            raise ValueError("La semana objetivo ya pasó.")
+        if not 0 < available_hours <= 168 or not phase.strip() or not objective.strip():
+            raise ValueError("Indica fase, objetivo y horas disponibles.")
+        if any(cut < 1 for cut in (easy_hr_zones or {}).values()):
+            raise ValueError("Indica un número positivo de zonas fáciles por deporte.")
+        aid = _aid(athlete_id)
+        async with factory() as c:
+            await check_identity(c, aid, expected_name)
+        oldest = start - timedelta(weeks=4)
+        end = start + timedelta(days=27)
+        cutoff = min(now - timedelta(days=1), start + timedelta(days=6))
+        calendar, profile = await asyncio.gather(
+            get(f"/athlete/{aid}/events", oldest=str(oldest), newest=str(end)),
+            iv_get_athlete(aid),
+        )
+        activities = await get(f"/athlete/{aid}/activities", oldest=str(oldest), newest=str(cutoff)) if cutoff >= oldest else []
+        calendar, activities = calendar or [], activities or []
+        prior = [e for e in calendar if str(oldest) <= (e.get("start_date_local") or "")[:10] <= str(cutoff)]
+        target = [e for e in calendar if str(start) <= (e.get("start_date_local") or "")[:10] < str(start + timedelta(days=7))]
+        library = {}
+        if changes:
+            folders = await get("/athlete/0/folders") or []
+            library = {w["id"]: w for f in folders for w in f.get("children") or [] if "id" in w}
+        return {
+            "athlete": profile, "semana": str(start), "fase": phase, "objetivo": objective,
+            "horas_disponibles": available_hours, "contexto_coach": context,
+            "revisado_hasta": str(cutoff) if cutoff >= oldest else None,
+            "plan_vs_ejecucion": ana.compare_planned_vs_done(prior, activities, now),
+            "registro_rpe": [{"fecha": a.get("start_date_local"), "tipo": a.get("type"),
+                              "rpe": a["icu_rpe"]} for a in activities if a.get("icu_rpe") is not None],
+            "tiempo_en_zonas_fc_por_deporte": wr.actual_intensity(activities, easy_hr_zones or {}),
+            "corte_zonas_fc": easy_hr_zones or {},
+            "calendario_desde_semana_objetivo": [_summ_event(e) for e in calendar
+                                                 if (e.get("start_date_local") or "")[:10] >= str(start)],
+            "ajustes_propuestos": wr.preview(changes or [], target, library, start, now),
+            "write_performed": False,
+        }
 
     @tool
     async def iv_race_history(athlete_id: str, oldest: str, newest: str) -> dict:

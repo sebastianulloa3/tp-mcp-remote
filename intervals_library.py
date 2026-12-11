@@ -16,11 +16,15 @@ cuenta coach (o en INTERVALS_WRITE_ATHLETES) y que el nombre esperado coincida c
 """
 from __future__ import annotations
 
+import asyncio
+import json
+from pathlib import Path
 from typing import Any, Callable
 
 import httpx
 
 import plan_apply as pa
+from tp_intervals_migration import write_folder
 from intervals_tools import _aid, _call, coach_athlete_ids, make_client, name_matches, write_blockers
 
 SPORT_SETTING = {"Run": "Run", "Ride": "Ride", "Swim": "Swim"}
@@ -167,6 +171,33 @@ def register_intervals_library_tools(mcp, client_factory: Callable[[], httpx.Asy
             await _call(c, "DELETE", f"/athlete/0/folders/{folder_id}")
             still = any(x.get("id") == folder_id for x in await folders(c))
         return {"write_performed": True, "borrada": info, "verificacion": {"sigue_existiendo": still}}
+
+    weekly_library_lock = asyncio.Lock()
+
+    @tool
+    async def iv_publish_weekly_library(confirm: bool = False) -> dict:
+        """Publica el lote WOLFPACK v1 de fuerza/movilidad, bricks y Base 70.3.
+        Solo escribe en la librería coach. Vista previa por defecto; confirma para instalarlo.
+        Conserva los originales, evita duplicados y vuelve a leer las tres carpetas."""
+        batch = json.loads(Path(__file__).with_name("weekly_library.json").read_text(encoding="utf-8"))
+        blockers = write_blockers(confirm)
+        if blockers:
+            return {"dry_run": True, "write_performed": False, "bloqueado_por": blockers,
+                    "carpetas": {k: [w["name"] for w in v] for k, v in batch.items()}}
+        async with weekly_library_lock, factory() as c:
+            results = [await write_folder(_call, c, name, "FOLDER", "WOLFPACK · Lote semanal v1", items)
+                       for name, items in batch.items()]
+            after = {f["id"]: f.get("children") or [] for f in await folders(c)}
+        for result in results:
+            expected = batch[result["carpeta"]]
+            found = {w["name"]: w for w in after.get(result["carpeta_id"], [])}
+            result["faltantes"] = [w["name"] for w in expected if w["name"] not in found]
+            result["sin_pasos_esperados"] = [
+                w["name"] for w in expected if w["type"] in ("Ride", "Run", "Swim")
+                and not ((found.get(w["name"], {}).get("workout_doc") or {}).get("steps"))
+            ]
+        return {"write_performed": any(r["write_performed"] for r in results), "carpetas": results,
+                "todas_ok": all(not r["faltantes"] and not r["sin_pasos_esperados"] for r in results)}
 
     @tool
     async def iv_mark_plan_race_days(confirm: bool = False) -> dict:
