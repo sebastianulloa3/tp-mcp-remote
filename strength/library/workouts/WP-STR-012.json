@@ -69,7 +69,7 @@
           "label": "B1",
           "exercise_id": "WP-ACT-003",
           "reps": 12,
-          "tempo": "pausa 2″ arriba"
+          "notes": "pausa 2″ arriba"
         },
         {
           "label": "B2",
@@ -91,7 +91,7 @@
           "label": "B5",
           "exercise_id": "WP-CORE-006",
           "duration_seconds": 20,
-          "laterality": "por_lado",
+          "laterality": "unilateral",
           "notes": "apoyada en antebrazo; de rodillas si cuesta"
         }
       ]

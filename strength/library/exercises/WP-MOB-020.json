@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-MOB-020",
+  "name_original": "Apertura de pecho de pie",
+  "name_es": "Apertura de pecho de pie",
+  "name_en": "Standing chest opener",
+  "categories": [
+    "12"
+  ],
+  "primary_muscle": "pectoral mayor",
+  "movement_pattern": "estiramiento",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [],
+  "default_mode": "time",
+  "instructions": [
+    "Con los codos suaves, abre los brazos por debajo de los hombros.",
+    "Mantén las costillas relajadas y respira sin forzar."
+  ],
+  "validation_status": "por_validar",
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Ampliación de movilidad y cierre · Mes 2",
+    "fields_proposed_by_ai": [
+      "name_es",
+      "name_en",
+      "primary_muscle",
+      "instructions"
+    ]
+  }
+}

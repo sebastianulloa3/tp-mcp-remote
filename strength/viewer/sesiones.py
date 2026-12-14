@@ -15,17 +15,20 @@ def dose(p, rounds=None):
     sets = p.get("sets") or rounds or 1
     if p.get("reps_per_side"): q = f"{p['reps_per_side']} por lado"
     elif p.get("reps"): q = f"{p['reps']} " + ("respiraciones lentas" if p.get("exercise_id") == "WP-MOB-015" else "reps")
-    elif p.get("duration_seconds"): q = f"{p['duration_seconds']}″" + (" por lado" if p.get("laterality") == "por_lado" else "")
+    elif p.get("duration_seconds"): q = f"{p['duration_seconds']}″" + (" por lado" if p.get("laterality") == "unilateral" else "")
     else: q = ""
     s = f"{sets} × {q}" if (p.get("sets") and not rounds) else q
     extra = [x for x in [p.get("tempo"), p.get("notes")] if x]
+    if p.get("rir") is not None:
+        extra.append(f"RIR {p['rir']}")
     return s + (" · " + " · ".join(extra) if extra else ""), sets
 
 
 def meta(b):
     if b["type"] == "circuit": return f"{b.get('rounds', 1)} rondas · {b.get('rest_between_exercises_seconds', 0)}″ pausa · {b.get('rest_between_rounds_seconds', 0)}″ entre rondas"
     if b.get("duration_seconds"): return f"{round(b['duration_seconds'] / 60)} min"
-    if b.get("rest_between_sets_seconds"): return f"Series seguidas · {b['rest_between_sets_seconds']}″ de pausa"
+    r = b.get("rest_between_sets_seconds") or next((p["rest_seconds"] for p in b["exercises"] if p.get("rest_seconds")), None)
+    if r: return f"Series seguidas · {r}″ de pausa"
     return ""
 
 

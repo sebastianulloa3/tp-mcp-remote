@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-MOB-017",
+  "name_original": "Rodilla hacia delante con talón apoyado",
+  "name_es": "Rodilla hacia delante con talón apoyado",
+  "name_en": "Standing ankle dorsiflexion",
+  "categories": [
+    "00"
+  ],
+  "primary_muscle": "sóleo",
+  "movement_pattern": "movilidad",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [],
+  "default_mode": "reps_per_side",
+  "instructions": [
+    "Adelanta una rodilla sobre los dedos sin despegar el talón.",
+    "Vuelve despacio y cambia de lado."
+  ],
+  "validation_status": "por_validar",
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Ampliación de movilidad y cierre · Mes 2",
+    "fields_proposed_by_ai": [
+      "name_es",
+      "name_en",
+      "primary_muscle",
+      "instructions"
+    ]
+  }
+}

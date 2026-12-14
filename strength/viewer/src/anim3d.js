@@ -907,6 +907,66 @@ const WP3 = (() => {
     }
   });
 
+  // Movilidad y cierre del Mes 2. Los pies conservan los apoyos durante cada toma.
+  const standingPin = { joint: 'ankL', at: [null, L.ank, 0] };
+  const ankleRock = (right, progress) => {
+    const side = right ? 1 : -1;
+    const front = ft(side * .13, .21);
+    const rear = ft(-side * .13, -.21);
+    return W([side * .045, .72 - .035 * progress, .02 + .13 * progress],
+      right ? rear : front, right ? front : rear);
+  };
+  const calfHold = (right, progress) => {
+    const side = right ? 1 : -1;
+    const front = ft(-side * .13, .29);
+    const rear = ft(side * .13, -.25);
+    return W([-side * .015, .68 - .018 * progress, .015 + .055 * progress],
+      right ? front : rear, right ? rear : front, {}, { tr: 5 + 4 * progress, feetPlanted: 1 });
+  };
+  const armMobility = (sf, sa, ef, ea) => stand(P0, SL, SR, {
+    tr: 0, hd: 0, arm: { sf, sa, ef, ea, pn: { x: 0, y: 0, z: 1 }, grip: .05 }
+  });
+  const armsW = armMobility(72, 75, 163, 14);
+  const armsY = armMobility(150, 38, 149, 33);
+  const armsRest = armMobility(7, 14, 14, 12);
+  const chestOpen = armMobility(64, 108, 72, 103);
+  const mobilityViews = (front, side, back) => ({
+    '3/4': { az: 38, el: 10, d: 4, txt: front },
+    Frente: { az: 0, el: 8, d: 4, txt: front },
+    Lado: { az: 90, el: 8, d: 4, txt: side },
+    Atrás: { az: 180, el: 10, d: 4, txt: back }
+  });
+  Object.assign(EX, {
+    'WP-MOB-017': {
+      title: 'Rodilla hacia delante con talón apoyado', pin: standingPin, props: {},
+      keys: seqKeys([[0, ankleRock(false, 0)], [1.3, ankleRock(false, 1)], [2, ankleRock(false, 1)], [3.2, ankleRock(false, 0)]]),
+      views: mobilityViews('En paso corto, adelanta la rodilla en la dirección de los dedos del pie.', 'Mantén el talón delantero apoyado al avanzar y volver.', 'Haz las repeticiones y después cambia de lado.'),
+      muscles: { primary: [['calves', 'Sóleo', 'Se alarga cuando la rodilla avanza con el talón apoyado.']], secondary: [], why: [] },
+      gear: NO_GEAR(['Usa un apoyo estable si necesitas equilibrio.'])
+    },
+    'WP-MOB-018': {
+      title: 'Deslizamiento de brazos arriba', pin: standingPin, props: {},
+      keys: seqKeys([[0, armsW], [1.4, armsY], [2.1, armsY], [3.5, armsW]]),
+      views: mobilityViews('Desde una W con los brazos, dibuja una Y por encima de los hombros.', 'Sube dentro de un rango cómodo y mantén las costillas sobre la pelvis.', 'Baja con control y evita encoger los hombros.'),
+      muscles: { primary: [['deltF', 'Deltoides anterior', 'Ayuda a elevar los brazos.']], secondary: [['trap', 'Trapecio', 'Acompaña el giro de las escápulas junto con el serrato anterior.']], why: [] },
+      gear: NO_GEAR(['Pies al ancho de la cadera y manos relajadas.'])
+    },
+    'WP-MOB-019': {
+      title: 'Estiramiento de pantorrilla de pie', pin: standingPin, props: {},
+      keys: seqKeys([[0, calfHold(true, 0)], [1.7, calfHold(true, 1)], [5.7, calfHold(true, 1)], [7, calfHold(true, 0)]]),
+      views: mobilityViews('Da un paso atrás y flexiona suavemente la rodilla delantera.', 'Deja el talón de atrás apoyado y la rodilla trasera casi extendida.', 'Sostén 30 segundos por lado sin rebotar.'),
+      muscles: { primary: [['calves', 'Gastrocnemio', 'Se estira en la pierna de atrás.']], secondary: [], why: [] },
+      gear: NO_GEAR(['Separa los pies también a lo ancho. Usa un apoyo estable si lo necesitas.'])
+    },
+    'WP-MOB-020': {
+      title: 'Apertura de pecho de pie', pin: standingPin, props: {},
+      keys: seqKeys([[0, armsRest], [1.6, chestOpen], [5.6, chestOpen], [7, armsRest]]),
+      views: mobilityViews('Abre los brazos por debajo de los hombros, con los codos ligeramente flexionados.', 'Mantén las costillas relajadas y abre hasta sentir tensión suave.', 'Respira tranquilo y vuelve lentamente.'),
+      muscles: { primary: [['pecs', 'Pectoral mayor', 'Se estira cuando abres los brazos.']], secondary: [], why: [] },
+      gear: NO_GEAR(['Mantén los pies apoyados y evita empujar las manos hacia atrás.'])
+    }
+  });
+
   // ---------------------------------------------------------------- render
   function viewer(host) {
     if (!window.THREE) return null;
@@ -1354,7 +1414,11 @@ const WP3 = (() => {
         dF = dS.clone().multiplyScalar(Math.cos(th)).addScaledVector(fwdK, Math.sin(th)).normalize();
         setWorldQ(B[m + 'Foot'], wq(frameQ(restDir('ank' + s, 'toe' + s), nR, dF, nL), m + 'Foot'));
         const tb = B[m + 'ToeBase'];
-        if (tb && dF.y < -.25 && tb.getWorldPosition(new T.Vector3()).y < .1) {   // talón arriba: los dedos se doblan y quedan planos en el piso
+        if (pose && pose.feetPlanted) {
+          // En reposo la suela del modelo está plana y los dedos no están flexionados.
+          setWorldQ(B[m + 'Foot'], restQ[m + 'Foot'].clone());
+          if (tb) setWorldQ(tb, restQ[m + 'ToeBase'].clone());
+        } else if (tb && dF.y < -.25 && tb.getWorldPosition(new T.Vector3()).y < .1) {   // talón arriba: los dedos se doblan y quedan planos en el piso
           const dors = new T.Vector3(0, 1, 0).applyQuaternion(frameQ(restDir('ank' + s, 'toe' + s), nR, dF, nL));   // empeine del pie
           const hz = new T.Vector3(dors.x, 0, dors.z), rT = restDir('ank' + s, 'toe' + s); rT.y = 0;   // los dedos se doblan hacia el empeine
           if (hz.lengthSq() > 1e-4 && rT.lengthSq() > 1e-4) setWorldQ(tb, wq(frameQ(rT.normalize(), nR, hz.normalize(), nL), m + 'ToeBase'));
@@ -1710,10 +1774,15 @@ const WP3 = (() => {
     });
     const up = e => { ptr.delete(e.pointerId); pinch = 0; drag = null; };
     cvs.addEventListener('pointerup', up); cvs.addEventListener('pointercancel', up);
+    cvs.addEventListener('lostpointercapture', up);
     cvs.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.min(4, Math.max(.35, zoom * (1 + e.deltaY * .0012))); }, { passive: false });
 
     return {
       load(e) { setup(e); zoom = 1; const r = draw(0); view(Object.keys(e.views)[0], r.pts); az = goal.az; el = goal.el; dist = goal.dist; tgt = goal.tgt; goal = null; size(); },
+      releaseGestures() {
+        for (const id of ptr.keys()) if (cvs.hasPointerCapture(id)) cvs.releasePointerCapture(id);
+        ptr.clear(); drag = null; pinch = 0;
+      },
       view(name, t) { const r = draw(t); view(name, r.pts); },
       extras(e) { return extrasFor(e); },
       onReady(cb) { onRig = cb; if (rig) cb(); },

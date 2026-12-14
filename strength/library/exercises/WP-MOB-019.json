@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-MOB-019",
+  "name_original": "Estiramiento de pantorrilla de pie",
+  "name_es": "Estiramiento de pantorrilla de pie",
+  "name_en": "Standing calf stretch",
+  "categories": [
+    "12"
+  ],
+  "primary_muscle": "gastrocnemio",
+  "movement_pattern": "estiramiento",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [],
+  "default_mode": "time",
+  "instructions": [
+    "Da un paso atrás y apoya el talón.",
+    "Flexiona la rodilla delantera hasta sentir tensión suave en la pantorrilla trasera."
+  ],
+  "validation_status": "por_validar",
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Ampliación de movilidad y cierre · Mes 2",
+    "fields_proposed_by_ai": [
+      "name_es",
+      "name_en",
+      "primary_muscle",
+      "instructions"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-MOB-018",
+  "name_original": "Deslizamiento de brazos arriba",
+  "name_es": "Deslizamiento de brazos arriba",
+  "name_en": "Standing arm slides",
+  "categories": [
+    "00"
+  ],
+  "primary_muscle": "serrato anterior",
+  "movement_pattern": "movilidad",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [],
+  "default_mode": "reps",
+  "instructions": [
+    "De pie, lleva los brazos de una W a una Y sin arquear la espalda.",
+    "Baja con control."
+  ],
+  "validation_status": "por_validar",
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Ampliación de movilidad y cierre · Mes 2",
+    "fields_proposed_by_ai": [
+      "name_es",
+      "name_en",
+      "primary_muscle",
+      "instructions"
+    ]
+  }
+}

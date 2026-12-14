@@ -69,7 +69,7 @@ def test_library_conforms_to_json_schema(lib):
 
 def test_library_exercises_valid_and_unique(lib):
     ex = lib[0]
-    assert len(ex) == 49
+    assert len(ex) == 53
     assert {"WP-MOB-001", "WP-CORE-004", "WP-UPP-004", "WP-SWM-001"} <= set(ex)
     for eid, e in ex.items():
         others = {k: v for k, v in ex.items() if k != eid}
@@ -308,3 +308,14 @@ def test_tool_get_program(lib):
     p = run(tools["st_get_program"]("WP-PRG-001"))
     assert p["errores"] == [] and len(p["semanas"]) == 4
     assert p["semanas"][1]["sesiones"][0]["duracion_estimada_min"][1] <= 47
+
+
+def test_month_two_strength_circuits_and_mobility(lib):
+    for workout_number in range(14, 20):
+        workout = lib[1][f"WP-STR-{workout_number:03}"]
+        warmup, *circuits, cooldown = workout["blocks"]
+        assert len(warmup["exercises"]) == 12
+        assert len(cooldown["exercises"]) == 5
+        assert all(block["rounds"] == 3 for block in circuits)
+        assert all("sets" not in exercise for block in circuits for exercise in block["exercises"])
+        assert sm.validate_workout(workout, lib[0])["valid"]

@@ -42,7 +42,6 @@
       "type": "core",
       "name": "Core sin compresión",
       "status": "completo",
-      "rest_between_sets_seconds": 30,
       "coach_notes": "Series seguidas de cada ejercicio con 30″ de pausa. Si el miércoles algo dio síntomas, se quita hoy.",
       "exercises": [
         {
@@ -50,36 +49,41 @@
           "exercise_id": "WP-CORE-005",
           "sets": 3,
           "reps_per_side": 8,
-          "notes": "lumbar pegada al piso; solo piernas si molesta"
+          "notes": "lumbar pegada al piso; solo piernas si molesta",
+          "rest_seconds": 30
         },
         {
           "label": "B2",
           "exercise_id": "WP-CORE-007",
           "sets": 3,
           "reps_per_side": 8,
-          "tempo": "pausa 2″ arriba"
+          "rest_seconds": 30,
+          "notes": "pausa 2″ arriba"
         },
         {
           "label": "B3",
           "exercise_id": "WP-ACT-004",
           "sets": 3,
           "reps": 10,
-          "tempo": "pausa 2″ arriba"
+          "rest_seconds": 30,
+          "notes": "pausa 2″ arriba"
         },
         {
           "label": "B4",
           "exercise_id": "WP-CORE-008",
           "sets": 3,
           "duration_seconds": 20,
-          "laterality": "por_lado",
-          "notes": "Pallof sostenido (reemplaza la plancha lateral de rodillas)"
+          "laterality": "unilateral",
+          "notes": "Pallof sostenido (reemplaza la plancha lateral de rodillas)",
+          "rest_seconds": 30
         },
         {
           "label": "B5",
           "exercise_id": "WP-ACT-005",
           "sets": 2,
           "reps_per_side": 10,
-          "notes": "sin banda"
+          "notes": "sin banda",
+          "rest_seconds": 30
         }
       ]
     },
@@ -96,7 +100,7 @@
           "exercise_id": "WP-MOB-003",
           "sets": 2,
           "duration_seconds": 30,
-          "laterality": "por_lado",
+          "laterality": "unilateral",
           "notes": "suave; solo si no da hormigueo"
         },
         {

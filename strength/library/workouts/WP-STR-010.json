@@ -70,7 +70,7 @@
           "label": "B1",
           "exercise_id": "WP-ACT-004",
           "reps": 10,
-          "tempo": "pausa 2″ arriba"
+          "notes": "pausa 2″ arriba"
         },
         {
           "label": "B2",
@@ -93,7 +93,7 @@
           "label": "B5",
           "exercise_id": "WP-CORE-008",
           "duration_seconds": 20,
-          "laterality": "por_lado",
+          "laterality": "unilateral",
           "notes": "sostenido con los brazos estirados (reemplaza la plancha lateral)"
         },
         {
@@ -123,7 +123,7 @@
           "exercise_id": "WP-MOB-003",
           "sets": 1,
           "duration_seconds": 30,
-          "laterality": "por_lado",
+          "laterality": "unilateral",
           "notes": "suave; solo si no da hormigueo"
         }
       ]

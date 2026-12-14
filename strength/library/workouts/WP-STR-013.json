@@ -54,7 +54,6 @@
       "type": "core",
       "name": "Fuerza sin impacto",
       "status": "completo",
-      "rest_between_sets_seconds": 30,
       "coach_notes": "Series seguidas con 30″ de pausa. En la caminata lateral, media sentadilla muy corta: la rodilla no pasa la punta del pie.",
       "exercises": [
         {
@@ -62,41 +61,47 @@
           "exercise_id": "WP-ACT-002",
           "sets": 2,
           "reps_per_side": 10,
-          "notes": "sentadilla muy corta"
+          "notes": "sentadilla muy corta",
+          "rest_seconds": 30
         },
         {
           "label": "B2",
           "exercise_id": "WP-UNI-005",
           "sets": 3,
           "reps_per_side": 8,
-          "tempo": "pausa 2″ arriba"
+          "rest_seconds": 30,
+          "notes": "pausa 2″ arriba"
         },
         {
           "label": "B3",
           "exercise_id": "WP-RUN-001",
           "sets": 2,
           "reps_per_side": 10,
-          "notes": "con apoyo en una pared"
+          "notes": "con apoyo en una pared",
+          "rest_seconds": 30
         },
         {
           "label": "B4",
           "exercise_id": "WP-UPP-006",
           "sets": 3,
-          "reps": 12
+          "reps": 12,
+          "rest_seconds": 30
         },
         {
           "label": "B5",
           "exercise_id": "WP-UPP-007",
           "sets": 2,
-          "reps": 8
+          "reps": 8,
+          "rest_seconds": 30
         },
         {
           "label": "B6",
           "exercise_id": "WP-CORE-008",
           "sets": 3,
           "duration_seconds": 20,
-          "laterality": "por_lado",
-          "notes": "sostenido"
+          "laterality": "unilateral",
+          "notes": "sostenido",
+          "rest_seconds": 30
         }
       ]
     },
