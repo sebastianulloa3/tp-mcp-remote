@@ -156,6 +156,56 @@ td small{display:block;color:var(--dim)}
 @media(max-width:860px){.sess{grid-template-columns:minmax(0,1fr)}.phone{max-width:460px;margin:0 auto;width:100%}}
 @media(max-width:600px){.month{grid-template-columns:repeat(2,minmax(0,1fr))}.wh,.dl{display:none}.cell{min-height:0}.cell::before{content:attr(data-k);font-family:var(--l);font-weight:600;font-size:14px;color:var(--hi)}.cell[aria-pressed=true]::before{color:var(--ink)}.figs b{font-size:22px}.phone{border:0;box-shadow:none;padding:0;background:none}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--dim);font-family:var(--l)}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+/* ---- sesión guiada ---- */
+.go{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 2px;padding:10px 12px;background:var(--teal);color:#fff;font-family:var(--d);font-size:16px;text-transform:uppercase;letter-spacing:.02em;border-radius:6px}
+.go:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.go.all{background:#0C0E0F;border:2px solid var(--hi);color:var(--hi);margin:10px 0 0;font-size:17px}
+.gtop,.gctl,.gov{display:none}
+.mod.guided .gtop{display:block;position:absolute;left:0;right:0;top:12px;z-index:2;padding:0 70px 0 14px;pointer-events:none}
+.mod.guided .hud .rep,.mod.guided .hud .hint{display:none}
+.grep{display:none}
+.mod.guided .grep{display:block;position:absolute;left:14px;top:-50px;z-index:2;font-family:var(--d);font-size:28px;color:#fff;text-shadow:0 2px 6px #000;white-space:nowrap}
+.gtop .gb{font-family:var(--l);font-weight:700;font-size:15px;color:var(--hi);text-shadow:0 1px 3px #000;text-transform:uppercase;letter-spacing:.04em}
+.gtop .gn{font-family:var(--d);font-size:22px;color:#fff;text-transform:uppercase;text-shadow:0 2px 6px #000;line-height:1.05}
+.gtop .gd{font-family:var(--l);font-size:16px;color:#e7f1f0;text-shadow:0 1px 3px #000}
+.gtop .side{display:inline-block;margin-top:4px;background:var(--hi);color:#0C0E0F;font-family:var(--l);font-weight:700;padding:1px 8px;border-radius:3px}
+.mod.guided .gctl{display:flex;align-items:center;gap:8px;padding:0 14px 10px;position:relative;z-index:2}
+.gctl button{all:unset;cursor:pointer;font-family:var(--l);font-weight:700;font-size:16px;padding:9px 14px;border:1px solid #24403f;background:rgba(12,14,15,.7);border-radius:4px}
+.gctl button.main{background:var(--hi);color:#0C0E0F;border-color:var(--hi);min-width:84px;text-align:center}
+.gctl button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.gctl .gp{flex:1;height:6px;background:#0a1112;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.gctl .gp i{display:block;height:100%;width:0;background:var(--hi);transition:width .3s}
+.mod.guided .gov.on{display:grid;position:absolute;inset:0;z-index:3;place-items:center;background:rgba(6,10,10,.78);text-align:center;padding:20px}
+.gov .ov{display:grid;gap:10px;justify-items:center;max-width:420px}
+.gov .k{font-family:var(--l);font-weight:700;color:var(--hi);text-transform:uppercase;letter-spacing:.06em;font-size:16px}
+.gov .big{font-family:var(--d);font-size:64px;line-height:1;color:#fff}
+.gov .t{font-family:var(--d);font-size:24px;text-transform:uppercase;color:#fff;line-height:1.1}
+.gov .s{color:var(--dim);font-size:16px}
+.gov button{all:unset;cursor:pointer;margin-top:6px;background:var(--hi);color:#0C0E0F;font-family:var(--d);font-size:20px;text-transform:uppercase;padding:12px 24px;border-radius:6px}
+.gov button.ready{animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.gov button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.gcard{display:none;position:absolute;inset:0;z-index:1;place-items:center;text-align:center;padding:24px;background:#0e1516}
+.gcard .t{font-family:var(--d);font-size:30px;text-transform:uppercase;color:#fff;margin:6px 0}
+.gcard .s{color:var(--dim)}
+.gsteps{display:none}
+.mod.guided .gsteps{display:grid;gap:10px;border:1px solid var(--line);background:#0e1516;padding:14px}
+.mod.guided .mus,.mod.guided .gear{display:none}
+.gsteps b{font-family:var(--d);text-transform:uppercase;font-size:17px}
+.gsteps .rd{display:flex;gap:6px;flex-wrap:wrap}
+.gsteps .rd span{font-family:var(--l);font-weight:700;font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:12px;color:var(--dim)}
+.gsteps .rd span.on{border-color:var(--hi);color:var(--hi)}
+.gsteps .rd span.ok{background:var(--teal);border-color:var(--teal);color:#fff}
+.gsteps ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.gsteps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:15px;padding:6px 8px;border-radius:4px}
+.gsteps li i{font-style:normal;font-family:var(--d);color:var(--dim)}
+.gsteps li.on{background:#14302f;outline:1px solid var(--hi)}
+.gsteps li.on i{color:var(--hi)}
+.gsteps li.ok i{color:var(--ok)}
+.gsteps li small{display:block;color:var(--dim)}
+.gsteps label{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--dim)}
+@media(prefers-reduced-motion:reduce){.gov button.ready{animation:none}}
 </style>
 </head>
 <body>
@@ -189,11 +239,13 @@ td small{display:block;color:var(--dim)}
 <div class="mod" id="mod" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card">
   <div class="stage">
     <div class="hud"><span class="rep" id="mr">Rep 1</span><span class="hint">Arrastra para girar · rueda o pellizco para acercar</span><span class="zm"><button class="tab" id="zo" type="button" aria-label="Alejar">−</button><button class="tab" id="zi" type="button" aria-label="Acercar">+</button></span></div>
-    <div class="cv" id="cv"></div><div class="rigmsg" id="rigmsg">Cargando a Wolfie 3D…</div>
-    <div class="bot"><p class="cap" id="mcap"></p><div class="tabs" id="mtabs" role="tablist" aria-label="Vistas"></div></div>
+    <div class="gtop" id="gtop" aria-live="polite"></div>
+    <div class="cv" id="cv"></div><div class="rigmsg" id="rigmsg">Cargando a Wolfie 3D…</div><div class="gcard" id="gcard"></div><div class="gov" id="gov" aria-live="assertive"></div>
+    <div class="bot"><div class="grep" id="grep" aria-live="off"></div><div class="gctl" id="gctl"><button type="button" id="gprev" aria-label="Ejercicio anterior">⏮</button><button type="button" class="main" id="gplay">Pausa</button><button type="button" id="gnext" aria-label="Siguiente ejercicio">⏭</button><span class="gp"><i id="gpb"></i></span></div><p class="cap" id="mcap"></p><div class="tabs" id="mtabs" role="tablist" aria-label="Vistas"></div></div>
   </div>
   <div class="info"><button class="x" id="mx" type="button">Cerrar ✕</button><h3 id="mt"></h3>
     <div class="ctl"><button class="btn" id="mp" type="button" aria-pressed="true">Pausa</button><button class="btn" id="ms" type="button">Velocidad 1×</button></div>
+    <div class="gsteps" id="gsteps"></div>
     <div class="mus" id="mm"></div>
     <div class="gear" id="mg"></div>
     <p class="ai">Wolfie 3D: modelo generado con IA (Artlist · Tripo) a partir de la hoja de personaje, con esqueleto y movimiento hechos con código. Versión piloto. Técnica, indicaciones y rangos de tensión son propuesta: los valida el coach.</p></div>
@@ -240,9 +292,11 @@ function screen(){
   document.getElementById('scr').innerHTML = `
   <div class="top"><div class="app">MANADA AI COACH · Mi entreno</div><h3>${esc(cur.name)}</h3>
     <div class="pr"><span>${cur.dur ? cur.dur[0] + '–' + cur.dur[1] + ' min' : ''}</span><span id="cnt">${n}/${total} series</span></div>
-    <div class="bar"><i id="pbar" style="width:${n/total*100}%"></i></div></div>
-  ${cur.blocks.map(b => `<div class="blk"><div class="bh"><span class="tag">${esc(b.id)}</span><b>${esc(b.name)}</b></div>
+    <div class="bar"><i id="pbar" style="width:${n/total*100}%"></i></div>
+    <button class="go all" type="button" data-b="0" data-all="1">▶ Empezar sesión guiada</button></div>
+  ${cur.blocks.map((b, bi) => `<div class="blk"><div class="bh"><span class="tag">${esc(b.id)}</span><b>${esc(b.name)}</b></div>
     <div class="bm">${esc(b.meta)}</div>${b.note ? `<div class="bn">${esc(b.note)}</div>` : ''}
+    <button class="go" type="button" data-b="${bi}">▶ ${goLabel(b)}</button>
     ${b.ex.map(e => `<div class="ex"><div class="eh"><div class="en">${esc(e.l)} · ${esc(e.n)}<small>${esc(e.d)} · ${esc(e.eq)}</small></div>
       <button class="vid${WP3.EX[e.eid] ? ' on' : ''}" type="button" data-v="${esc(e.n)}" data-e="${esc(e.eid)}">▶ ${WP3.EX[e.eid] ? 'Ver 3D' : 'Video'}</button></div>
       <div class="sets">${Array.from({length:e.s}, (_, k) => { const id = e.l + '-' + (k+1);
@@ -280,6 +334,8 @@ document.getElementById('scr').addEventListener('click', ev => {
     document.getElementById('pbar').style.width = (done.size / total * 100) + '%';
     return;
   }
+  const g = ev.target.closest('.go');
+  if (g) { startGuide(+g.dataset.b, !!g.dataset.all); return; }
   const v = ev.target.closest('.vid');
   if (v && WP3.EX[v.dataset.e]) { openAnim(v.dataset.e); return; }
   if (v) { dlg.textContent = 'Video de «' + v.dataset.v + '»: pendiente. Se enlazará un video propio de WOLFPACK desde la ficha del ejercicio.'; dlg.classList.add('on'); clearTimeout(tm); tm = setTimeout(() => dlg.classList.remove('on'), 3500); }
@@ -325,11 +381,12 @@ function frame(now){
   if (!aEx) return;
   if (aPlay) aT += Math.min(.1, (now - aLast) / 1000) * aSpd;
   aLast = now;
-  const rep = V ? V.frame(aT) : 1;
-  mr.textContent = aEx.hold ? 'Sostén ' + Math.max(0, aEx.hold - Math.floor(aT % (aEx.hold + 1))) + '″' : 'Rep ' + rep;
+  const rep = (V && !(G && G.no3d)) ? V.frame(aT) : 1;
+  if (G) gTick(rep); else mr.textContent = aEx.hold ? 'Sostén ' + Math.max(0, aEx.hold - Math.floor(aT % (aEx.hold + 1))) + '″' : 'Rep ' + rep;
   aRaf = requestAnimationFrame(frame);
 }
 function openAnim(id){
+  G = null; clearInterval(gTimer); mod.classList.remove('guided'); gov.classList.remove('on'); gcard.style.display = 'none';
   aEx = WP3.EX[id]; aT = 0; aPlay = !reduce; aLast = performance.now();
   mod.classList.add('on');
   if (!V) { V = WP3.viewer(cv); if (!V) cv.innerHTML = '<div class="no3d">Este navegador no puede mostrar 3D. Prueba en Chrome o Safari actualizados.</div>'; }
@@ -343,15 +400,162 @@ function openAnim(id){
   document.getElementById('mx').focus();
   cancelAnimationFrame(aRaf); aRaf = requestAnimationFrame(frame);
 }
-function closeAnim(){ mod.classList.remove('on'); aEx = null; cancelAnimationFrame(aRaf); }
+function closeAnim(){ gcard.style.display = 'none'; mod.classList.remove('on', 'guided'); aEx = null; G = null; clearInterval(gTimer); gov.classList.remove('on'); cancelAnimationFrame(aRaf); }
 tabs.addEventListener('click', ev => { const b = ev.target.closest('.tab'); if (b) setView(b.dataset.v); });
 document.getElementById('mx').addEventListener('click', closeAnim);
 mod.addEventListener('click', ev => { if (ev.target === mod) closeAnim(); });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && aEx) closeAnim(); });
 document.getElementById('zo').addEventListener('click', () => V && V.zoom(1.2));
 document.getElementById('zi').addEventListener('click', () => V && V.zoom(1 / 1.2));
-mp.addEventListener('click', () => { aPlay = !aPlay; mp.textContent = aPlay ? 'Pausa' : 'Reproducir'; mp.setAttribute('aria-pressed', aPlay); });
+mp.addEventListener('click', () => setPlay(!aPlay));
+function setPlay(v){ aPlay = v; mp.textContent = aPlay ? 'Pausa' : 'Reproducir'; mp.setAttribute('aria-pressed', aPlay); gplay.textContent = aPlay ? 'Pausa' : '▶ Seguir'; }
 ms.addEventListener('click', () => { aSpd = aSpd === 1 ? .5 : 1; ms.textContent = 'Velocidad ' + (aSpd === 1 ? '1×' : '½×'); });
+
+// ---------------------------------------------------------------- sesión guiada
+// Un bloque se reproduce como un solo video: ejercicio tras ejercicio y ronda tras ronda.
+// Calentamiento y enfriamiento (1 ronda) avanzan solos. En circuitos y core se detiene al
+// terminar cada ejercicio, muestra la pausa del bloque y espera a que la persona siga.
+const gcard = document.getElementById('gcard'), gtop = document.getElementById('gtop'), gov = document.getElementById('gov'), gsteps = document.getElementById('gsteps'),
+      gplay = document.getElementById('gplay'), grep = document.getElementById('grep'), gpb = document.getElementById('gpb');
+let G = null, gTimer = 0;
+function goLabel(b){
+  const r = Math.max(...b.ex.map(e => e.s));
+  if (r <= 1) return 'Seguir ' + b.name.toLowerCase() + ' en video';
+  return 'Seguir ' + b.name.toLowerCase() + ' en video · ' + r + ' rondas';
+}
+function dosis(e){
+  const secs = e.d.match(/(\d+)\s*″/);
+  const side = /por (lado|pierna|pie|brazo)/.test(e.d);
+  if (secs) return { secs: +secs[1], side };
+  const m = e.d.match(/(\d+)\s*(?:por|reps|resp)/) || e.d.match(/×\s*(\d+)/) || e.d.match(/(\d+)/);
+  return { reps: m ? +m[1] : 8, side };
+}
+function pausas(b){
+  const ex = b.meta.match(/(\d+)″\s*(?:de\s*)?pausa/), rd = b.meta.match(/(\d+)″\s*entre rondas/);
+  return { ex: ex ? +ex[1] : 15, rd: rd ? +rd[1] : 30 };
+}
+function startGuide(bi, all){
+  const b = cur.blocks[bi], R = Math.max(...b.ex.map(e => e.s));
+  const steps = [];
+  for (let r = 1; r <= R; r++) b.ex.forEach((e, k) => { if (e.s >= r) steps.push({ e, k, r }); });
+  G = { bi, b, R, steps, i: 0, all, auto: R <= 1, p: pausas(b) };
+  mod.classList.add('on', 'guided');
+  if (!V) { V = WP3.viewer(cv); if (!V) cv.innerHTML = '<div class="no3d">Este navegador no puede mostrar 3D. Prueba en Chrome o Safari actualizados.</div>'; }
+  intro();
+}
+function intro(){
+  const b = G.b;
+  overlay(`<div class="k">${esc(b.id)} · ${G.R > 1 ? G.R + ' rondas' : 'sigue el video'}</div><div class="t">${esc(b.name)}</div>
+    <div class="s">${G.R > 1 ? 'Haz ' + b.ex.map(e => esc(e.l)).join(', ') + ' seguidos: eso es una ronda. Al terminar cada ejercicio el video se detiene para la pausa; sigue cuando estés listo.' : 'El video avanza solo de un ejercicio al siguiente. Síguelo a tu ritmo; puedes pausar cuando quieras.'}</div>
+    <button type="button" data-go="1">Empezar</button>`);
+  renderSteps();
+}
+function overlay(html){ clearInterval(gTimer); gov.innerHTML = '<div class="ov">' + html + '</div>'; gov.classList.add('on'); setPlay(false); const bt = gov.querySelector('button'); if (bt) bt.focus(); }
+gov.addEventListener('click', ev => {
+  const bt = ev.target.closest('button'); if (!bt) return;
+  if (bt.dataset.go) { gov.classList.remove('on'); clearInterval(gTimer); playStep(); }
+  if (bt.dataset.next) { gov.classList.remove('on'); clearInterval(gTimer); startGuide(G.bi + 1, true); }
+  if (bt.dataset.close) closeAnim();
+});
+function playStep(){
+  const st = G.steps[G.i], e = st.e, x = WP3.EX[e.eid];
+  G.d = dosis(e); G.half = false; G.t0 = 0; G.sideShown = false;
+  if (x) {
+    aEx = x; aT = 0; aLast = performance.now();
+    if (V) V.load(aEx);
+    document.getElementById('mt').textContent = aEx.title;
+    tabs.innerHTML = Object.keys(aEx.views).map(v => '<button class="tab" type="button" role="tab" data-v="' + esc(v) + '">' + esc(v) + '</button>').join('');
+    setView(Object.keys(aEx.views)[0]);
+    if (V) V.onReady(() => {});
+    G.T = aEx.keys ? aEx.keys[aEx.keys.length - 1].t : 2.4;
+  } else {
+    // sin animación 3D: tarjeta con el nombre y un temporizador
+    aEx = { hold: 0, views: { Ficha: { txt: e.n + ': sigue la indicación del coach.' } }, title: e.n };
+    document.getElementById('mt').textContent = e.n; tabs.innerHTML = ''; cap.textContent = 'Sin video 3D todavía: haz ' + e.n.toLowerCase() + ' durante el tiempo indicado.';
+    G.T = 3;
+  }
+  G.no3d = !x;
+  gcard.style.display = x ? 'none' : 'grid';
+  if (!x) gcard.innerHTML = '<div><div class="gb" style="color:var(--hi);font-family:var(--l);font-weight:700">SIN VIDEO 3D TODAVÍA</div><div class="t">' + esc(e.n) + '</div><div class="s">' + esc(e.d) + ' · sigue el contador</div></div>';
+  gtop.innerHTML = `<div class="gb">${esc(G.b.name)}${G.R > 1 ? ' · Ronda ' + st.r + ' de ' + G.R : ''} · ${esc(e.l)} de ${G.b.ex.length}</div>
+    <div class="gn">${esc(e.n)}</div><div class="gd">${esc(e.d)}</div><div id="gside"></div>`;
+  renderSteps();
+  setPlay(true);
+  cancelAnimationFrame(aRaf); aRaf = requestAnimationFrame(frame);
+  if (!x) { aLast = performance.now(); }
+}
+function gTick(rep){
+  const d = G.d, total = d.secs ? d.secs * (d.side ? 2 : 1) : d.reps * (d.side ? 2 : 1);
+  let doneNow, label;
+  if (d.secs) {
+    const el = aT, left = Math.max(0, Math.ceil(total - el));
+    if (d.side && !G.sideShown && el >= d.secs) { G.sideShown = true; flashSide(); }
+    label = (aEx.hold || /plancha|sost/i.test(G.steps[G.i].e.n) ? 'Sostén ' : 'Quedan ') + left + '″';
+    doneNow = el >= total;
+  } else {
+    const r = G.no3d ? Math.floor(aT / G.T) + 1 : rep;
+    if (d.side && !G.sideShown && r > d.reps) { G.sideShown = true; flashSide(); }
+    const shown = d.side ? ((r - 1) % d.reps) + 1 : r;
+    label = 'Rep ' + Math.min(shown, d.reps) + ' / ' + d.reps + (d.side ? (r > d.reps ? ' · 2.º lado' : ' · 1.er lado') : '');
+    doneNow = r > total;
+  }
+  grep.textContent = label;
+  const prog = (G.i + Math.min(1, (d.secs ? aT / total : (aT / G.T) / total))) / G.steps.length;
+  gpb.style.width = (prog * 100) + '%';
+  if (doneNow && aPlay) endStep();
+}
+function flashSide(){ const el = document.getElementById('gside'); if (el) el.innerHTML = '<span class="side">Cambia de lado</span>'; }
+function markDone(st){
+  const id = st.e.l + '-' + st.r;
+  if (!done.has(id)) { done.add(id); const b = document.querySelector('#scr .st[data-id="' + id + '"]'); if (b) b.setAttribute('aria-pressed', 'true');
+    const total = document.querySelectorAll('#scr .st').length; document.getElementById('cnt').textContent = done.size + '/' + total + ' series'; document.getElementById('pbar').style.width = (done.size / total * 100) + '%'; }
+}
+function endStep(){
+  const st = G.steps[G.i]; markDone(st); setPlay(false);
+  const nx = G.steps[G.i + 1];
+  if (!nx) return endBlock();
+  G.i++; renderSteps();
+  const newRound = nx.r !== st.r, rest = newRound ? G.p.rd : G.p.ex;
+  if (G.auto) {   // calentamiento / enfriamiento: aviso corto y sigue solo
+    countdown(4, `<div class="k">Siguiente</div><div class="t">${esc(nx.e.n)}</div><div class="s">${esc(nx.e.d)}</div>`, true);
+    return;
+  }
+  countdown(rest, newRound
+    ? `<div class="k">Ronda ${st.r} terminada · descansa</div><div class="t">Ronda ${nx.r} de ${G.R}</div><div class="s">Empiezas con ${esc(nx.e.l)} · ${esc(nx.e.n)} (${esc(nx.e.d)})</div>`
+    : `<div class="k">Pausa · siguiente ejercicio</div><div class="t">${esc(nx.e.l)} · ${esc(nx.e.n)}</div><div class="s">${esc(nx.e.d)}</div>`, false);
+}
+function countdown(sec, html, autoGo){
+  overlay(`${html}<div class="big" id="gcd">${sec}″</div><button type="button" data-go="1">${autoGo ? 'Seguir ya' : 'Listo, seguir'}</button>`);
+  let left = sec;
+  gTimer = setInterval(() => {
+    left--; const el = document.getElementById('gcd'); if (el) el.textContent = Math.max(0, left) + '″';
+    if (left <= 0) { clearInterval(gTimer);
+      if (autoGo || G.autoRest) { gov.classList.remove('on'); playStep(); }
+      else { const b = gov.querySelector('button'); if (b) { b.textContent = '¡Vamos! Seguir'; b.classList.add('ready'); } if (el) el.textContent = '0″'; } }
+  }, 1000);
+}
+function endBlock(){
+  gpb.style.width = '100%';
+  const nb = cur.blocks[G.bi + 1];
+  overlay(`<div class="k">¡Bloque terminado!</div><div class="t">${esc(G.b.name)} ✓</div>
+    ${nb ? `<div class="s">Sigue: ${esc(nb.id)} · ${esc(nb.name)} (${esc(nb.meta)})</div><button type="button" data-next="1">Seguir con ${esc(nb.name.toLowerCase())}</button>`
+         : '<div class="s">Terminaste la sesión. Al cerrar, registra el RPE y un comentario para el coach.</div><button type="button" data-close="1">Terminar</button>'}`);
+  renderSteps();
+}
+function renderSteps(){
+  if (!G) return;
+  const st = G.steps[G.i] || G.steps[G.steps.length - 1];
+  gsteps.innerHTML = `<b>${esc(G.b.id)} · ${esc(G.b.name)}</b>
+    ${G.R > 1 ? '<div class="rd">' + Array.from({length: G.R}, (_, k) => `<span class="${k + 1 < st.r ? 'ok' : k + 1 === st.r ? 'on' : ''}">Ronda ${k + 1}</span>`).join('') + '</div>' : ''}
+    <ol>${G.b.ex.map((e, k) => { const id = e.l + '-' + st.r, ok = done.has(id), on = k === st.k && !ok;
+      return `<li class="${ok ? 'ok' : on ? 'on' : ''}"><i>${ok ? '✓' : esc(e.l)}</i><span>${esc(e.n)}<small>${esc(e.d)}</small></span></li>`; }).join('')}</ol>
+    ${G.R > 1 ? `<label><input type="checkbox" id="gauto" ${G.autoRest ? 'checked' : ''}> Seguir solo al terminar la pausa</label>` : ''}
+    <p class="s" style="margin:0;color:var(--dim);font-size:14px">${G.R > 1 ? 'Pausa ' + G.p.ex + '″ entre ejercicios · ' + G.p.rd + '″ entre rondas.' : 'Avanza solo de un ejercicio al siguiente.'}</p>`;
+  const ga = document.getElementById('gauto'); if (ga) ga.onchange = () => { G.autoRest = ga.checked; };
+}
+gplay.addEventListener('click', () => { if (gov.classList.contains('on')) return; setPlay(!aPlay); aLast = performance.now(); });
+document.getElementById('gnext').addEventListener('click', () => { if (!G) return; if (gov.classList.contains('on')) { const b = gov.querySelector('button'); if (b) b.click(); return; } aT = 1e6; endStep(); });
+document.getElementById('gprev').addEventListener('click', () => { if (!G) return; G.i = Math.max(0, G.i - 1); gov.classList.remove('on'); clearInterval(gTimer); playStep(); });
 
 document.getElementById('lib').innerHTML = D.lib.map(e => `<tr><td data-l="Id">${esc(e.id)}</td><td data-l="Ejercicio">${esc(e.n)}${e.en ? `<small>${esc(e.en)}</small>` : ''}</td><td data-l="Categoría">${esc(e.c.join(', '))}</td><td data-l="Músculo">${esc(e.m || '—')}</td><td data-l="Material">${esc(e.eq)}</td></tr>`).join('');
 }
