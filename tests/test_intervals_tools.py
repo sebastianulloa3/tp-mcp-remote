@@ -237,3 +237,22 @@ def test_guardar_bloque_como_plan_sin_duplicar():
     assert a["tipo"] == "PLAN" and a["creadas"] == 21 and a["verificacion"]["sesiones_en_intervals"] == 21
     assert sorted({w["day"] for w in lib.folders[0]["children"]}) == list(range(21))
     assert b["creadas"] == 0 and len(lib.folders) == 1 and len(lib.folders[0]["children"]) == 21
+
+
+def test_wolfie_0_finisher_20_semanas_80_20():
+    key = "wolfie-0-finisher-5150-20s"
+    ev = wb.build_events(key, "2027-01-04", ATH)
+    assert len(wb.BLOCKS[key]["semanas"]) == 20
+    semanas = wb.block_checks(key)["semanas"]
+    assert len(semanas) == 20 and all(w["objetivo_km"] is None for w in semanas)
+    # Sin calidad antes de la semana 9.
+    assert all(w["min_moderado_alto"] == 0 for w in semanas[:8])
+    # Ningún paso con duración o distancia nula o negativa.
+    import re
+    for e in ev:
+        for val, _ in re.findall(r"^- (-?\d+)(m|mtr)\b", e["description"], re.M):
+            assert int(val) > 0, e["name"]
+    # Los lunes son descanso y la carrera cae el domingo de la semana 20.
+    assert not any(date.fromisoformat(e["start_date_local"][:10]).weekday() == 0 for e in ev)
+    assert {e["name"] for e in ev if e["start_date_local"].startswith("2027-05-23")} == {
+        "Carrera · 1/3 Nado 1,5 km", "Carrera · 2/3 Bici 40 km", "Carrera · 3/3 Trote 10 km"}
