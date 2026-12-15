@@ -381,7 +381,312 @@ BLOCK_WOLFIE_0_FINISHER_5150 = {
               "Se usa con el cuaderno De 0 a Finisher de Wolfie."),
 }
 
-BLOCKS = {b["key"]: b for b in (BLOCK_MEDIA_MARATON_3S, BLOCK_READAPTACION_21D, BLOCK_WOLFIE_0_FINISHER_5150)}
+# ---------------------------------------------------------------------------
+# Wolfie · IRONMAN 70.3 · 28 semanas (pensado para el 70.3 de Cartagena).
+# Plan genérico 80/20 para quien ya terminó un sprint u olímpico, o entrena
+# 4-6 h por semana en los tres deportes. 3:1 carga/descarga, calidad desde la
+# semana 9, pruebas en las semanas 1, 12 y 24, olímpico de ensayo en la 16.
+# Las sesiones siguen las carpetas WP · Base 70.3 · Sesiones clave v1,
+# WP · Bricks y transiciones v1 y WP · Fuerza en casa y movilidad v1.
+# ---------------------------------------------------------------------------
+_H_FASES = (["Base 1"] * 3 + ["Descarga"] + ["Base 2"] * 3 + ["Descarga"]
+            + ["Construcción 1"] * 3 + ["Descarga + pruebas"] + ["Construcción 2"] * 3
+            + ["Descarga + olímpico de ensayo"] + ["Específica 1"] * 3 + ["Descarga"]
+            + ["Específica 2"] * 3 + ["Descarga + pruebas"] + ["Pico"] * 2 + ["Afinamiento"]
+            + ["Semana de carrera"])
+_H_REGLA = ("Suave es suave: puedes hablar en frases completas. Dolor que cambia tu forma de moverte = "
+            "paras y le cuentas al coach. SOLO X HOY.")
+
+
+def _hdesc(sem: int, texto: str) -> str:
+    return f"Semana {sem} de 28 · {_H_FASES[sem - 1]}\n{texto} {_H_REGLA}"
+
+
+def _h_swim_tec(sem: int, total: int) -> dict:
+    main = total - 300 - 400 - 200
+    reps = max(main // 200, 1)
+    cool = 200 + (main - reps * 200)
+    return _swim(f"Nado técnica {total} m",
+                 _hdesc(sem, "Técnica y respiración bilateral. Los ejercicios de técnica los eliges tú: "
+                             "una brazada, puños cerrados o tocar hombro."),
+                 f"- 300mtr Suave\n\n8x\n- 50mtr Técnica\n- 15s intensity=rest\n\n"
+                 f"{reps}x\n- 200mtr RPE 3-4/10\n- 20s intensity=rest\n\n- {cool}mtr Suave")
+
+
+def _h_swim_aer(sem: int, total: int) -> dict:
+    main = total - 400 - 200 - 200
+    reps = max(main // 400, 1)
+    cool = 200 + (main - reps * 400)
+    return _swim(f"Nado aeróbico {total} m",
+                 _hdesc(sem, "Nado continuo y cómodo, mirando al frente cada 6 a 8 brazadas como en el mar."),
+                 f"- 400mtr Suave\n\n4x\n- 50mtr Técnica\n- 15s intensity=rest\n\n"
+                 f"{reps}x\n- 400mtr RPE 4/10\n- 20s intensity=rest\n\n- {cool}mtr Suave")
+
+
+def _h_swim_umbral(sem: int, reps: int, dist: int) -> dict:
+    return _swim(f"Nado umbral {reps}×{dist} m",
+                 _hdesc(sem, "Umbral controlado: fuerte pero sostenible (RPE 6/10, o CSS más 2 a 4 s por 100 m si "
+                             "ya la conoces). Todas las repeticiones al mismo ritmo."),
+                 f"- 300mtr Suave\n\n6x\n- 50mtr Técnica\n- 15s intensity=rest\n\n"
+                 f"{reps}x\n- {dist}mtr RPE 6/10\n- 25s intensity=rest\n\n- 200mtr Suave")
+
+
+def _h_swim_prueba(sem: int) -> dict:
+    return _swim("Prueba de nado 400/200 m",
+                 _hdesc(sem, "Prueba para sacar tu CSS: 400 m al mejor esfuerzo parejo, descanso, y 200 m igual. "
+                             "Anota los dos tiempos."),
+                 "- 300mtr Suave\n\n4x\n- 50mtr Técnica\n- 15s intensity=rest\n\n"
+                 "- 400mtr RPE 8/10 prueba\n- 3m intensity=rest\n- 200mtr RPE 8/10 prueba\n\n- 200mtr Suave")
+
+
+def _h_swim_abiertas(sem: int, minutos: int, continuo: bool = False) -> dict:
+    if continuo:
+        return _swim(f"Aguas abiertas {minutos}' continuo",
+                     _hdesc(sem, "Ensayo de los 1,9 km: neopreno si es legal, nunca nades solo. Salida controlada, "
+                                 "busca pies y mira al frente cada 6 a 8 brazadas."),
+                     f"- 10m Suave\n- {minutos - 15}m RPE 5/10 ritmo de carrera\n- 5m Suave")
+    reps = (minutos - 20) // 5
+    return _swim(f"Aguas abiertas {minutos}'",
+                 _hdesc(sem, "Aguas abiertas: neopreno si lo tienes y nunca nades solo. Practica orientarte, "
+                             "nadar en grupo y rodear boyas."),
+                 f"- 10m Suave\n\n{reps}x\n- 4m RPE 4/10 mirando al frente\n- 1m intensity=rest\n\n- 10m Suave")
+
+
+def _h_ride(sem: int, minutos: int, nombre: str = "Bici fondo Z2") -> dict:
+    return _ride(f"{nombre} {minutos}'",
+                 _hdesc(sem, "Fondo aeróbico: cadencia 80-90, ensaya posición y come y toma a horario "
+                             "(cada 20' algo, cada 15' un sorbo) desde el minuto 30."),
+                 f"- 15m Z1 HR\n- {minutos - 20}m Z2 HR\n- 5m Z1 HR")
+
+
+def _h_ride_cadencia(sem: int, minutos: int) -> dict:
+    resto = minutos - 10 - 30 - 5
+    return _ride(f"Rodillo cadencia {minutos}'",
+                 _hdesc(sem, "Rodillo o ruta plana. Bloques con piernas rápidas (95 rpm o más) sin subir el pulso."),
+                 f"- 10m Z1 HR\n\n5x\n- 4m Z2 HR cadencia alta\n- 2m Z1 HR\n\n- {resto}m Z2 HR\n- 5m Z1 HR")
+
+
+def _h_ride_calidad(sem: int, reps: int, on: int, minutos: int, rec: int = 5) -> dict:
+    resto = minutos - 15 - reps * (on + rec) - 10
+    fondo = f"- {resto}m Z2 HR\n" if resto >= 5 else ""
+    return _ride(f"Bici ritmo 70.3 {reps}×{on}' Z3",
+                 _hdesc(sem, "Ritmo 70.3: Z3 fuerte pero sostenible, en posición de carrera. Nunca a tope."),
+                 f"- 15m Z2 HR\n\n{reps}x\n- {on}m Z3 HR\n- {rec}m Z1 HR\n\n{fondo}- 10m Z1 HR")
+
+
+def _h_ride_largo_ritmo(sem: int, minutos: int, reps: int, on: int) -> dict:
+    resto = minutos - 20 - reps * (on + 10) - 10
+    return _ride(f"Bici larga con ritmo 70.3 {minutos}'",
+                 _hdesc(sem, "Fondo largo con bloques a ritmo de carrera. Ensaya la nutrición del día de la "
+                             "carrera: 60-90 g de carbohidrato por hora y sales si sudas mucho."),
+                 f"- 20m Z2 HR\n\n{reps}x\n- {on}m Z3 HR\n- 10m Z2 HR\n\n- {resto}m Z2 HR\n- 10m Z1 HR")
+
+
+def _h_ride_prueba(sem: int) -> dict:
+    return _ride("Prueba de bici 20'",
+                 _hdesc(sem, "Prueba: 20' al mejor esfuerzo parejo (RPE 8/10), en rodillo o ruta plana sin "
+                             "semáforos. Anota potencia o distancia y pulso promedio para ajustar zonas."),
+                 "- 15m Z2 HR\n- 20m RPE 8/10 prueba\n- 10m Z1 HR")
+
+
+def _h_run(sem: int, minutos: int, nombre: str = "Carrera Z2") -> dict:
+    return _run(f"{nombre} {minutos}'",
+                _hdesc(sem, "Rodaje fácil por pulso. Si la FC sube, baja el ritmo o camina unos segundos."),
+                f"- 10m Z1 HR\n- {minutos - 15}m Z2 HR\n- 5m Z1 HR")
+
+
+def _h_run_rectas(sem: int, minutos: int) -> dict:
+    resto = minutos - 10 - 6 - 5
+    return _run(f"Carrera Z2 con rectas {minutos}'",
+                _hdesc(sem, "Rodaje fácil y al final rectas de 15\" sueltas, no sprints. Técnica: pasos cortos y "
+                            "rápidos."),
+                f"- 10m Z1 HR\n- {resto}m Z2 HR\n\n6x\n- 15s RPE 7/10 recta\n- 45s Z1 HR\n\n- 5m Z1 HR")
+
+
+def _h_run_fondo(sem: int, minutos: int) -> dict:
+    return _run(f"Fondo carrera {minutos}'",
+                _hdesc(sem, "Fondo aeróbico por pulso. Lleva hidratación si pasa de 75' y ensaya tu gel."),
+                f"- 10m Z1 HR\n- {minutos - 15}m Z2 HR\n- 5m Z1 HR")
+
+
+def _h_run_umbral(sem: int, reps: int, on: int, off: int = 2) -> dict:
+    return _run(f"Carrera umbral {reps}×{on}' Z3",
+                _hdesc(sem, "Umbral controlado (RPE 6-7/10): ritmo estable, la última igual que la primera. "
+                            "Recupera trotando suave."),
+                f"- 10m Z1 HR\n\n4x\n- 15s RPE 7/10 aceleración\n- 45s Z1 HR\n\n"
+                f"{reps}x\n- {on}m Z3 HR\n- {off}m Z1 HR\n\n- 8m Z1 HR")
+
+
+def _h_run_prueba(sem: int) -> dict:
+    return _run("Prueba de carrera 20'",
+                _hdesc(sem, "Prueba: 20' al mejor esfuerzo parejo (RPE 8/10) en plano. Anota distancia y pulso "
+                            "promedio para ajustar zonas."),
+                "- 15m Z1 HR\n- 20m RPE 8/10 prueba\n- 5m Z1 HR")
+
+
+def _h_trote_post(sem: int, minutos: int) -> dict:
+    return _run(f"Trote después de bici {minutos}'",
+                _hdesc(sem, "Sales de la bici del día: T2 rápida y trote suave. Piernas prestadas los primeros "
+                            "minutos, es normal."),
+                f"- {minutos}m Z2 HR")
+
+
+def _h_brick(n: str, etiqueta: str, sem: int, bici: int, trote: int, z3_bici: int = 0, z3_trote: int = 0) -> list[dict]:
+    if z3_bici:
+        pasos_bici = f"- 15m Z1 HR\n- {bici - 15 - z3_bici - 10}m Z2 HR\n- {z3_bici}m Z3 HR\n- 10m Z2 HR"
+    else:
+        pasos_bici = f"- 15m Z1 HR\n- {bici - 20}m Z2 HR\n- 5m Z1 HR"
+    pasos_trote = (f"- 5m Z2 HR\n- {z3_trote}m Z3 HR\n- {trote - 5 - z3_trote}m Z2 HR" if z3_trote
+                   else f"- {trote}m Z2 HR")
+    ride = _ride(f"Brick {n} · {etiqueta} · 1/2 Bici {bici}'",
+                 _hdesc(sem, f"Brick: prepara tenis y agua. Al terminar, T2 rápida y sal a trotar {trote}'. "
+                             "Come y toma como el día de la carrera."),
+                 pasos_bici)
+    run = _run(f"Brick {n} · {etiqueta} · 2/2 Carrera {trote}'",
+               _hdesc(sem, "Empieza después de la bici. Anota el tiempo de cambio. Pasos cortos hasta que las "
+                           "piernas vuelvan."),
+               pasos_trote)
+    return [ride, run]
+
+
+def _h_olimpico_ensayo(sem: int) -> list[dict]:
+    nota = ("Olímpico de ensayo (1,5 km / 40 km / 10 km) con transiciones reales. Si tienes un olímpico o sprint "
+            "inscrito este fin de semana, haz la carrera en lugar de esta simulación. Ensaya ritmo 70.3, no ritmo "
+            "olímpico.")
+    return [_swim("Olímpico de ensayo · 1/3 Nado 1,5 km", _hdesc(sem, nota), "- 200mtr Suave\n- 1500mtr RPE 6/10"),
+            _ride("Olímpico de ensayo · 2/3 Bici 75'", _hdesc(sem, nota), "- 10m Z2 HR\n- 60m Z3 HR\n- 5m Z2 HR"),
+            _run("Olímpico de ensayo · 3/3 Carrera 50'", _hdesc(sem, nota), "- 10m Z2 HR\n- 35m Z3 HR\n- 5m Z1 HR")]
+
+
+def _h_fuerza(sem: int) -> dict:
+    fase = _H_FASES[sem - 1]
+    if fase.startswith("Descarga") or fase in ("Afinamiento", "Pico"):
+        txt = "Solo movilidad: Tobillo, cadera y columna, y Hombro y tórax (WP · Fuerza en casa y movilidad v1)."
+    elif sem % 2:
+        txt = "Fuerza A · Empuje, pierna y core (WP · Fuerza en casa y movilidad v1). Deja 2-3 repeticiones en reserva."
+    else:
+        txt = "Fuerza B · Tirón, posterior y core (WP · Fuerza en casa y movilidad v1). Deja 2-3 repeticiones en reserva."
+    return {"type": "WeightTraining", "name": "Fuerza y movilidad", "description": _hdesc(sem, txt),
+            "structured": False}
+
+
+def _h_carrera() -> list[dict]:
+    nota = ("DÍA DE CARRERA · IRONMAN 70.3: 1,9 km / 90 km / 21,1 km. Nado: sal controlado y busca pies. Bici: los "
+            "primeros 20' más suave de lo que quieres, después ritmo 70.3; come y toma a horario desde el minuto 15. "
+            "Media maratón: los primeros 5 km frenado, en Cartagena el calor manda; hidrátate en cada puesto. "
+            "Nada nuevo hoy. Ejecuta lo que entrenaste.")
+    return [{"type": "Swim", "name": "Carrera · 1/3 Nado 1,9 km", "description": _hdesc(28, nota), "structured": False},
+            {"type": "Ride", "name": "Carrera · 2/3 Bici 90 km", "description": _hdesc(28, nota), "structured": False},
+            {"type": "Run", "name": "Carrera · 3/3 Media maratón 21,1 km", "description": _hdesc(28, nota),
+             "structured": False}]
+
+
+def _h_semana(sem: int, mar, mie, jue, vie, sab, dom, fuerza: bool = True) -> dict[int, list[dict]]:
+    def lst(x):
+        return x if isinstance(x, list) else [x]
+    week = {1: lst(mar) + ([_h_fuerza(sem)] if fuerza else []), 2: lst(mie), 3: lst(jue), 4: lst(vie),
+            5: lst(sab)}
+    if dom is not None:
+        week[6] = lst(dom)
+    return week
+
+
+def _h_semanas() -> list[dict[int, list[dict]]]:
+    S = []
+    a = S.append
+    # Base 1 (semana 1 con pruebas de partida)
+    a(_h_semana(1, _h_swim_tec(1, 1500), _h_ride_cadencia(1, 60), _h_run(1, 40),
+                _h_swim_prueba(1), _h_ride_prueba(1), _h_run_prueba(1)))
+    a(_h_semana(2, _h_swim_tec(2, 1800), _h_ride(2, 60, "Bici Z2"), _h_run(2, 40),
+                _h_swim_aer(2, 2000), _h_ride(2, 90), _h_run_fondo(2, 50)))
+    a(_h_semana(3, _h_swim_tec(3, 2000), _h_ride_cadencia(3, 65), _h_run(3, 45),
+                _h_swim_aer(3, 2200), _h_ride(3, 105), _h_run_fondo(3, 55)))
+    a(_h_semana(4, _h_swim_tec(4, 1500), _h_ride(4, 45, "Bici Z2"), _h_run(4, 30),
+                _h_swim_aer(4, 1600), _h_ride(4, 75), _h_run_fondo(4, 40)))
+    # Base 2
+    a(_h_semana(5, _h_swim_tec(5, 2000), _h_ride_cadencia(5, 70), _h_run_rectas(5, 45),
+                _h_swim_aer(5, 2400), _h_ride(5, 120), _h_run_fondo(5, 60)))
+    a(_h_semana(6, _h_swim_tec(6, 2200), _h_ride(6, 70, "Bici Z2"), _h_run(6, 50),
+                _h_swim_aer(6, 2400), _h_brick("01", "Adaptación", 6, 105, 15), _h_run_fondo(6, 65)))
+    a(_h_semana(7, _h_swim_tec(7, 2400), _h_ride_cadencia(7, 75), _h_run_rectas(7, 50),
+                _h_swim_aer(7, 2600), _h_ride(7, 135), _h_run_fondo(7, 70)))
+    a(_h_semana(8, _h_swim_tec(8, 1600), _h_ride(8, 50, "Bici Z2"), _h_run(8, 35),
+                _h_swim_aer(8, 1800), _h_ride(8, 90), _h_run_fondo(8, 45)))
+    # Construcción 1
+    a(_h_semana(9, _h_swim_umbral(9, 5, 300), [_h_ride_calidad(9, 3, 10, 75), _h_trote_post(9, 15)],
+                _h_run_umbral(9, 2, 8), _h_swim_aer(9, 2600), _h_ride(9, 150), _h_run_fondo(9, 75)))
+    a(_h_semana(10, _h_swim_umbral(10, 6, 300), [_h_ride_calidad(10, 3, 12, 80), _h_trote_post(10, 15)],
+                _h_run(10, 50), _h_swim_aer(10, 2800), _h_brick("02", "Resistencia", 10, 150, 25),
+                _h_run_fondo(10, 70)))
+    a(_h_semana(11, _h_swim_umbral(11, 4, 500), [_h_ride_calidad(11, 3, 15, 85), _h_trote_post(11, 20)],
+                _h_run_umbral(11, 3, 8), _h_swim_aer(11, 3000), _h_ride(11, 165), _h_run_fondo(11, 80)))
+    a(_h_semana(12, _h_swim_tec(12, 1600), _h_ride(12, 50, "Bici Z2"), _h_run(12, 35),
+                _h_swim_prueba(12), _h_ride_prueba(12), _h_run_prueba(12)))
+    # Construcción 2
+    a(_h_semana(13, _h_swim_umbral(13, 5, 400), [_h_ride_calidad(13, 2, 20, 90), _h_trote_post(13, 20)],
+                _h_run_umbral(13, 3, 10), _h_swim_abiertas(13, 45), _h_ride(13, 180), _h_run_fondo(13, 85)))
+    a(_h_semana(14, _h_swim_umbral(14, 6, 400), [_h_ride_cadencia(14, 75), _h_trote_post(14, 20)],
+                _h_run_umbral(14, 3, 10), _h_swim_aer(14, 3000),
+                _h_brick("03", "Específico 70.3", 14, 180, 30, z3_bici=30), _h_run_fondo(14, 75)))
+    a(_h_semana(15, _h_swim_umbral(15, 4, 600), [_h_ride_calidad(15, 3, 15, 90), _h_trote_post(15, 20)],
+                _h_run(15, 55), _h_swim_aer(15, 3200), _h_ride(15, 195), _h_run_fondo(15, 90)))
+    a(_h_semana(16, _h_swim_tec(16, 1600), _h_ride(16, 50, "Bici Z2"), _h_run(16, 35),
+                _h_swim_aer(16, 1500), _h_brick("activación", "Previa", 16, 30, 10), _h_olimpico_ensayo(16)))
+    # Específica 1
+    a(_h_semana(17, _h_swim_umbral(17, 4, 300), [_h_ride_calidad(17, 2, 20, 90), _h_trote_post(17, 20)],
+                _h_run_umbral(17, 2, 10), _h_swim_abiertas(17, 50), _h_ride_largo_ritmo(17, 210, 2, 20),
+                _h_run_fondo(17, 90)))
+    a(_h_semana(18, _h_swim_umbral(18, 3, 800), [_h_ride_cadencia(18, 80), _h_trote_post(18, 25)],
+                _h_run(18, 60), _h_swim_aer(18, 3400),
+                _h_brick("04", "Específico 70.3", 18, 210, 40, z3_bici=40, z3_trote=15), _h_run_fondo(18, 75)))
+    a(_h_semana(19, _h_swim_umbral(19, 4, 300), [_h_ride_calidad(19, 2, 20, 95), _h_trote_post(19, 20)],
+                _h_run_umbral(19, 2, 12, 3), _h_swim_abiertas(19, 60), _h_ride_largo_ritmo(19, 225, 2, 20),
+                _h_run_fondo(19, 100)))
+    a(_h_semana(20, _h_swim_tec(20, 1800), _h_ride(20, 60, "Bici Z2"), _h_run(20, 40),
+                _h_swim_aer(20, 2000), _h_ride(20, 120), _h_run_fondo(20, 50)))
+    # Específica 2
+    a(_h_semana(21, _h_swim_umbral(21, 4, 600), [_h_ride_cadencia(21, 80), _h_trote_post(21, 25)],
+                _h_run_umbral(21, 3, 12), _h_swim_abiertas(21, 60),
+                _h_brick("05", "Específico 70.3", 21, 240, 45, z3_bici=40, z3_trote=15), _h_run_fondo(21, 80)))
+    a(_h_semana(22, _h_swim_umbral(22, 3, 800), [_h_ride_cadencia(22, 80), _h_trote_post(22, 25)],
+                _h_run(22, 60), _h_swim_aer(22, 3600), _h_ride_largo_ritmo(22, 240, 3, 25),
+                _h_run_fondo(22, 105)))
+    a(_h_semana(23, _h_swim_umbral(23, 4, 300), [_h_ride_cadencia(23, 80), _h_trote_post(23, 20)],
+                _h_run(23, 55), _h_swim_abiertas(23, 45, continuo=True),
+                _h_brick("06", "Simulación 70.3", 23, 180, 60, z3_bici=90, z3_trote=30), _h_run_fondo(23, 70)))
+    a(_h_semana(24, _h_swim_tec(24, 1800), _h_ride(24, 60, "Bici Z2"), _h_run(24, 40),
+                _h_swim_prueba(24), _h_ride_prueba(24), _h_run_prueba(24)))
+    # Pico
+    a(_h_semana(25, _h_swim_umbral(25, 4, 300), [_h_ride_calidad(25, 2, 15, 80), _h_trote_post(25, 20)],
+                _h_run_umbral(25, 3, 10), _h_swim_abiertas(25, 60),
+                _h_brick("07", "Específico 70.3", 25, 240, 45, z3_bici=40, z3_trote=15), _h_run_fondo(25, 90)))
+    a(_h_semana(26, _h_swim_umbral(26, 4, 500), [_h_ride_cadencia(26, 75), _h_trote_post(26, 20)],
+                _h_run(26, 55), _h_swim_abiertas(26, 45, continuo=True), _h_ride_largo_ritmo(26, 210, 2, 30),
+                _h_run_fondo(26, 85)))
+    # Afinamiento y carrera
+    a(_h_semana(27, _h_swim_umbral(27, 3, 300), _h_ride_calidad(27, 2, 15, 75), _h_run_umbral(27, 2, 10),
+                _h_swim_aer(27, 2400), _h_brick("08", "Afinamiento", 27, 120, 25, z3_bici=20, z3_trote=10),
+                _h_run(27, 60)))
+    a(_h_semana(28, _h_swim_umbral(28, 4, 200), _h_ride_calidad(28, 3, 5, 50, rec=3), _h_run_umbral(28, 3, 3),
+                _h_swim_tec(28, 1200), _h_brick("activación", "Previa", 28, 30, 10), _h_carrera(), fuerza=False))
+    return S
+
+
+BLOCK_WOLFIE_703_28S = {
+    "key": "wolfie-703-28s",
+    "titulo": "Wolfie · IRONMAN 70.3 · 28 semanas (Cartagena)",
+    "deporte_principal": "Triathlon",
+    "objetivo_km_semana": None,
+    "semanas": _h_semanas(),
+    "notas": ("Plan genérico 80/20 a un 70.3 para quien ya terminó un sprint u olímpico o entrena 4-6 h por semana; "
+              "por pulso, sensación y CSS. Lunes descanso; el sábado largo y el domingo fondo no se juntan con "
+              "calidad. Termina el domingo de la semana 28: se pone en el calendario contando hacia atrás desde la "
+              "fecha de la carrera."),
+}
+
+
+BLOCKS = {b["key"]: b for b in (BLOCK_MEDIA_MARATON_3S, BLOCK_READAPTACION_21D, BLOCK_WOLFIE_0_FINISHER_5150,
+                                             BLOCK_WOLFIE_703_28S)}
 
 
 # ---------------------------------------------------------------------------

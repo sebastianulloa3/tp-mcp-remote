@@ -256,3 +256,21 @@ def test_wolfie_0_finisher_20_semanas_80_20():
     assert not any(date.fromisoformat(e["start_date_local"][:10]).weekday() == 0 for e in ev)
     assert {e["name"] for e in ev if e["start_date_local"].startswith("2027-05-23")} == {
         "Carrera · 1/3 Nado 1,5 km", "Carrera · 2/3 Bici 40 km", "Carrera · 3/3 Trote 10 km"}
+
+
+def test_wolfie_703_28_semanas_80_20():
+    key = "wolfie-703-28s"
+    ev = wb.build_events(key, "2027-05-17", ATH)
+    assert len(wb.BLOCKS[key]["semanas"]) == 28
+    semanas = wb.block_checks(key)["semanas"]
+    assert len(semanas) == 28
+    # Sin calidad en Z3 antes de la semana 9 (las pruebas van por RPE).
+    assert all(w["min_moderado_alto"] == 0 for w in semanas[:8])
+    import re
+    for e in ev:
+        for val, _ in re.findall(r"^- (-?\d+)(m|mtr|s)\b", e["description"], re.M):
+            assert int(val) > 0, e["name"]
+    # Lunes descanso y la carrera cae el domingo de la semana 28.
+    assert not any(date.fromisoformat(e["start_date_local"][:10]).weekday() == 0 for e in ev)
+    assert {e["name"] for e in ev if e["start_date_local"].startswith("2027-11-28")} == {
+        "Carrera · 1/3 Nado 1,9 km", "Carrera · 2/3 Bici 90 km", "Carrera · 3/3 Media maratón 21,1 km"}
