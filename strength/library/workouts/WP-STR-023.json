@@ -16,7 +16,7 @@
     "foam roller",
     "colchoneta"
   ],
-  "coach_notes": "Rutina de glúteo medio de medicina del deporte, mínimo 4 semanas. Bandas verde o amarilla (las de menor resistencia) al inicio. Descanso: 60″ entre series y 1′ entre ejercicios. Si algo duele, baja el rango o deja ese ejercicio ese día y avísale a tu coach. Las tablas de estabilidad de cuerpo completo y de fuerza de core de la rutina vienen en videos y no están en esta sesión.",
+  "coach_notes": "Rutina de glúteo medio de medicina del deporte, mínimo 4 semanas. Bandas verde o amarilla (las de menor resistencia) al inicio. Descanso: 60″ entre series y 1′ entre ejercicios. Si algo duele, baja el rango o deja ese ejercicio ese día y avísale a tu coach. Progresa solo si la molestia queda por debajo de 3/10. Las tablas de estabilidad de cuerpo completo y de fuerza de core de la rutina vienen en videos y no están en esta sesión.",
   "blocks": [
     {
       "id": "A",
@@ -85,15 +85,9 @@
           "sets": 4,
           "reps_per_side": 15,
           "rest_seconds": 20
-        },
-        {
-          "label": "B4",
-          "exercise_id": "WP-MOB-004",
-          "sets": 4,
-          "reps": 15,
-          "rest_seconds": 20
         }
-      ]
+      ],
+      "coach_notes": "Rango cómodo, sin forzar la rotación hacia adentro."
     },
     {
       "id": "C",
@@ -116,7 +110,7 @@
           "sets": 2,
           "duration_seconds": 20,
           "laterality": "unilateral",
-          "notes": "2 por lado"
+          "notes": "2 por lado; boca arriba y suave, sin molestia en la ingle"
         }
       ]
     }

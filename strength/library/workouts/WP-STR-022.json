@@ -18,16 +18,16 @@
     "mini banda",
     "banda elástica larga"
   ],
-  "coach_notes": "Rutina de glúteo medio de medicina del deporte, mínimo 4 semanas. Bandas verde o amarilla (las de menor resistencia) al inicio. Descanso: 60″ entre series y 1′ entre ejercicios. Si algo duele, baja el rango o deja ese ejercicio ese día y avísale a tu coach.",
+  "coach_notes": "Rutina de glúteo medio de medicina del deporte, mínimo 4 semanas. Bandas verde o amarilla (las de menor resistencia) al inicio. Descanso: 60″ entre series y 1′ entre ejercicios. Si algo duele, baja el rango o deja ese ejercicio ese día y avísale a tu coach. Progresa solo si la molestia queda por debajo de 3/10.",
   "blocks": [
     {
       "id": "A",
       "order": 1,
       "type": "warmup",
       "name": "Movilidad de cadera (calentamiento)",
-      "duration_seconds": 300,
+      "duration_seconds": 240,
       "status": "completo",
-      "coach_notes": "60″ por ejercicio antes de cada día de pierna.",
+      "coach_notes": "60″ por ejercicio antes de cada día de pierna. Rango cómodo: sin cruzar la pierna por delante del cuerpo ni forzar la rotación hacia adentro.",
       "exercises": [
         {
           "label": "A1",
@@ -44,12 +44,6 @@
         {
           "label": "A3",
           "exercise_id": "WP-MOB-011",
-          "sets": 1,
-          "duration_seconds": 60
-        },
-        {
-          "label": "A4",
-          "exercise_id": "WP-MOB-004",
           "sets": 1,
           "duration_seconds": 60
         }
@@ -102,7 +96,7 @@
           "sets": 3,
           "reps_per_side": 8,
           "rest_seconds": 60,
-          "notes": "cadencia 1:3"
+          "notes": "cuarto de sentadilla con apoyo, rodilla alineada con el pie y sin que se vaya hacia adentro; cadencia 1:3"
         }
       ]
     },
@@ -159,7 +153,7 @@
           "sets": 2,
           "duration_seconds": 20,
           "laterality": "unilateral",
-          "notes": "2 por lado"
+          "notes": "2 por lado; boca arriba y suave, sin molestia en la ingle"
         }
       ]
     }
