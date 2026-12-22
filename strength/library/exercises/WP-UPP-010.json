@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-UPP-010",
+  "name_original": "Extensión de tríceps con banda",
+  "name_es": "Extensión de tríceps con banda",
+  "name_en": "Banded triceps extension",
+  "aliases": [],
+  "categories": [
+    "04"
+  ],
+  "tags": [
+    "gluteo-medio-2026-12"
+  ],
+  "primary_muscle": "triceps",
+  "secondary_muscles": [],
+  "movement_pattern": null,
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [
+    "banda elástica larga",
+    "poste o árbol para anclar"
+  ],
+  "default_mode": "reps",
+  "instructions": [
+    "Banda anclada arriba, codos pegados al cuerpo.",
+    "Estira los codos hacia abajo y regresa lento."
+  ],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Rutina de movilidad y glúteo medio de medicina del deporte (PDF compartido por el CEO, 2026-12-22)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "instructions",
+      "default_mode"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

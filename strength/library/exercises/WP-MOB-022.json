@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-MOB-022",
+  "name_original": "Movilidad de tobillo con banda (4 direcciones)",
+  "name_es": "Movilidad de tobillo con banda (4 direcciones)",
+  "name_en": "Banded ankle mobility, 4 ways",
+  "aliases": [],
+  "categories": [
+    "00",
+    "08",
+    "11"
+  ],
+  "tags": [
+    "gluteo-medio-2026-12"
+  ],
+  "primary_muscle": "tibial / sóleo / peroneos",
+  "secondary_muscles": [],
+  "movement_pattern": "movilidad",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [
+    "banda elástica larga"
+  ],
+  "default_mode": "reps_per_side",
+  "instructions": [
+    "Sentado, banda en el antepié.",
+    "Mueve el tobillo hacia arriba, hacia abajo, hacia afuera y hacia adentro contra la banda."
+  ],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Rutina de movilidad y glúteo medio de medicina del deporte (PDF compartido por el CEO, 2026-12-22)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "instructions",
+      "default_mode"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

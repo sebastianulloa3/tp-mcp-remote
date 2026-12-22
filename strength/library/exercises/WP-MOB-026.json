@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-MOB-026",
+  "name_original": "Estiramiento de bíceps en pared",
+  "name_es": "Estiramiento de bíceps en pared",
+  "name_en": "Wall biceps stretch",
+  "aliases": [],
+  "categories": [
+    "12"
+  ],
+  "tags": [
+    "gluteo-medio-2026-12"
+  ],
+  "primary_muscle": "biceps",
+  "secondary_muscles": [],
+  "movement_pattern": "estiramiento",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [
+    "pared"
+  ],
+  "default_mode": "time",
+  "instructions": [
+    "Brazo estirado hacia atrás con la mano apoyada en la pared.",
+    "Gira un poco el tronco hacia el otro lado."
+  ],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Rutina de movilidad y glúteo medio de medicina del deporte (PDF compartido por el CEO, 2026-12-22)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "instructions",
+      "default_mode"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

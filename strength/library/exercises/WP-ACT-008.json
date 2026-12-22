@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-ACT-008",
+  "name_original": "Abducción de cadera de lado con sostén",
+  "name_es": "Abducción de cadera de lado con sostén",
+  "name_en": "Side-lying hip abduction with hold",
+  "aliases": [],
+  "categories": [
+    "01",
+    "08"
+  ],
+  "tags": [
+    "gluteo-medio-2026-12"
+  ],
+  "primary_muscle": "gluteo medio",
+  "secondary_muscles": [],
+  "movement_pattern": "estabilidad",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [
+    "colchoneta"
+  ],
+  "default_mode": "reps_per_side",
+  "instructions": [
+    "Acostado de lado, pierna de abajo doblada para estabilizar.",
+    "Sube la pierna de arriba estirada, con el talón un poco hacia atrás, y sostén arriba.",
+    "Baja lento."
+  ],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Rutina de movilidad y glúteo medio de medicina del deporte (PDF compartido por el CEO, 2026-12-22)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "instructions",
+      "default_mode"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

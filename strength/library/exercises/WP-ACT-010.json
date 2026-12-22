@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-ACT-010",
+  "name_original": "Apoyo a una pierna isométrico contra la pared",
+  "name_es": "Apoyo a una pierna isométrico contra la pared",
+  "name_en": "Single-leg wall stance hold",
+  "aliases": [],
+  "categories": [
+    "01",
+    "08"
+  ],
+  "tags": [
+    "gluteo-medio-2026-12"
+  ],
+  "primary_muscle": "gluteo medio",
+  "secondary_muscles": [],
+  "movement_pattern": "estabilidad",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [
+    "pared"
+  ],
+  "default_mode": "reps_per_side",
+  "instructions": [
+    "Espalda contra la pared, sube una rodilla a 90°.",
+    "Sostén sobre la otra pierna con la cadera nivelada y vuelve a bajar con control."
+  ],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Rutina de movilidad y glúteo medio de medicina del deporte (PDF compartido por el CEO, 2026-12-22)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "instructions",
+      "default_mode"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

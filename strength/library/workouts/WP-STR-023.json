@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "sport": "strength",
+  "status": "borrador",
+  "review_status": "PENDING_REVIEW",
+  "phase": "adaptacion_anatomica",
+  "level": "inicial",
+  "source": {
+    "platform": "MANADA",
+    "reference": "Rutina de movilidad específica con enfoque en glúteo medio (medicina del deporte, 2026-12-22)"
+  },
+  "workout_id": "WP-STR-023",
+  "name": "Glúteo medio · Movilidad y liberación",
+  "objective": "Foam roller de piernas y movilidad de cadera como rutina",
+  "equipment": [
+    "foam roller",
+    "colchoneta"
+  ],
+  "coach_notes": "Rutina de glúteo medio de medicina del deporte, mínimo 4 semanas. Bandas verde o amarilla (las de menor resistencia) al inicio. Descanso: 60″ entre series y 1′ entre ejercicios. Si algo duele, baja el rango o deja ese ejercicio ese día y avísale a tu coach. Las tablas de estabilidad de cuerpo completo y de fuerza de core de la rutina vienen en videos y no están en esta sesión.",
+  "blocks": [
+    {
+      "id": "A",
+      "order": 1,
+      "type": "mobility",
+      "name": "Foam roller",
+      "duration_seconds": 600,
+      "status": "completo",
+      "coach_notes": "Mínimo 10 min, al menos una vez por semana.",
+      "exercises": [
+        {
+          "label": "A1",
+          "exercise_id": "WP-MOB-021",
+          "sets": 1,
+          "duration_seconds": 150,
+          "notes": "cuádriceps"
+        },
+        {
+          "label": "A2",
+          "exercise_id": "WP-MOB-021",
+          "sets": 1,
+          "duration_seconds": 150,
+          "notes": "aductores"
+        },
+        {
+          "label": "A3",
+          "exercise_id": "WP-MOB-021",
+          "sets": 1,
+          "duration_seconds": 150,
+          "notes": "isquiotibiales"
+        },
+        {
+          "label": "A4",
+          "exercise_id": "WP-MOB-021",
+          "sets": 1,
+          "duration_seconds": 150,
+          "notes": "gemelos"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "order": 2,
+      "type": "mobility",
+      "name": "Movilidad de cadera",
+      "status": "completo",
+      "rest_between_exercises_seconds": 30,
+      "exercises": [
+        {
+          "label": "B1",
+          "exercise_id": "WP-MOB-009",
+          "sets": 4,
+          "reps_per_side": 15,
+          "rest_seconds": 20
+        },
+        {
+          "label": "B2",
+          "exercise_id": "WP-MOB-010",
+          "sets": 4,
+          "reps_per_side": 15,
+          "rest_seconds": 20
+        },
+        {
+          "label": "B3",
+          "exercise_id": "WP-MOB-011",
+          "sets": 4,
+          "reps_per_side": 15,
+          "rest_seconds": 20
+        },
+        {
+          "label": "B4",
+          "exercise_id": "WP-MOB-004",
+          "sets": 4,
+          "reps": 15,
+          "rest_seconds": 20
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "order": 3,
+      "type": "cooldown",
+      "name": "Flexibilidad",
+      "status": "completo",
+      "exercises": [
+        {
+          "label": "C1",
+          "exercise_id": "WP-MOB-003",
+          "sets": 2,
+          "duration_seconds": 20,
+          "laterality": "unilateral",
+          "notes": "psoas-ilíaco, 2 por lado"
+        },
+        {
+          "label": "C2",
+          "exercise_id": "WP-MOB-023",
+          "sets": 2,
+          "duration_seconds": 20,
+          "laterality": "unilateral",
+          "notes": "2 por lado"
+        }
+      ]
+    }
+  ]
+}

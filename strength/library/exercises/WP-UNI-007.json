@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-UNI-007",
+  "name_original": "Sentadilla a una pierna (unipodal)",
+  "name_es": "Sentadilla a una pierna (unipodal)",
+  "name_en": "Single-leg squat",
+  "aliases": [],
+  "categories": [
+    "05",
+    "03"
+  ],
+  "tags": [
+    "gluteo-medio-2026-12"
+  ],
+  "primary_muscle": "gluteo medio",
+  "secondary_muscles": [],
+  "movement_pattern": "sentadilla",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [],
+  "default_mode": "reps_per_side",
+  "instructions": [
+    "De pie en una pierna, la otra al frente o atrás.",
+    "Baja solo hasta donde controles la rodilla alineada con el pie y sin que caiga la cadera.",
+    "Usa una pared o una silla como apoyo si hace falta."
+  ],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Rutina de movilidad y glúteo medio de medicina del deporte (PDF compartido por el CEO, 2026-12-22)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "instructions",
+      "default_mode"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

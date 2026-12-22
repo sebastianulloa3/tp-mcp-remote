@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-ACT-006",
+  "name_original": "Wall press isométrico a una pierna",
+  "name_es": "Wall press isométrico a una pierna",
+  "name_en": "Single-leg wall press hold",
+  "aliases": [],
+  "categories": [
+    "01",
+    "08"
+  ],
+  "tags": [
+    "gluteo-medio-2026-12"
+  ],
+  "primary_muscle": "gluteo medio",
+  "secondary_muscles": [],
+  "movement_pattern": "estabilidad",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [
+    "pared"
+  ],
+  "default_mode": "time",
+  "instructions": [
+    "Manos en la pared y cuerpo un poco inclinado hacia ella.",
+    "Sube una rodilla al frente y sostén apoyado en la otra pierna, con la cadera nivelada.",
+    "La pierna de apoyo es la que trabaja: aprieta el glúteo y no dejes caer la cadera."
+  ],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Rutina de movilidad y glúteo medio de medicina del deporte (PDF compartido por el CEO, 2026-12-22)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "instructions",
+      "default_mode"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

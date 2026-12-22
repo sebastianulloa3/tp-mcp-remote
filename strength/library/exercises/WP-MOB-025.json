@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-MOB-025",
+  "name_original": "Inclinaciones laterales de cuello",
+  "name_es": "Inclinaciones laterales de cuello",
+  "name_en": "Neck side bends",
+  "aliases": [],
+  "categories": [
+    "12"
+  ],
+  "tags": [
+    "gluteo-medio-2026-12"
+  ],
+  "primary_muscle": "trapecio superior",
+  "secondary_muscles": [],
+  "movement_pattern": "estiramiento",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [],
+  "default_mode": "time",
+  "instructions": [
+    "Inclina la cabeza de lado, suave y sin rebotes.",
+    "Mantén el cuello alineado."
+  ],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Rutina de movilidad y glúteo medio de medicina del deporte (PDF compartido por el CEO, 2026-12-22)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "instructions",
+      "default_mode"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

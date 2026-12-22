@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "sport": "strength",
+  "status": "borrador",
+  "review_status": "PENDING_REVIEW",
+  "phase": "adaptacion_anatomica",
+  "level": "inicial",
+  "source": {
+    "platform": "MANADA",
+    "reference": "Rutina de movilidad específica con enfoque en glúteo medio (medicina del deporte, 2026-12-22)"
+  },
+  "workout_id": "WP-STR-021",
+  "name": "Glúteo medio · Día 2 · Tren superior y core",
+  "objective": "Tren superior con banda, core y movilidad de miembros superiores",
+  "equipment": [
+    "banda elástica larga",
+    "cauchos de natación",
+    "mini banda",
+    "colchoneta",
+    "pared",
+    "poste o árbol para anclar"
+  ],
+  "coach_notes": "Rutina de glúteo medio de medicina del deporte, mínimo 4 semanas. Bandas verde o amarilla (las de menor resistencia) al inicio. Descanso: 60″ entre series y 1′ entre ejercicios. Si algo duele, baja el rango o deja ese ejercicio ese día y avísale a tu coach.",
+  "blocks": [
+    {
+      "id": "A",
+      "order": 1,
+      "type": "warmup",
+      "name": "Movilidad de tren superior",
+      "duration_seconds": 240,
+      "status": "completo",
+      "exercises": [
+        {
+          "label": "A1",
+          "exercise_id": "WP-MOB-012",
+          "sets": 1,
+          "reps_per_side": 10
+        },
+        {
+          "label": "A2",
+          "exercise_id": "WP-MOB-013",
+          "sets": 1,
+          "reps": 10
+        },
+        {
+          "label": "A3",
+          "exercise_id": "WP-MOB-014",
+          "sets": 1,
+          "reps_per_side": 10
+        },
+        {
+          "label": "A4",
+          "exercise_id": "WP-MOB-018",
+          "sets": 1,
+          "reps": 10
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "order": 2,
+      "type": "straight_sets",
+      "name": "Espalda, pecho y brazos",
+      "status": "completo",
+      "rest_between_exercises_seconds": 60,
+      "exercises": [
+        {
+          "label": "B1",
+          "exercise_id": "WP-SWM-003",
+          "sets": 3,
+          "reps": 8,
+          "rest_seconds": 60,
+          "notes": "jalón al pecho con banda; cadencia 1:3"
+        },
+        {
+          "label": "B2",
+          "exercise_id": "WP-UPP-008",
+          "sets": 3,
+          "reps": 10,
+          "rest_seconds": 60,
+          "notes": "cadencia 1:3"
+        },
+        {
+          "label": "B3",
+          "exercise_id": "WP-UPP-009",
+          "sets": 3,
+          "reps": 8,
+          "rest_seconds": 60,
+          "notes": "cadencia 1:3"
+        },
+        {
+          "label": "B4",
+          "exercise_id": "WP-UPP-010",
+          "sets": 3,
+          "reps": 8,
+          "rest_seconds": 60,
+          "notes": "cadencia 1:3"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "order": 3,
+      "type": "straight_sets",
+      "name": "Core",
+      "status": "completo",
+      "rest_between_exercises_seconds": 60,
+      "coach_notes": "Si apoyar las rodillas molesta, salta este bloque.",
+      "exercises": [
+        {
+          "label": "C1",
+          "exercise_id": "WP-CORE-002",
+          "sets": 3,
+          "duration_seconds": 30,
+          "rest_seconds": 30
+        },
+        {
+          "label": "C2",
+          "exercise_id": "WP-UNI-005",
+          "sets": 3,
+          "reps_per_side": 15,
+          "rest_seconds": 30
+        },
+        {
+          "label": "C3",
+          "exercise_id": "WP-UPP-002",
+          "sets": 3,
+          "duration_seconds": 30,
+          "rest_seconds": 30,
+          "notes": "vuelos laterales, con banda o mancuernas livianas"
+        },
+        {
+          "label": "C4",
+          "exercise_id": "WP-ACT-003",
+          "sets": 5,
+          "duration_seconds": 20,
+          "rest_seconds": 30,
+          "notes": "abre la banda al subir y sostén 20″, 5–6 veces"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "order": 4,
+      "type": "cooldown",
+      "name": "Flexibilidad de tren superior",
+      "status": "completo",
+      "exercises": [
+        {
+          "label": "D1",
+          "exercise_id": "WP-MOB-024",
+          "sets": 2,
+          "duration_seconds": 25
+        },
+        {
+          "label": "D2",
+          "exercise_id": "WP-MOB-025",
+          "sets": 3,
+          "duration_seconds": 10,
+          "laterality": "unilateral"
+        },
+        {
+          "label": "D3",
+          "exercise_id": "WP-MOB-026",
+          "sets": 2,
+          "duration_seconds": 25,
+          "laterality": "unilateral"
+        },
+        {
+          "label": "D4",
+          "exercise_id": "WP-MOB-027",
+          "sets": 2,
+          "duration_seconds": 25
+        }
+      ]
+    }
+  ]
+}

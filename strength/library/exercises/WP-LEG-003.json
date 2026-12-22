@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-LEG-003",
+  "name_original": "Sentadilla isométrica en pared con mini banda",
+  "name_es": "Sentadilla isométrica en pared con mini banda",
+  "name_en": "Banded wall sit",
+  "aliases": [],
+  "categories": [
+    "03",
+    "01"
+  ],
+  "tags": [
+    "gluteo-medio-2026-12"
+  ],
+  "primary_muscle": "cuadriceps",
+  "secondary_muscles": [],
+  "movement_pattern": "sentadilla",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [
+    "pared",
+    "mini banda"
+  ],
+  "default_mode": "time",
+  "instructions": [
+    "Espalda en la pared, mini banda sobre las rodillas.",
+    "Baja hasta una altura cómoda (sin pasar de 90°) y empuja las rodillas hacia afuera contra la banda.",
+    "Sostén respirando."
+  ],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Rutina de movilidad y glúteo medio de medicina del deporte (PDF compartido por el CEO, 2026-12-22)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "instructions",
+      "default_mode"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

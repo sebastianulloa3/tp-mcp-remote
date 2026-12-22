@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-UPP-009",
+  "name_original": "Curl de bíceps con banda",
+  "name_es": "Curl de bíceps con banda",
+  "name_en": "Banded biceps curl",
+  "aliases": [],
+  "categories": [
+    "04"
+  ],
+  "tags": [
+    "gluteo-medio-2026-12"
+  ],
+  "primary_muscle": "biceps",
+  "secondary_muscles": [],
+  "movement_pattern": null,
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [
+    "banda elástica larga"
+  ],
+  "default_mode": "reps",
+  "instructions": [
+    "Pisa la banda, codos pegados al cuerpo.",
+    "Dobla los codos y baja lento."
+  ],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Rutina de movilidad y glúteo medio de medicina del deporte (PDF compartido por el CEO, 2026-12-22)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "instructions",
+      "default_mode"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

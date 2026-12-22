@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "sport": "strength",
+  "status": "borrador",
+  "review_status": "PENDING_REVIEW",
+  "phase": "adaptacion_anatomica",
+  "level": "inicial",
+  "source": {
+    "platform": "MANADA",
+    "reference": "Rutina de movilidad específica con enfoque en glúteo medio (medicina del deporte, 2026-12-22)"
+  },
+  "workout_id": "WP-STR-020",
+  "name": "Glúteo medio · Día 1 · Pierna",
+  "objective": "Fortalecer el glúteo medio con isométricos y abducción, con movilidad de cadera antes",
+  "equipment": [
+    "colchoneta",
+    "pared",
+    "mini banda",
+    "banda elástica larga",
+    "silla"
+  ],
+  "coach_notes": "Rutina de glúteo medio de medicina del deporte, mínimo 4 semanas. Bandas verde o amarilla (las de menor resistencia) al inicio. Descanso: 60″ entre series y 1′ entre ejercicios. Si algo duele, baja el rango o deja ese ejercicio ese día y avísale a tu coach.",
+  "blocks": [
+    {
+      "id": "A",
+      "order": 1,
+      "type": "warmup",
+      "name": "Movilidad de cadera (calentamiento)",
+      "duration_seconds": 300,
+      "status": "completo",
+      "coach_notes": "60″ por ejercicio antes de cada día de pierna.",
+      "exercises": [
+        {
+          "label": "A1",
+          "exercise_id": "WP-MOB-009",
+          "sets": 1,
+          "duration_seconds": 60
+        },
+        {
+          "label": "A2",
+          "exercise_id": "WP-MOB-010",
+          "sets": 1,
+          "duration_seconds": 60
+        },
+        {
+          "label": "A3",
+          "exercise_id": "WP-MOB-011",
+          "sets": 1,
+          "duration_seconds": 60
+        },
+        {
+          "label": "A4",
+          "exercise_id": "WP-MOB-004",
+          "sets": 1,
+          "duration_seconds": 60
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "order": 2,
+      "type": "straight_sets",
+      "name": "Glúteo medio",
+      "status": "completo",
+      "rest_between_exercises_seconds": 60,
+      "coach_notes": "Prioriza los isométricos.",
+      "exercises": [
+        {
+          "label": "B1",
+          "exercise_id": "WP-ACT-006",
+          "sets": 3,
+          "reps_per_side": 8,
+          "rest_seconds": 60,
+          "notes": "o 5–6 sostenidas de 20″ por lado"
+        },
+        {
+          "label": "B2",
+          "exercise_id": "WP-ACT-007",
+          "sets": 5,
+          "duration_seconds": 20,
+          "laterality": "unilateral",
+          "rest_seconds": 60,
+          "notes": "5–6 sostenidas de 20″ por lado"
+        },
+        {
+          "label": "B3",
+          "exercise_id": "WP-ACT-008",
+          "sets": 3,
+          "reps_per_side": 8,
+          "rest_seconds": 60,
+          "notes": "cadencia 1:3"
+        },
+        {
+          "label": "B4",
+          "exercise_id": "WP-ACT-005",
+          "sets": 3,
+          "reps_per_side": 8,
+          "rest_seconds": 60,
+          "notes": "cadencia 1:3"
+        },
+        {
+          "label": "B5",
+          "exercise_id": "WP-LEG-003",
+          "sets": 5,
+          "duration_seconds": 20,
+          "rest_seconds": 60,
+          "notes": "isométrico prioritario; dosis por confirmar"
+        },
+        {
+          "label": "B6",
+          "exercise_id": "WP-LEG-004",
+          "sets": 5,
+          "duration_seconds": 20,
+          "laterality": "unilateral",
+          "rest_seconds": 60,
+          "notes": "isométrico prioritario; dosis por confirmar"
+        },
+        {
+          "label": "B7",
+          "exercise_id": "WP-UNI-005",
+          "sets": 3,
+          "reps_per_side": 8,
+          "rest_seconds": 60
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "order": 3,
+      "type": "cooldown",
+      "name": "Flexibilidad",
+      "status": "completo",
+      "exercises": [
+        {
+          "label": "C1",
+          "exercise_id": "WP-MOB-003",
+          "sets": 2,
+          "duration_seconds": 20,
+          "laterality": "unilateral",
+          "notes": "psoas-ilíaco, 2 por lado"
+        },
+        {
+          "label": "C2",
+          "exercise_id": "WP-MOB-023",
+          "sets": 2,
+          "duration_seconds": 20,
+          "laterality": "unilateral",
+          "notes": "2 por lado"
+        }
+      ]
+    }
+  ]
+}

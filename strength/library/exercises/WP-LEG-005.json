@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-LEG-005",
+  "name_original": "Puente de glúteo con elevación de talones",
+  "name_es": "Puente de glúteo con elevación de talones",
+  "name_en": "Glute bridge with heel raise",
+  "aliases": [],
+  "categories": [
+    "03",
+    "11"
+  ],
+  "tags": [
+    "gluteo-medio-2026-12"
+  ],
+  "primary_muscle": "gluteo mayor",
+  "secondary_muscles": [],
+  "movement_pattern": "bisagra",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [
+    "colchoneta"
+  ],
+  "default_mode": "reps",
+  "instructions": [
+    "Boca arriba, rodillas dobladas, pies apoyados.",
+    "Sube la cadera y, arriba, eleva los talones quedando en las puntas.",
+    "Baja los talones y luego la cadera, con control."
+  ],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Rutina de movilidad y glúteo medio de medicina del deporte (PDF compartido por el CEO, 2026-12-22)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "instructions",
+      "default_mode"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "WP-UPP-008",
+  "name_original": "Press de pecho con banda",
+  "name_es": "Press de pecho con banda",
+  "name_en": "Banded chest press",
+  "aliases": [],
+  "categories": [
+    "04"
+  ],
+  "tags": [
+    "gluteo-medio-2026-12"
+  ],
+  "primary_muscle": "pectoral",
+  "secondary_muscles": [],
+  "movement_pattern": "empuje_horizontal",
+  "sports": [
+    "general"
+  ],
+  "difficulty": "inicial",
+  "equipment": [
+    "banda elástica larga",
+    "poste o árbol para anclar"
+  ],
+  "default_mode": "reps",
+  "instructions": [
+    "Banda anclada atrás a la altura del pecho.",
+    "Empuja al frente hasta estirar los brazos y regresa lento."
+  ],
+  "common_errors": [],
+  "technical_notes": null,
+  "regressions": [],
+  "progressions": [],
+  "alternatives": [],
+  "media": {
+    "video_ids": [],
+    "image_ids": []
+  },
+  "source": {
+    "author": "WOLFPACK SXH",
+    "origin": "Rutina de movilidad y glúteo medio de medicina del deporte (PDF compartido por el CEO, 2026-12-22)",
+    "fields_proposed_by_ai": [
+      "name_en",
+      "primary_muscle",
+      "instructions",
+      "default_mode"
+    ]
+  },
+  "validation_status": "por_validar",
+  "external_ids": {
+    "trainingpeaks": null,
+    "intervals": null
+  }
+}
