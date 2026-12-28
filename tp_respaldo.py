@@ -14,6 +14,7 @@ import gzip
 import json
 import os
 import re
+import time
 
 import httpx
 
@@ -28,10 +29,52 @@ RUTAS_PERMITIDAS = re.compile(
 FORMA = re.compile(r"/fitness/v1/athletes/\d+/reporting/performancedata/[\d-]+/[\d-]+")
 CUERPO_FORMA = {"atlConstant": 7, "atlStart": 0, "ctlConstant": 42, "ctlStart": 0, "workoutTypes": []}
 MAX_RUTAS = 60
+# Archivos originales de los relojes: orig:/ATLETA/DESDE/HASTA/POSICION?mb=TOPE
+ORIGINALES = re.compile(r"orig:/(\d+)/(\d{4}-\d\d-\d\d)/(\d{4}-\d\d-\d\d)/(\d+)(?:\?mb=(\d{1,2}))?")
+SEGUNDOS_ORIGINALES = 45
 
 
 def ruta_valida(ruta: str) -> bool:
+    if ORIGINALES.fullmatch(ruta):
+        return True
     return bool(RUTAS_PERMITIDAS.fullmatch(ruta)) and "token" not in ruta.lower()
+
+
+async def leer_originales(leer_url, atleta: str, desde: str, hasta: str, pos: int, gasto: dict) -> dict:
+    """Archivos originales de las sesiones hechas, desde la posición `pos`. Se detiene al
+    llegar al tope de bytes o de tiempo; `siguiente` dice dónde seguir (null = terminó)."""
+    base = f"{TP}/fitness/v6/athletes/{atleta}/workouts"
+    r = await leer_url(f"{base}/{desde}/{hasta}")
+    if r.status_code != 200:
+        return {"total": None, "siguiente": pos, "freno": r.status_code, "sesiones": []}
+    hechas = sorted((w["workoutDay"][:10], w["workoutId"]) for w in r.json() if w.get("totalTime"))
+
+    async def sesion(fecha: str, wid: int) -> dict:
+        s = {"workoutId": wid, "fecha": fecha, "archivos": []}
+        d = await leer_url(f"{base}/{wid}/details")
+        s["estado"] = d.status_code
+        for a in (d.json().get("workoutDeviceFileInfos") or []) if d.status_code == 200 else []:
+            f = await leer_url(f"{base}/{wid}/rawfiledata/{int(a['fileId'])}")
+            x = {"fileId": a["fileId"], "nombre": a.get("fileName"), "estado": f.status_code}
+            if f.status_code == 200:
+                gasto["bytes"] += len(f.content)
+                x["base64"] = base64.b64encode(f.content).decode()
+            s["archivos"].append(x)
+        return s
+
+    out = {"total": len(hechas), "siguiente": None, "sesiones": []}
+    while pos < len(hechas):
+        if gasto["bytes"] >= gasto["tope"] or time.monotonic() >= gasto["fin"]:
+            out["siguiente"] = pos
+            break
+        grupo = await asyncio.gather(*(sesion(*h) for h in hechas[pos:pos + 8]))
+        if any(e == 429 for s in grupo for e in [s["estado"], *(a["estado"] for a in s["archivos"])]):
+            out.update(siguiente=pos, freno=429)
+            gasto["bytes"] = gasto["tope"]
+            break
+        out["sesiones"] += grupo
+        pos += 8
+    return out
 
 
 def register_respaldo_tool(mcp, auth_headers, http_client=None):
@@ -46,6 +89,8 @@ def register_respaldo_tool(mcp, auth_headers, http_client=None):
         Args:
             rutas: Hasta 60, p. ej. "/fitness/v6/athletes/ID/workouts/2020-01-01/2026-12-31".
                 "rx:/..." lee Strength Builder (fuerza).
+                "orig:/ID/2026-01-01/2026-12-31/0?mb=4" trae los archivos originales de los
+                relojes desde la posición 0, hasta unos 4 MB; `siguiente` dice dónde seguir.
             relleno: Caracteres de relleno al final, para que el cliente guarde en archivo
                 una respuesta corta.
         """
@@ -83,7 +128,21 @@ def register_respaldo_tool(mcp, auth_headers, http_client=None):
                 except ValueError:  # archivo original u otra respuesta que no es JSON
                     partes[ruta] = json.dumps({"base64": base64.b64encode(r.content).decode()})
 
-            await asyncio.gather(*(leer(r) for r in dict.fromkeys(rutas)))
+            async def leer_url(url: str) -> httpx.Response:
+                async with turno:
+                    try:
+                        return await c.get(url, headers=headers)
+                    except httpx.HTTPError:  # 599: no hubo respuesta
+                        return httpx.Response(599)
+
+            unicas = list(dict.fromkeys(rutas))
+            await asyncio.gather(*(leer(r) for r in unicas if not r.startswith("orig:")))
+            gasto = {"bytes": 0, "tope": 0, "fin": time.monotonic() + SEGUNDOS_ORIGINALES}
+            for ruta in (r for r in unicas if r.startswith("orig:")):  # una tras otra: comparten el tope
+                atleta, desde, hasta, pos, mb = ORIGINALES.fullmatch(ruta).groups()
+                gasto["tope"] = max(gasto["tope"], int(mb or 4) * 1_000_000)
+                d = await leer_originales(leer_url, atleta, desde, hasta, int(pos), gasto)
+                estado[ruta], partes[ruta] = d.get("freno", 200), json.dumps(d)
 
         # Se unen los textos sin volver a escribirlos: el JSON queda igual al de TrainingPeaks.
         crudo = "{" + ",".join(f"{json.dumps(k)}:{v}" for k, v in partes.items()) + "}"
