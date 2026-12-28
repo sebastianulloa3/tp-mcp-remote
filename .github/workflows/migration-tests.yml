@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'tp_intervals_migration.py'
+      - 'tp_respaldo.py'
       - 'server.py'
       - 'wolfpack_migration.py'
       - 'intervals_translator.py'
@@ -28,5 +29,5 @@ jobs:
         with:
           python-version: '3.13'
       - run: pip install -r requirements.txt pytest
-      - run: python -m compileall -q wolfpack_migration.py intervals_translator.py intervals_test_upload.py intervals_tools.py intervals_analysis.py wolfpack_blocks.py tp_intervals_migration.py mcp_compat.py intervals_library.py plan_apply.py server.py
+      - run: python -m compileall -q tp_respaldo.py wolfpack_migration.py intervals_translator.py intervals_test_upload.py intervals_tools.py intervals_analysis.py wolfpack_blocks.py tp_intervals_migration.py mcp_compat.py intervals_library.py plan_apply.py server.py
       - run: python -m pytest -q tests

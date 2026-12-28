@@ -22,6 +22,7 @@ Expone estas herramientas:
   - tp_list_groups          -> carpetas del coach (A Lunes, Packs...) con sus atletas
   - tp_review_week          -> por carpeta: quién no tiene carga, quién tiene
                                sesiones ocultas y quién está en rojo
+  - tp_respaldo             -> copia cruda y completa, solo lectura
   - tp_create_workout / tp_update_workout / tp_delete_workout
   - tp_release_week         -> libera (hace visibles) las sesiones ocultas de la semana
 
@@ -814,6 +815,9 @@ register_library_tools(mcp, _tp_get_url)
 
 from wolfpack_migration import register_migration_tools
 register_migration_tools(mcp, _tp_get_url)
+
+from tp_respaldo import register_respaldo_tool
+register_respaldo_tool(mcp, client._auth_headers)
 
 from intervals_tools import register_intervals_tools
 register_intervals_tools(mcp)
